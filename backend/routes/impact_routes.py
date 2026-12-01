@@ -14,6 +14,7 @@ from backend.config import Settings, get_settings
 from backend.repositories import RepoTarget, get_target
 from ingestion.impact import (
     JS_EXT,
+    NB_EXT,
     PY_EXT,
     CallGraph,
     cached_graph,
@@ -22,6 +23,7 @@ from ingestion.impact import (
     find_functions,
     impact,
     insertion_owner,
+    notebook_changes,
     parse_unified_diff,
     search,
 )
@@ -56,7 +58,10 @@ def _checkout(target: RepoTarget, settings: Settings) -> tuple[Path, GitRepo, st
 
 def _url(target: RepoTarget, head: str | None, row: dict[str, Any]) -> str:
     ref = head or target.branch
-    return f"https://github.com/{target.full_name}/blob/{ref}/{row['file']}#L{row['start_line']}-L{row['end_line']}"
+    url = f"https://github.com/{target.full_name}/blob/{ref}/{row['file']}"
+    if row.get("cell"):  # notebook line numbers are positions in the joined code cells, not in the file
+        return url
+    return f"{url}#L{row['start_line']}-L{row['end_line']}"
 
 
 def _decorate(report: dict[str, Any], target: RepoTarget, head: str | None) -> dict[str, Any]:
@@ -112,7 +117,11 @@ def function_impact(
 
 
 def _code_file(path: str) -> bool:
-    return PurePosixPath(path).suffix.lower() in PY_EXT | JS_EXT
+    return PurePosixPath(path).suffix.lower() in PY_EXT | JS_EXT | NB_EXT
+
+
+def _is_notebook(path: str) -> bool:
+    return PurePosixPath(path).suffix.lower() in NB_EXT
 
 
 def _changed_report(target: RepoTarget, head: str | None, graph: CallGraph, changed: list[dict[str, Any]], depth: int) -> dict[str, Any]:
@@ -146,6 +155,11 @@ def commit_impact(
             continue
         new_text = repo.git("show", f"{full}:{path}", check=False)  # empty if the commit deleted the file
         old_text = repo.git("show", f"{full}^:{info['old_path']}", check=False) if has_parent else ""
+        if _is_notebook(path):
+            for f, status in notebook_changes(path, old_text, new_text):
+                hid = f"{path}::{f.qualname}"
+                changed[hid] = {**f.public(), "id": hid, "file": path, "status": status, "in_head": hid in graph.functions}
+            continue
         new_defs = file_functions(path, new_text) if new_text else []
         old_defs = file_functions(info["old_path"], old_text) if old_text else []
         old_quals = {f.qualname for f in old_defs}
@@ -174,6 +188,9 @@ def diff_impact(body: DiffRequest, settings: Settings = Depends(get_settings), _
     unmatched: list[str] = []
     for path, info in files.items():
         if not _code_file(path):
+            continue
+        if _is_notebook(path):  # a notebook diff is JSON: its line numbers cannot be mapped to code
+            unmatched.append(f"{path} (notebook: use Commit mode after committing)")
             continue
         defs = graph.functions_in(info["old_path"])
         hits = changed_in_version(defs, info["old"])

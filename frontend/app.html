@@ -1427,7 +1427,8 @@ function renderEval() {
 let impMode = "function", impTimer, impLast = null, impRepo = null;
 const KIND_ABBR = { function: "fn", method: "m", class: "C", module: "mod" };
 const kindIco = f => `<span class="kind ${esc(f.kind)}" title="${esc(f.kind)}">${KIND_ABBR[f.kind] || "?"}</span>`;
-const where = f => `${esc(f.file)}:${f.start_line}–${f.end_line}`;
+const where = f => f.kind === "module" ? `${esc(f.file)} · code outside any function` : f.cell ? `${esc(f.file)} · cell ${f.cell}` : `${esc(f.file)}:${f.start_line}–${f.end_line}`;
+const qn = f => f.kind === "module" ? "top-level code" : f.qualname;
 const depthQ = () => $("#impDepth").value;
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 async function impGet(path) {
@@ -1457,7 +1458,7 @@ async function searchFunctions() {
     const d = await impGet(`/api/impact/functions?limit=40&q=${encodeURIComponent(q)}&${repoQ()}`);
     if (asked !== state.current) return;
     $("#impList").innerHTML = d.functions.length ? d.functions.map(f => `<button class="imp-opt" data-fn="${esc(f.id)}">${kindIco(f)}<span style="min-width:0"><div class="q">${esc(f.qualname)}</div><div class="w">${where(f)}${f.is_test ? " · test" : ""}</div></span><span class="chip">${plural(f.callers, "caller")}</span></button>`).join("")
-      : `<div class="empty small">${q ? `No function matches “${esc(q)}”.` : "No Python or JavaScript/TypeScript functions found."}</div>`;
+      : `<div class="empty small">${q ? `No function matches “${esc(q)}”.` : "No Python, notebook or JavaScript/TypeScript functions found."}</div>`;
   } catch (err) { $("#impList").innerHTML = `<div class="error small" style="padding:8px">${esc(err.message)}</div>`; }
 }
 $("#impSearch").addEventListener("input", () => { clearTimeout(impTimer); impTimer = setTimeout(searchFunctions, 250); });
@@ -1502,8 +1503,8 @@ $("#impDiffGo").addEventListener("click", runDiffImpact);
 const fnLink = f => f.url ? `<a class="btn ghost" href="${esc(f.url)}" target="_blank" rel="noopener" title="Open on GitHub">${icon("ext", 'style="width:13px;height:13px"')}</a>` : "";
 function affRow(r) {
   const how = r.relation === "reference" ? "uses it as a value (callback, registry, decorator)" : r.relation === "member" ? "is a method of" : "calls";
-  return `<div class="aff">${kindIco(r)}<div style="min-width:0"><div class="q">${esc(r.qualname)}${r.is_test ? ' <span class="chip ok" style="vertical-align:1px">test</span>' : ""}</div>
-    <div class="w">${where(r)} · ${how} <code>${esc(r.via_name)}</code></div></div>
+  return `<div class="aff">${kindIco(r)}<div style="min-width:0"><div class="q">${esc(qn(r))}${r.is_test ? ' <span class="chip ok" style="vertical-align:1px">test</span>' : ""}</div>
+    <div class="w">${where(r)} · ${how} <code>${esc(r.via_name === "<module>" ? "top-level code" : r.via_name)}</code></div></div>
     <div class="acts">${r.confidence === "possible" ? '<span class="chip warn" title="Matched by name only: the object it is called on could be of another type">possible</span>' : ""}<button class="btn ghost" data-trace="${esc(r.id)}" title="Show what this one affects">${icon("impact", 'style="width:13px;height:13px"')}</button>${fnLink(r)}</div></div>`;
 }
 function renderImpact(d, title) {
@@ -1536,7 +1537,7 @@ function renderImpact(d, title) {
   html += `<div class="grid g-main"><div class="panel"><div class="panel-title"><span class="ico">${icon("impact")}</span>Affected functions<span class="sub">callers first, then their callers</span></div>${list}
       ${s.truncated ? `<div class="source-note">${icon("info")}<span>More callers exist beyond ${plural(s.max_depth, "level")}. Increase <b>Depth</b> to follow them.</span></div>` : ""}</div>
     <div style="display:grid;gap:16px;align-content:start">
-      <div class="panel"><div class="panel-title"><span class="ico">${icon("check")}</span>Tests to re-run</div>${tests.length ? tests.map(r => `<div class="small mono" style="padding:3px 0;overflow-wrap:anywhere">${esc(r.qualname)} <span class="tiny muted">${esc(r.file)}</span></div>`).join("") : '<div class="small muted">No test reaches this code — consider adding one.</div>'}</div>
+      <div class="panel"><div class="panel-title"><span class="ico">${icon("check")}</span>Tests to re-run</div>${tests.length ? tests.map(r => `<div class="small mono" style="padding:3px 0;overflow-wrap:anywhere">${esc(qn(r))} <span class="tiny muted">${esc(r.file)}</span></div>`).join("") : '<div class="small muted">No test reaches this code — consider adding one.</div>'}</div>
       <div class="panel"><div class="panel-title"><span class="ico">${icon("file")}</span>Files affected</div><div class="rank">${files.map(f => `<div class="rank-row"><span class="file-ico">${esc((f.file.split(".").pop() || "").slice(0, 4))}</span><span class="name">${esc(f.file)}</span><b class="tiny">${f.functions}</b></div>`).join("") || '<div class="small muted">None.</div>'}</div></div>
       ${deps.length ? `<div class="panel"><div class="panel-title"><span class="ico">${icon("branch")}</span>It depends on<span class="sub">what it calls</span></div>${deps.slice(0, 20).map(f => `<div class="small" style="padding:3px 0"><span class="mono">${esc(f.qualname)}</span> <span class="tiny muted">${esc(f.file)}</span></div>`).join("")}</div>` : ""}
       <div class="source-note">${icon("info")}<span>${(d.notes || []).map(esc).join(" ")}${d.head ? ` Analysed at <code>${esc(d.head.slice(0, 7))}</code>.` : ""}</span></div>

@@ -13,6 +13,7 @@ from ingestion.impact import (
     find_functions,
     impact,
     insertion_owner,
+    notebook_changes,
     parse_unified_diff,
 )
 
@@ -166,6 +167,40 @@ def test_context_lines_are_not_changes():
     info = parse_unified_diff(diff)["pkg/core.py"]
     assert info["old"] == [(6, 6)] and info["new"] == [(6, 6)] and info["inserted_after"] == []
     assert [f.qualname for f in changed_in_version(file_functions("pkg/core.py", CORE), info["old"])] == ["compute"]
+
+
+def _notebook(*cells: str) -> str:
+    import json
+
+    return json.dumps({"cells": [{"cell_type": "markdown", "source": ["# Title"]}]
+                       + [{"cell_type": "code", "source": c.splitlines(keepends=True), "outputs": []} for c in cells]})
+
+
+NB_V1 = _notebook(
+    "%matplotlib inline\nimport numpy as np\n",
+    "def sigmoid(z):\n    return 1 / (1 + np.exp(-z))\n",
+    "def predict(x, w):\n    return sigmoid(x @ w)\n",
+    "def test_predict():\n    assert predict(np.zeros(2), np.zeros(2)) == 0.5\n",
+)
+
+
+def test_notebook_functions_cells_and_impact():
+    graph = build_call_graph(Path("."), {"model.ipynb": NB_V1})
+    sig = graph.functions["model.ipynb::sigmoid"]
+    assert sig.cell == 3 and sig.language == "notebook"  # cell 1 is markdown, cell 2 has the magic
+    rows = by_name(impact(graph, [sig.id]))
+    assert rows["predict"]["depth"] == 1 and rows["test_predict"]["is_test"]
+
+
+def test_notebook_changes_compare_definitions():
+    v2 = _notebook(
+        "import numpy as np\n",
+        "def sigmoid(z):\n    return 1.0 / (1.0 + np.exp(-z))\n",  # modified
+        "def predict(x, w):\n    return sigmoid(x @ w)\n",  # unchanged (moved up one line)
+        "def relu(z):\n    return np.maximum(z, 0)\n",  # added; test_predict deleted
+    )
+    changes = {f.qualname: status for f, status in notebook_changes("model.ipynb", NB_V1, v2)}
+    assert changes == {"sigmoid": "modified", "relu": "added", "test_predict": "deleted"}
 
 
 # ------------------------------------------------------------------ API, against a real git checkout

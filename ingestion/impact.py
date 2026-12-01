@@ -25,7 +25,9 @@ from typing import Any
 from ingestion.chunkers import MAX_FILE_BYTES, SKIP_DIRS
 
 PY_EXT = {".py"}
+NB_EXT = {".ipynb"}  # Jupyter notebooks: the code cells, in order, analysed as one Python module
 JS_EXT = {".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx"}
+MAX_NOTEBOOK_BYTES = 5_000_000  # notebooks carry outputs; only their code cells are read
 CERTAIN, POSSIBLE = "certain", "possible"
 
 # method names too generic to match by name alone (dict/list/str/file/... methods)
@@ -54,6 +56,7 @@ class FunctionInfo:
     language: str
     class_name: str | None = None
     is_test: bool = False
+    cell: int | None = None  # notebooks: 1-based index of the cell (counting all cells) the definition starts in
 
     def public(self) -> dict[str, Any]:
         return asdict(self)
@@ -99,6 +102,59 @@ def _is_test_path(rel: str) -> bool:
     )
 
 
+# ===================================================================== Jupyter notebooks
+_MAGIC = re.compile(r"^\s*(?:[%!]|\?|\w[\w.]*\?\??\s*$)")
+
+
+def notebook_source(text: str) -> tuple[str, list[int]]:
+    """The notebook's code cells joined into one script, and the cell number of every line.
+
+    IPython magics and shell escapes (`%matplotlib`, `!pip install`) become comments so the script parses;
+    line count is kept, so line numbers map back to cells.
+    """
+    import json
+
+    try:
+        cells = json.loads(text).get("cells", [])
+    except (ValueError, AttributeError):
+        return "", []
+    lines: list[str] = []
+    cell_of: list[int] = []
+    for number, cell in enumerate(cells, 1):
+        if not isinstance(cell, dict) or cell.get("cell_type") != "code":
+            continue
+        source = cell.get("source", "")
+        source = "".join(source) if isinstance(source, list) else str(source)
+        for line in source.splitlines():
+            lines.append("# " + line if _MAGIC.match(line) else line)
+            cell_of.append(number)
+        lines.append("")  # cells are separate statements
+        cell_of.append(number)
+    return "\n".join(lines), cell_of
+
+
+def notebook_changes(rel: str, old_text: str, new_text: str) -> list[tuple[FunctionInfo, str]]:
+    """Definitions added, deleted or whose code differs between two versions of a notebook.
+
+    Notebook diffs are JSON, so their line numbers say nothing about code; definitions are compared instead.
+    """
+    def by_qual(text: str) -> dict[str, tuple[FunctionInfo, str]]:
+        if not text:
+            return {}
+        source, _cells = notebook_source(text)
+        lines = source.splitlines()
+        return {
+            f.qualname: (f, "\n".join(lines[f.start_line - 1 : f.end_line]))
+            for f in file_functions(rel, text) if f.kind != "module"
+        }
+
+    old, new = by_qual(old_text), by_qual(new_text)
+    out = [(f, "added") for q, (f, _code) in new.items() if q not in old]
+    out += [(f, "modified") for q, (f, code) in new.items() if q in old and old[q][1] != code]
+    out += [(f, "deleted") for q, (f, _code) in old.items() if q not in new]
+    return sorted(out, key=lambda x: x[0].start_line)
+
+
 # ===================================================================== Python
 def _module_name(rel: str) -> str:
     parts = list(PurePosixPath(rel).with_suffix("").parts)
@@ -136,7 +192,7 @@ def _py_defs(rel: str, tree: ast.Module) -> _PyModule:
                 qual = f"{prefix}{child.name}"
                 start = min([child.lineno, *(d.lineno for d in child.decorator_list)])
                 kind = "method" if class_name else "function"
-                is_test = test_file and (child.name.startswith("test") or bool(class_name and class_name.split(".")[-1].startswith("Test")))
+                is_test = (test_file or rel.endswith(".ipynb")) and (child.name.startswith("test") or bool(class_name and class_name.split(".")[-1].startswith("Test")))
                 info = FunctionInfo(f"{rel}::{qual}", child.name, qual, rel, start, child.end_lineno or child.lineno, kind, "python", class_name, is_test)
                 mod.defs[qual] = (child, info)
                 collect(child, qual + ".", None)
@@ -506,7 +562,8 @@ def _analyse_js(graph: CallGraph, js: dict[str, tuple[list[tuple[FunctionInfo, i
 def _source_files(root: Path) -> list[tuple[str, Path]]:
     out = []
     for path in root.rglob("*"):
-        if not path.is_file() or path.suffix.lower() not in PY_EXT | JS_EXT:
+        suffix = path.suffix.lower()
+        if not path.is_file() or suffix not in PY_EXT | JS_EXT | NB_EXT:
             continue
         rel = path.relative_to(root).as_posix()
         if any(part in SKIP_DIRS or part.startswith(".") for part in PurePosixPath(rel).parts[:-1]):
@@ -514,7 +571,7 @@ def _source_files(root: Path) -> list[tuple[str, Path]]:
         if rel.endswith((".min.js", ".d.ts")):
             continue
         try:
-            if path.stat().st_size > MAX_FILE_BYTES:
+            if path.stat().st_size > (MAX_NOTEBOOK_BYTES if suffix in NB_EXT else MAX_FILE_BYTES):
                 continue
         except OSError:
             continue
@@ -538,7 +595,10 @@ def build_call_graph(root: Path, sources: dict[str, str] | None = None) -> CallG
     js: dict[str, tuple[list[tuple[FunctionInfo, int, int]], str, str]] = {}
     for rel, text in texts.items():
         suffix = PurePosixPath(rel).suffix.lower()
-        if suffix in PY_EXT:
+        if suffix in PY_EXT | NB_EXT:
+            cell_of: list[int] = []
+            if suffix in NB_EXT:
+                text, cell_of = notebook_source(text)
             try:
                 tree = ast.parse(text)
             except (SyntaxError, ValueError):
@@ -547,6 +607,9 @@ def build_call_graph(root: Path, sources: dict[str, str] | None = None) -> CallG
             mod = _py_defs(rel, tree)
             py_modules[mod.name] = mod
             for _qual, (_node, info) in mod.defs.items():
+                if cell_of and info.kind != "module":
+                    info.cell = cell_of[min(info.start_line, len(cell_of)) - 1]
+                    info.language = "notebook"
                 graph.functions[info.id] = info
         elif suffix in JS_EXT:
             defs, clean = _js_defs(rel, text)
@@ -621,7 +684,7 @@ def impact(graph: CallGraph, targets: list[str], max_depth: int = 4, limit: int 
     while queue:
         fid, depth, _via, conf = queue.popleft()
         if depth >= max_depth:
-            if callers.get(fid):
+            if any(c not in seen and c not in origin for c in callers.get(fid, {})):
                 truncated = True
             continue
         for caller, edge in sorted(callers.get(fid, {}).items()):
