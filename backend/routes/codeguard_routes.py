@@ -183,6 +183,90 @@ def analyze(
     return record
 
 
+class WhatIfRequest(BaseModel):
+    repository: str | None = Field(None, max_length=200)
+    function: str = Field(min_length=1, max_length=400, description="id (file::qualname), qualname or name")
+    change: str | None = Field(None, pattern="^(behavior|signature|delete|rename)$")
+    new_code: str | None = Field(None, max_length=50_000, description="optional: the proposed new version of the function")
+    revision: str | None = Field(None, max_length=200, description="version to analyse; default HEAD (WORKING for local)")
+    depth: int = Field(3, ge=1, le=6)
+    save: bool = True
+
+
+@router.post("/what-if")
+def what_if_analysis(
+    body: WhatIfRequest,
+    settings: Settings = Depends(get_settings),
+    user: str | None = Depends(current_user),
+):
+    """Predict the impact of a hypothetical change to one function. The repository is not modified."""
+    from analyzer.engine import graph_at
+    from analyzer.tests_select import recommend
+    from analyzer.whatif import what_if
+
+    target = repositories.get_target(body.repository, settings)
+    access = _access(target, settings)
+    rev = (body.revision or "HEAD").strip()
+    if rev.upper() == WORKING:
+        if not target.is_local:
+            raise HTTPException(400, "WORKING is only available for local repositories.")
+        rev = WORKING
+    else:
+        rev = _run(access.resolve, rev).hexsha
+    started = time.perf_counter()
+    graph = _run(graph_at, access, rev)
+    sources = _run(access.code_sources, rev)
+    result = _run(what_if, graph, sources, body.function, body.change, body.new_code, min(body.depth, settings.analysis_max_depth))
+    synthetic_changes = {"functions": [{**result["target"], "status": "deleted" if result["change"] in ("delete", "rename") else "modified"}],
+                         "files": [{"path": result["target"]["file"], "code": True}]}
+    result["tests"] = recommend(graph, synthetic_changes, result["impact"])
+    for key in ("affected", "dependencies", "targets"):
+        for row in result["impact"].get(key, []):
+            row["url"] = _url(target, rev, row)
+    result["target"]["url"] = _url(target, rev, result["target"])
+    t = result["target"]
+    record = {
+        "id": uuid.uuid4().hex[:12], "repository": target.full_name, "kind": "what-if",
+        "title": f"What if: {result['change']} {t['qualname']}", "base": None, "head": rev,
+        "risk_level": result["risk"]["level"], "risk_score": result["risk"]["score"],
+        "summary": {"files": 1, "functions": 1, **{f"impact_{k}": v for k, v in result["impact"]["summary"].items()},
+                    "risk_confidence": result["risk"]["confidence"]},
+        "result": {"repository": target.full_name, "depth": body.depth, "revision": rev,
+                   "new_code": body.new_code, **result},
+        "duration_ms": round((time.perf_counter() - started) * 1000, 1), "created_by": user, "created_at": utcnow(),
+    }
+    if body.save:
+        get_db().save_analysis(record)
+    return record
+
+
+class RunTestsRequest(BaseModel):
+    tests: list[str] = Field(min_length=1, max_length=200, description="pytest ids, e.g. tests/test_x.py::test_y")
+
+
+@router.post("/analysis/{analysis_id}/tests/run")
+def run_analysis_tests(
+    analysis_id: str,
+    body: RunTestsRequest,
+    settings: Settings = Depends(get_settings),
+    _user: str | None = Depends(current_user),
+):
+    """Run selected tests in a throwaway Podman container (local mode only), on the analysed version."""
+    from analyzer.sandbox import run_tests
+
+    db = get_db()
+    record = db.get_analysis(analysis_id)
+    if record is None:
+        raise HTTPException(404, f"No analysis {analysis_id}")
+    target = repositories.get_target(record["repository"], settings)
+    result = _run(run_tests, _access(target, settings), record["head"] or "HEAD", body.tests, settings)
+    result["ran_at"] = utcnow()
+    record["result"].setdefault("test_runs", []).insert(0, result)
+    record["result"]["test_runs"] = record["result"]["test_runs"][:10]
+    db.update_analysis_result(analysis_id, record["result"])
+    return result
+
+
 @router.get("/analyses")
 def list_analyses(
     repository: str | None = Query(None, max_length=200),

@@ -11,6 +11,7 @@ from analyzer.callgraph import CERTAIN, CallGraph, build_call_graph, impact
 from analyzer.changes import detect_changes
 from analyzer.repo import WORKING, RepoAccess
 from analyzer.risk import assess, component_risk
+from analyzer.tests_select import recommend
 
 _graphs: dict[tuple[str, str], CallGraph] = {}
 _lock = threading.Lock()
@@ -85,11 +86,13 @@ def analyze_change(access: RepoAccess, base: str | None, head: str | None, depth
     timings["impact_ms"] = (time.perf_counter() - t2) * 1000
     callers = head_graph.callers_of()
     risk = assess(changes, report, {f["id"]: len(callers.get(f["id"], {})) for f in changes["functions"]})
+    tests = recommend(head_graph, changes, report)
     timings["total_ms"] = (time.perf_counter() - t0) * 1000
     return {
         "changes": changes,
         "impact": report,
         "risk": risk,
+        "tests": tests,
         "graph_stats": _graph_stats(head_graph),
         "timings": {k: round(v, 1) for k, v in timings.items()},
     }

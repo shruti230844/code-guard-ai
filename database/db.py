@@ -218,6 +218,10 @@ class Database:
             rows = cur.execute(sql, args).fetchall()
         return [{**dict(r), "summary": json.loads(r["summary"])} for r in rows]
 
+    def update_analysis_result(self, analysis_id: str, result: dict[str, Any]) -> None:
+        with self.cursor() as cur:
+            cur.execute("UPDATE analyses SET result = ? WHERE id = ?", (json.dumps(result), analysis_id))
+
     def delete_analysis(self, analysis_id: str) -> bool:
         with self.cursor() as cur:
             cur.execute("DELETE FROM analyses WHERE id = ?", (analysis_id,))

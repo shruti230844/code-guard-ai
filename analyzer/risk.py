@@ -24,6 +24,7 @@ from typing import Any
 from analyzer.callgraph import CERTAIN
 
 LOW, MEDIUM, HIGH = "low", "medium", "high"
+BREAKING = ("calls-deleted", "breaks-signature")  # relations that mean "this caller will fail"
 
 
 def level_for(score: float) -> str:
@@ -43,12 +44,16 @@ def assess(changes: dict[str, Any], report: dict[str, Any], graph_callers: dict[
             factors.append({"key": key, "points": round(points, 1), "title": title, "detail": detail,
                             "evidence": evidence[:8], "basis": basis})
 
-    broken = [r for r in affected if r.get("relation") == "calls-deleted"]
+    broken = [r for r in affected if r.get("relation") in BREAKING]
     if broken:
         certain = [r for r in broken if r["confidence"] == CERTAIN]
-        factor("breaking", 40, "Removed code is still called",
-               f"{len(broken)} function(s) still call something this change deletes; they will fail unless updated.",
-               [f"{r['qualname']} ({r['file']}:{r['start_line']}) calls deleted {r['via_name']}" for r in broken],
+        removed = all(r["relation"] == "calls-deleted" for r in broken)
+        factor("breaking", 40, "Removed code is still called" if removed else "Calls will break",
+               f"{len(broken)} function(s) call code in a way this change breaks; they will fail unless updated.",
+               [f"{r['qualname']} ({r['file']}:{r['start_line']}) "
+                + (f"calls deleted {r['via_name']}" if r["relation"] == "calls-deleted"
+                   else f"calls {r['via_name']}: " + "; ".join((r.get("call_check") or {}).get("problems", [])[:2]))
+                for r in broken],
                "verified" if certain else "inferred")
 
     sig = [f for f in code_funcs if f.get("signature_changed") and graph_callers.get(f["id"], 0) > 0]
@@ -98,7 +103,7 @@ def assess(changes: dict[str, Any], report: dict[str, Any], graph_callers: dict[
     notes = []
     if broken:
         level = HIGH
-        notes.append("High because removed code is still called.")
+        notes.append("High because existing calls will fail.")
     only_low_risk = all(f.get("is_test") or f.get("language") == "notebook" for f in funcs) and not broken
     if not code_funcs and changes["stats"]["code_files"] == 0:
         level, score = LOW, min(score, 10.0)
@@ -146,7 +151,7 @@ def _sentence(level: str, factors: list[dict[str, Any]], s: dict[str, Any]) -> s
 
 def component_risk(row: dict[str, Any]) -> str:
     """Risk for one affected function, for colouring lists and graphs."""
-    if row.get("relation") == "calls-deleted":
+    if row.get("relation") in BREAKING:
         return HIGH
     if row.get("api") and row["depth"] <= 2:
         return HIGH if row["confidence"] == CERTAIN else MEDIUM

@@ -437,6 +437,11 @@
   .kv dt { color: var(--muted); } .kv dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
   .hi-row { cursor: pointer; } .hi-row:hover td { background: var(--surface-2); }
   .aff.broken .q { color: var(--bad); }
+  #grCanvas { height: min(68vh, 640px); min-height: 360px; }
+  .gr-legend { display: flex; gap: 6px 16px; flex-wrap: wrap; margin-top: 12px; }
+  .gr-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  pre.cmd { background: var(--pre-bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 8px; color: var(--pre-text); max-height: 260px; overflow: auto; }
+  .ts-run { border-top: 1px solid var(--line); padding: 10px 0; display: grid; gap: 4px; }
   .risk-top { display: flex; gap: 16px; align-items: center; }
   .risk-badge { width: 92px; height: 92px; border-radius: 16px; display: grid; place-content: center; text-align: center; background: color-mix(in srgb, var(--tone) 14%, transparent); color: var(--tone); flex: none; }
   .risk-badge b { font-size: 24px; text-transform: capitalize; letter-spacing: -.02em; } .risk-badge .tiny { text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
@@ -740,6 +745,8 @@
       <button data-tab="overview" class="active"><svg class="i"><use href="#i-home"/></svg>Overview</button>
       <button data-tab="analyze"><svg class="i"><use href="#i-commit"/></svg>Analyze change</button>
       <button data-tab="impact"><svg class="i"><use href="#i-impact"/></svg>Predict impact</button>
+      <button data-tab="graph"><svg class="i"><use href="#i-branch"/></svg>Dependency graph</button>
+      <button data-tab="tests"><svg class="i"><use href="#i-check"/></svg>Test recommendations</button>
       <button data-tab="analyses"><svg class="i"><use href="#i-list"/></svg>Analysis history</button>
       <div class="nav-group">Knowledge</div>
       <button data-tab="chat"><svg class="i"><use href="#i-chat"/></svg>Ask</button>
@@ -978,7 +985,7 @@
         <div class="panel" style="margin-bottom:16px">
           <div class="row" style="margin-bottom:12px"><div class="panel-title" style="margin:0"><span class="ico"><svg class="i"><use href="#i-impact"/></svg></span>Change impact<span class="sub">what else is affected if this changes</span></div><span class="spacer"></span>
             <label class="tiny muted row" style="gap:6px" title="How many levels of callers to follow">Depth<select id="impDepth" style="width:auto;padding:5px 8px"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
-            <div class="seg" id="impMode"><button class="on" data-mode="function">Function</button><button data-mode="commit">Commit</button><button data-mode="diff">My changes</button></div></div>
+            <div class="seg" id="impMode"><button class="on" data-mode="function">What if I change…</button><button data-mode="diff">Paste a diff</button></div></div>
           <div data-imp="function">
             <div class="filterbar" style="max-width:none"><svg class="i" style="color:var(--faint)"><use href="#i-search"/></svg><input id="impSearch" placeholder="Function, method or class, e.g. sign or Signer.get_signature" autocomplete="off"></div>
             <div class="imp-pick" id="impList"></div>
@@ -993,7 +1000,38 @@
             <div class="row" style="margin-top:10px"><span class="tiny muted">Tip: in your local copy run <code>git diff</code> (or <code>git diff main</code>) and paste the result. Nothing is saved.</span><span class="spacer"></span><button class="btn primary" id="impDiffGo">Analyze my changes</button></div>
           </div>
         </div>
-        <div id="impResult"><div class="panel empty"><svg class="i"><use href="#i-impact"/></svg><div>Pick a function to see every function that calls it — directly or through others — and the tests to re-run.</div></div></div>
+        <div class="panel hidden" id="wiPanel" style="margin-bottom:16px">
+          <div class="row" style="margin-bottom:10px"><div class="panel-title" style="margin:0"><span class="ico"><svg class="i"><use href="#i-spark"/></svg></span>What if I change <code id="wiName" style="margin-left:4px"></code></div><span class="spacer"></span>
+            <div class="seg" id="wiChange"><button class="on" data-c="behavior" title="Body changes, parameters stay">Behaviour</button><button data-c="signature" title="Parameters change">Signature</button><button data-c="rename">Rename</button><button data-c="delete">Delete</button></div></div>
+          <details id="wiCodeBox"><summary class="small muted" style="cursor:pointer">Optional: paste the proposed new version of the function (Python) to check every call site against it</summary>
+            <textarea id="wiCode" rows="8" class="mono" style="font-size:12px;resize:vertical;margin-top:8px" placeholder="def compute(x, y=0):&#10;    ..."></textarea></details>
+          <div class="row" style="margin-top:10px"><span class="tiny muted" id="wiHint">Nothing in the repository is changed: this only predicts the impact.</span><span class="spacer"></span><button class="btn primary" id="wiRun"><svg class="i"><use href="#i-impact"/></svg>Predict impact</button></div>
+        </div>
+        <div id="impResult"><div class="panel empty"><svg class="i"><use href="#i-impact"/></svg><div>Pick a function, then choose what kind of change you are planning. You will see every function that would be affected, which calls would break, the risk, and the tests to run.</div></div></div>
+      </section>
+
+      <section data-view="graph" class="hidden">
+        <div class="panel" style="margin-bottom:16px">
+          <div class="row"><div class="panel-title" style="margin:0"><span class="ico"><svg class="i"><use href="#i-branch"/></svg></span>Dependency graph</div><span class="spacer"></span>
+            <select id="grPick" style="width:auto;max-width:420px" aria-label="Analysis"></select>
+            <label class="switch tiny muted"><input type="checkbox" id="grTests" checked> tests</label>
+            <label class="switch tiny muted"><input type="checkbox" id="grDeps" checked> dependencies</label>
+            <label class="switch tiny muted"><input type="checkbox" id="grPossible" checked> name-only links</label>
+            <button class="btn ghost" id="grFit" title="Fit to screen" style="padding:6px 10px"><svg class="i"><use href="#i-target"/></svg></button></div>
+          <div class="gr-legend tiny muted"><span><i style="background:var(--bad)"></i>changed / deleted</span><span><i style="background:var(--warn)"></i>affected (medium/high risk)</span><span><i style="background:var(--accent)"></i>affected (low risk)</span><span><i style="background:var(--t-pr)"></i>test</span><span><i style="background:var(--faint)"></i>dependency</span><span><b>- - -</b> matched by name only</span><span>arrows: caller → called</span></div>
+        </div>
+        <div class="grid g-main">
+          <div class="panel" style="padding:0;overflow:hidden"><div id="grCanvas"></div></div>
+          <div class="panel" style="align-self:start"><div class="panel-title"><span class="ico"><svg class="i"><use href="#i-info"/></svg></span>Details</div><div id="grInfo" class="small muted">Click a node to see why it is in the graph.</div></div>
+        </div>
+      </section>
+
+      <section data-view="tests" class="hidden">
+        <div class="panel" style="margin-bottom:16px">
+          <div class="row"><div class="panel-title" style="margin:0"><span class="ico"><svg class="i"><use href="#i-check"/></svg></span>Test recommendations</div><span class="spacer"></span>
+            <select id="tsPick" style="width:auto;max-width:420px" aria-label="Analysis"></select></div>
+        </div>
+        <div id="tsBody"></div>
       </section>
     </div>
   </div>
@@ -1218,7 +1256,7 @@ function switchTab(tab) {
 }
 function refreshView() {
   ({ commits: loadCommits, kb: loadKb, latency: loadLatency, eval: loadEval, impact: loadImpact, overview: loadOverview,
-     analyze: loadAnalyzePage, analyses: loadHistory, settings: loadSettings }[state.tab] || (() => {}))();
+     analyze: loadAnalyzePage, analyses: loadHistory, settings: loadSettings, graph: loadGraphPage, tests: loadTestsPage }[state.tab] || (() => {}))();
 }
 $$("#tabs button").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 
@@ -1659,7 +1697,7 @@ function renderAnalysis(rec) {
   const fs = st.functions_by_status || {};
   let html = `<div class="panel" style="margin-bottom:16px"><div class="an-head"><div style="min-width:0;flex:1"><div class="tiny muted" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700">Analysis ${esc(rec.id)}</div>
       <h3>${esc(rec.title)}</h3><div class="small muted">${esc(ch.labels.base)} <code>${esc(short(ch.base))}</code> → ${esc(ch.labels.head)} <code>${esc(short(ch.head))}</code> · ${esc(fmtWhen(rec.created_at))} · analysed in ${fmtMs(rec.duration_ms)}</div></div>
-      ${riskChip(rec.risk_level)}</div></div>`;
+      ${analysisActions(rec)}</div></div>`;
   html += `<div class="kpis">${kpi("var(--accent)", "file", "Files changed", st.files, `<span class="plus">+${st.added_lines}</span> <span class="minus">−${st.removed_lines}</span> · ${plural(st.code_files, "code file")}`)}
     ${kpi("var(--t-commit)", "code", "Functions changed", st.functions, `${fs.modified || 0} modified · ${fs.added || 0} added · ${fs.deleted || 0} deleted`)}
     ${kpi("var(--t-issue)", "impact", "Affected functions", s.code, `${s.direct} direct${s.possible ? ` · ${s.possible} by name only` : ""}`)}
@@ -1681,7 +1719,7 @@ function renderAnalysis(rec) {
         ${s.truncated ? `<div class="source-note">${icon("info")}<span>More callers exist beyond ${plural(s.max_depth, "level")}. Run again with a larger depth to follow them.</span></div>` : ""}</div></div>
     <div style="display:grid;gap:16px;align-content:start">
       <div class="panel"><div class="panel-title"><span class="ico">${icon("file")}</span>Changed files<span class="sub">${plural(ch.files.length, "file")}</span></div><div class="table-wrap"><table class="t"><thead><tr><th>Status</th><th>File</th><th class="num">Lines</th><th class="num">Fns</th></tr></thead><tbody>${files}</tbody></table></div></div>
-      <div class="panel"><div class="panel-title"><span class="ico">${icon("check")}</span>Tests to re-run</div>${tests.length ? tests.map(t => `<div class="small mono" style="padding:3px 0;overflow-wrap:anywhere">${esc(t.qualname)} <span class="tiny muted">${esc(t.file)}</span></div>`).join("") : '<div class="small muted">No test reaches the changed code. Consider adding one.</div>'}</div>
+      ${r.tests ? testsPanel(r.tests) : `<div class="panel"><div class="panel-title"><span class="ico">${icon("check")}</span>Tests to re-run</div>${tests.length ? tests.map(t => `<div class="small mono" style="padding:3px 0;overflow-wrap:anywhere">${esc(t.qualname)} <span class="tiny muted">${esc(t.file)}</span></div>`).join("") : '<div class="small muted">No test reaches the changed code. Consider adding one.</div>'}</div>`}
       ${(imp.apis || []).length ? `<div class="panel"><div class="panel-title"><span class="ico">${icon("cloud")}</span>API endpoints</div>${imp.apis.map(a => `<div class="small" style="padding:3px 0"><span class="chip ${a.how === "changed" ? "warn" : ""} mono">${esc(a.api)}</span> <span class="mono">${esc(a.function)}</span> <span class="tiny muted">${esc(a.how)}</span></div>`).join("")}</div>` : ""}
       ${(imp.importers || []).length ? `<div class="panel"><div class="panel-title"><span class="ico">${icon("branch")}</span>Imports the changed files<span class="sub">module-level dependency only</span></div>${imp.importers.map(i => `<div class="small" style="padding:3px 0"><span class="mono">${esc(i.file)}</span>${i.is_test ? ' <span class="chip ok">test</span>' : ""}<div class="tiny muted">imports ${i.imports.map(esc).join(", ")}</div></div>`).join("")}</div>` : ""}
       <div class="source-note">${icon("info")}<span>Static analysis of the code at the newer version: ${r.graph_stats.functions} functions, ${r.graph_stats.links} call links. "By name only" links are inferred, not verified. Detect ${fmtMs(r.timings.detect_ms)} · graph ${fmtMs(r.timings.graph_ms)} · impact ${fmtMs(r.timings.impact_ms)}.</span></div>
@@ -1787,13 +1825,173 @@ $("#impSearch").addEventListener("keydown", e => { if (e.key === "Enter") { e.pr
 $("#impList").addEventListener("click", e => { const b = e.target.closest("[data-fn]"); if (b) runFunctionImpact(b.dataset.fn); });
 $("#impDepth").addEventListener("change", () => { if (impLast) impLast(); });
 
-async function runFunctionImpact(id) {
-  impLast = () => runFunctionImpact(id);
+let wiTarget = null, wiChangeType = "behavior";
+function runFunctionImpact(id) {  // pick a function -> What-If with the chosen change type (behaviour by default)
+  wiTarget = id;
   $$("#impList .imp-opt").forEach(b => b.classList.toggle("on", b.dataset.fn === id));
-  impLoading("Tracing everything that calls it…"); const asked = state.current;
-  try { const d = await impGet(`/api/impact?function=${encodeURIComponent(id)}&depth=${depthQ()}&${repoQ()}`); if (asked === state.current) renderImpact(d); }
-  catch (err) { impError(err.message); }
+  $("#wiPanel").classList.remove("hidden");
+  $("#wiName").textContent = id.split("::").pop();
+  runWhatIf();
 }
+$("#wiChange").addEventListener("click", e => {
+  const b = e.target.closest("[data-c]"); if (!b) return;
+  wiChangeType = b.dataset.c; $$("#wiChange button").forEach(x => x.classList.toggle("on", x === b));
+  if (wiChangeType === "signature") $("#wiCodeBox").open = true;
+  if (wiTarget) runWhatIf();
+});
+$("#wiRun").addEventListener("click", () => { if (wiTarget) runWhatIf(); });
+async function runWhatIf() {
+  impLast = runWhatIf;
+  const code = $("#wiCode").value.trim(), asked = state.current;
+  impLoading(code ? "Checking every call site against the proposed code…" : "Tracing everything that depends on it…");
+  try {
+    const rec = await apiJson("/what-if", { method: "POST", body: JSON.stringify({ repository: state.current, function: wiTarget, change: code ? null : wiChangeType, new_code: code || null, depth: Number(depthQ()) }) });
+    if (asked === state.current) { lastAnalysis = rec; renderWhatIf(rec); }
+  } catch (err) { impError(err.message); }
+}
+function renderWhatIf(rec) {
+  const r = rec.result, imp = r.impact, s = imp.summary, t = r.target;
+  wiChangeType = r.change; $$("#wiChange button").forEach(x => x.classList.toggle("on", x.dataset.c === r.change));
+  const changeText ={ behavior: "change its behaviour (same parameters)", signature: "change its parameters", rename: "rename it", delete: "delete it" }[r.change];
+  const broken = imp.affected.filter(a => ["breaks-signature", "calls-deleted"].includes(a.relation));
+  let html = `<div class="panel" style="margin-bottom:16px"><div class="an-head">${kindIco(t)}<div style="min-width:0;flex:1"><div class="tiny muted" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700">What if you ${esc(changeText)}</div><h3 class="mono">${esc(t.qualname)}</h3><div class="small muted">${where(t)}${t.signature ? ` · <code>${esc(t.signature)}</code>` : ""}</div></div>
+    ${analysisActions(rec)}</div>${(r.notes || []).map(n => `<div class="source-note">${icon("info")}<span>${esc(n)}</span></div>`).join("")}</div>`;
+  html += riskPanel(r.risk);
+  html += `<div class="kpis">${kpi("var(--accent)", "target", "Direct callers", s.direct, "call or use it directly")}
+    ${kpi("var(--t-issue)", "impact", "Affected functions", s.code, s.possible ? `${s.possible} matched by name only` : "all links certain")}
+    ${kpi("var(--bad)", "x", "Calls that would break", broken.length, broken.length ? "must be updated with the change" : "none")}
+    ${kpi("var(--t-pr)", "check", "Tests to run", (r.tests?.tests || []).length, "see Test recommendations")}</div>`;
+  const levels = {}; imp.affected.forEach(a => (levels[a.depth] = levels[a.depth] || []).push(a));
+  const levelName = n => n === 1 ? "Direct callers" : n === 2 ? "Called through those" : `${n} steps away`;
+  const aff = imp.affected.length ? Object.keys(levels).sort((a, b) => a - b).map(n => `<div class="level"><div class="level-head"><span class="n">${n}</span>${levelName(Number(n))}<span class="faint" style="text-transform:none;letter-spacing:0;font-weight:500">· ${levels[n].length}</span></div>${levels[n].map(affRow).join("")}</div>`).join("")
+    : `<div class="empty">${icon("check")}<div class="small">Nothing in the repository calls it, so the change stays local.</div></div>`;
+  const checks = Object.entries(r.call_checks || {});
+  html += `<div class="grid g-main"><div class="panel"><div class="panel-title"><span class="ico">${icon("impact")}</span>Would be affected</div>${aff}</div>
+    <div style="display:grid;gap:16px;align-content:start">
+      ${checks.length ? `<div class="panel"><div class="panel-title"><span class="ico">${icon("code")}</span>Call sites checked</div>${checks.map(([id, c]) => `<div class="small" style="padding:4px 0;border-top:1px solid var(--line)"><span class="mono">${esc(id.split("::").pop())}</span> <span class="chip ${c.breaks ? "bad" : "ok"}">${c.breaks ? "breaks" : "compatible"}</span><span class="tiny muted"> ${plural(c.call_sites, "call")}</span>${c.problems.map(p => `<div class="tiny" style="color:${c.breaks ? "var(--bad)" : "var(--muted)"}">${esc(p)}</div>`).join("")}</div>`).join("")}</div>` : ""}
+      ${(r.new_calls || []).length ? `<div class="panel"><div class="panel-title"><span class="ico">${icon("branch")}</span>New dependencies</div>${r.new_calls.map(c => `<div class="small"><span class="mono">${esc(c.qualname)}</span> <span class="tiny muted">${esc(c.file)}</span></div>`).join("")}</div>` : ""}
+      ${testsPanel(r.tests)}
+    </div></div>`;
+  $("#impResult").innerHTML = html;
+}
+function testsPanel(tests) {
+  const list = tests?.tests || [];
+  return `<div class="panel"><div class="panel-title"><span class="ico">${icon("check")}</span>Tests to run<span class="sub">${list.length}</span></div>
+    ${list.length ? list.slice(0, 12).map(t => `<div class="small" style="padding:3px 0"><span class="chip ${t.basis === "inferred" ? "warn" : "ok"}">${esc(t.basis)}</span> <span class="mono" style="overflow-wrap:anywhere">${esc(t.qualname || t.file)}</span><div class="tiny muted">${esc(t.reason)}</div></div>`).join("") + (list.length > 12 ? `<div class="tiny muted">+${list.length - 12} more on the Test recommendations page</div>` : "")
+      : `<div class="small muted">${esc(tests?.note || "No tests found.")}</div>`}</div>`;
+}
+function analysisActions(rec) {
+  return `<div class="row"><button class="btn" data-goto="graph" data-id="${esc(rec.id)}">${icon("branch")}Graph</button><button class="btn" data-goto="tests" data-id="${esc(rec.id)}">${icon("check")}Tests</button>${riskChip(rec.risk_level)}</div>`;
+}
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-goto]"); if (!g) return;
+  pickedAnalysis = g.dataset.id; switchTab(g.dataset.goto);
+});
+
+// ---- dependency graph (Cytoscape.js, loaded on first use)
+let pickedAnalysis = null, cy = null, cyLoading = null, graphData = null;
+function loadScript(src) { return new Promise((ok, fail) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => fail(new Error("Could not load the graph library (offline?)")); document.head.appendChild(s); }); }
+async function fillAnalysisPicker(sel) {
+  const list = (await apiJson(`/analyses?limit=100&repository=${encodeURIComponent(state.current)}`)).analyses;
+  if (!pickedAnalysis || !list.some(a => a.id === pickedAnalysis)) pickedAnalysis = lastAnalysis?.repository === state.current ? lastAnalysis.id : list[0]?.id || null;
+  $(sel).innerHTML = list.length ? list.map(a => `<option value="${esc(a.id)}" ${a.id === pickedAnalysis ? "selected" : ""}>${esc(a.title)} · ${esc(fmtWhen(a.created_at))}${a.risk_level ? ` · ${a.risk_level} risk` : ""}</option>`).join("") : '<option value="">No analyses yet</option>';
+  return list.length > 0;
+}
+async function loadGraphPage() {
+  try {
+    if (!(await fillAnalysisPicker("#grPick"))) { $("#grCanvas").innerHTML = `<div class="empty">${icon("branch")}<div class="small">Run an analysis first (Analyze change or Predict impact).</div></div>`; return; }
+    cyLoading = cyLoading || loadScript("https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js");
+    await cyLoading;
+    graphData = await apiJson(`/analysis/${encodeURIComponent(pickedAnalysis)}/graph`);
+    drawGraph();
+  } catch (err) { $("#grCanvas").innerHTML = panelError(err.message); cyLoading = null; }
+}
+function drawGraph() {
+  if (!graphData || !window.cytoscape) return;
+  const showTests = $("#grTests").checked, showDeps = $("#grDeps").checked, showPossible = $("#grPossible").checked;
+  const keep = new Set(graphData.nodes.filter(n => (showTests || n.role !== "test") && (showDeps || n.role !== "dependency")).map(n => n.id));
+  const color = n => n.role === "changed" || n.role === "deleted" ? cssVar("--bad") : n.role === "test" ? cssVar("--t-pr") : n.role === "dependency" ? cssVar("--faint") : n.risk === "high" || n.risk === "medium" ? cssVar("--warn") : cssVar("--accent");
+  const elements = [
+    ...graphData.nodes.filter(n => keep.has(n.id)).map(n => ({ data: { id: n.id, label: n.label, color: color(n), level: n.level, raw: n }, classes: n.role })),
+    ...graphData.edges.filter(e => keep.has(e.source) && keep.has(e.target) && (showPossible || e.confidence === "certain")).map((e, i) => ({ data: { id: `e${i}`, source: e.source, target: e.target, relation: e.relation }, classes: e.confidence === "certain" ? "" : "possible" })),
+  ];
+  cy?.destroy();
+  $("#grCanvas").innerHTML = "";
+  if (!elements.length) { $("#grCanvas").innerHTML = `<div class="empty small">Nothing to draw for this analysis.</div>`; return; }
+  const text = cssVar("--text"), line = cssVar("--line-2");
+  cy = cytoscape({
+    container: $("#grCanvas"), elements, wheelSensitivity: 0.25,
+    style: [
+      { selector: "node", style: { "background-color": "data(color)", label: "data(label)", color: text, "font-size": 10, "text-valign": "bottom", "text-margin-y": 4, width: 18, height: 18, "text-wrap": "ellipsis", "text-max-width": 140 } },
+      { selector: "node.changed, node.deleted", style: { width: 28, height: 28, "border-width": 3, "border-color": cssVar("--surface"), "font-weight": 700 } },
+      { selector: "node.test", style: { shape: "round-rectangle" } },
+      { selector: "node.dependency", style: { shape: "diamond", opacity: 0.8 } },
+      { selector: "edge", style: { width: 1.4, "line-color": line, "target-arrow-color": line, "target-arrow-shape": "triangle", "curve-style": "bezier", "arrow-scale": 0.8 } },
+      { selector: "edge.possible", style: { "line-style": "dashed" } },
+      { selector: ":selected", style: { "border-width": 3, "border-color": cssVar("--accent") } },
+    ],
+    // rings: the change in the centre, its dependencies next, then each level of callers further out
+    layout: { name: "concentric", concentric: n => { const l = n.data("level"); return l === 0 ? 100 : l < 0 ? 95 : 100 - 10 * l; },
+              levelWidth: () => 5, minNodeSpacing: 14, spacingFactor: 0.9, padding: 24, animate: false },
+  });
+  cy.on("tap", "node", ev => {
+    const n = ev.target.data("raw"), out = ev.target.outgoers("edge").map(e => e.target().data("label")), inc = ev.target.incomers("edge").map(e => e.source().data("label"));
+    $("#grInfo").innerHTML = `<div class="mono" style="font-weight:700;color:var(--text)">${esc(n.label)}</div><div class="tiny">${esc(n.file)}</div>
+      <div style="margin:8px 0">${n.role === "changed" || n.role === "deleted" ? `<span class="chip bad">${esc(n.status || n.role)}</span>` : n.role === "test" ? '<span class="chip ok">test</span>' : n.role === "dependency" ? '<span class="chip">dependency of the change</span>' : `<span class="chip">${n.level} step${n.level === 1 ? "" : "s"} from the change</span>`} ${n.risk ? riskChip(n.risk) : ""} ${n.confidence !== "certain" ? '<span class="chip warn">matched by name</span>' : ""}</div>
+      ${out.length ? `<div><b>Calls</b>: ${out.map(esc).join(", ")}</div>` : ""}${inc.length ? `<div><b>Called by</b>: ${inc.map(esc).join(", ")}</div>` : ""}`;
+  });
+}
+$("#grPick").addEventListener("change", e => { pickedAnalysis = e.target.value; loadGraphPage(); });
+["#grTests", "#grDeps", "#grPossible"].forEach(s => $(s).addEventListener("change", drawGraph));
+$("#grFit").addEventListener("click", () => cy?.fit(undefined, 24));
+
+// ---- test recommendations (+ sandbox runs in local mode)
+let serverSettings = null;
+async function loadTestsPage() {
+  try {
+    if (!(await fillAnalysisPicker("#tsPick"))) { $("#tsBody").innerHTML = `<div class="panel empty">${icon("check")}<div class="small">Run an analysis first.</div></div>`; return; }
+    serverSettings = serverSettings || await apiJson("/settings");
+    renderTests(await apiJson(`/analysis/${encodeURIComponent(pickedAnalysis)}`));
+  } catch (err) { $("#tsBody").innerHTML = panelError(err.message); }
+}
+function renderTests(rec) {
+  const tr = rec.result.tests || { tests: [], commands: [] }, list = tr.tests;
+  const runnable = list.filter(t => t.file.endsWith(".py"));
+  const counts = tr.counts || {};
+  let html = `<div class="kpis">${kpi("var(--t-pr)", "check", "Recommended", list.length, `${counts.verified || 0} verified · ${counts.inferred || 0} inferred · ${counts.changed || 0} changed`)}</div>`;
+  html += `<div class="grid g-main"><div class="panel"><div class="row" style="margin-bottom:10px"><div class="panel-title" style="margin:0"><span class="ico">${icon("list")}</span>${esc(rec.title)}</div><span class="spacer"></span>
+      ${runnable.length ? `<button class="btn ghost" id="tsAll">Select all</button>` : ""}</div>
+    ${list.length ? `<div class="table-wrap"><table class="t"><thead><tr><th></th><th>Test</th><th>Basis</th><th>Why</th></tr></thead><tbody>${list.map((t, i) => `<tr><td>${t.file.endsWith(".py") ? `<input type="checkbox" class="ts-pick" data-node="${esc(t.nodeid)}" ${i < 50 ? "checked" : ""} aria-label="Select ${esc(t.nodeid)}" style="width:auto">` : ""}</td><td class="mono" style="font-size:12px;overflow-wrap:anywhere;min-width:240px">${esc(t.nodeid)}</td><td><span class="chip ${t.basis === "inferred" ? "warn" : "ok"}">${esc(t.basis)}</span></td><td class="small muted">${esc(t.reason)}</td></tr>`).join("")}</tbody></table></div>`
+      : `<div class="empty small">${esc(tr.note || "No tests reach the change.")}</div>`}</div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="panel"><div class="panel-title"><span class="ico">${icon("code")}</span>Run them yourself</div>${(tr.commands || []).map(c => `<pre class="cmd mono">${esc(c.command)}</pre><button class="btn ghost" data-copy="${esc(c.command)}" style="padding:4px 8px">${icon("doc")}Copy</button>`).join("") || '<div class="small muted">Nothing to run.</div>'}</div>
+      <div class="panel"><div class="panel-title"><span class="ico">${icon("shield")}</span>Run in a sandbox</div>
+        ${serverSettings?.test_sandbox ? `<div class="small muted" style="margin-bottom:10px">Selected Python tests run in a throwaway Podman container: dependencies are installed first, then tests run with no network, 1 GB memory, 1 CPU and a time limit, on a copy of the analysed version.</div><button class="btn primary" id="tsRun" ${runnable.length ? "" : "disabled"}>${icon("bolt")}Run selected tests</button>`
+          : '<div class="small muted">Disabled on this server. Run CodeGuard AI on your own computer (local mode) to run tests in a sandbox, or use the command above.</div>'}
+        <div id="tsRuns" style="margin-top:12px">${(rec.result.test_runs || []).map(testRun).join("")}</div></div>
+    </div></div>`;
+  $("#tsBody").innerHTML = html;
+}
+function testRun(run) {
+  const c = run.counts || {};
+  return `<div class="ts-run"><div class="row"><span class="chip ${run.status === "passed" ? "ok" : "bad"}">${esc(run.status)}</span><span class="tiny muted">${esc(fmtWhen(run.ran_at))} · ${run.seconds} s</span></div>
+    ${run.counts ? `<div class="small">${c.passed || 0} passed · ${c.failed || 0} failed · ${c.error || 0} errors · ${c.skipped || 0} skipped</div>` : ""}
+    ${(run.tests || []).filter(t => t.outcome !== "passed").slice(0, 10).map(t => `<div class="tiny" style="color:var(--bad)">${esc(t.test)}: ${esc(t.message)}</div>`).join("")}
+    ${run.output ? `<details><summary class="tiny muted">output</summary><pre class="cmd mono">${esc(run.output)}</pre></details>` : ""}</div>`;
+}
+$("#tsPick").addEventListener("change", e => { pickedAnalysis = e.target.value; loadTestsPage(); });
+$("#tsBody").addEventListener("click", async e => {
+  if (e.target.closest("#tsAll")) { $$(".ts-pick").forEach(c => { c.checked = true; }); return; }
+  const cp = e.target.closest("[data-copy]");
+  if (cp) { try { await navigator.clipboard.writeText(cp.dataset.copy); toast("Command copied"); } catch { toast("Copy failed: select the text instead"); } return; }
+  const run = e.target.closest("#tsRun"); if (!run) return;
+  const tests = $$(".ts-pick").filter(c => c.checked).map(c => c.dataset.node);
+  if (!tests.length) { toast("Select at least one test"); return; }
+  run.disabled = true; run.innerHTML = `${icon("refresh", 'style="animation:spin 1s linear infinite"')}Running ${tests.length} test(s)…`;
+  try { const res = await apiJson(`/analysis/${encodeURIComponent(pickedAnalysis)}/tests/run`, { method: "POST", body: JSON.stringify({ tests }) }); $("#tsRuns").insertAdjacentHTML("afterbegin", testRun(res)); }
+  catch (err) { $("#tsRuns").insertAdjacentHTML("afterbegin", `<div class="error small">${esc(err.message)}</div>`); }
+  finally { run.disabled = false; run.innerHTML = `${icon("bolt")}Run selected tests`; }
+});
 async function loadImpCommits() {
   const asked = state.current;
   try {
@@ -1823,8 +2021,9 @@ $("#impDiffGo").addEventListener("click", runDiffImpact);
 
 const fnLink = f => f.url ? `<a class="btn ghost" href="${esc(f.url)}" target="_blank" rel="noopener" title="Open on GitHub">${icon("ext", 'style="width:13px;height:13px"')}</a>` : "";
 function affRow(r) {
-  const how = { reference: "uses it as a value (callback, registry, decorator)", member: "is a method of", "calls-deleted": "still calls the deleted" }[r.relation] || "calls";
-  return `<div class="aff${r.relation === "calls-deleted" ? " broken" : ""}">${kindIco(r)}<div style="min-width:0"><div class="q">${r.risk ? `<span class="rdot ${esc(r.risk)}" title="${esc(r.risk)} risk"></span>` : ""}${esc(qn(r))}${r.is_test ? ' <span class="chip ok" style="vertical-align:1px">test</span>' : ""}${r.api ? ` <span class="chip mono" style="vertical-align:1px">${esc(r.api)}</span>` : ""}</div>
+  const how = { reference: "uses it as a value (callback, registry, decorator)", member: "is a method of", "calls-deleted": "still calls the deleted",
+    "breaks-signature": "calls it in a way the new parameters reject:", "must-update": "calls it: review this call after changing the parameters of" }[r.relation] || "calls";
+  return `<div class="aff${["calls-deleted", "breaks-signature"].includes(r.relation) ? " broken" : ""}">${kindIco(r)}<div style="min-width:0"><div class="q">${r.risk ? `<span class="rdot ${esc(r.risk)}" title="${esc(r.risk)} risk"></span>` : ""}${esc(qn(r))}${r.is_test ? ' <span class="chip ok" style="vertical-align:1px">test</span>' : ""}${r.api ? ` <span class="chip mono" style="vertical-align:1px">${esc(r.api)}</span>` : ""}</div>
     <div class="w">${where(r)} · ${how} <code>${esc(r.via_name === "<module>" ? "top-level code" : r.via_name)}</code></div></div>
     <div class="acts">${r.confidence === "possible" ? '<span class="chip warn" title="Matched by name only: the object it is called on could be of another type">possible</span>' : ""}<button class="btn ghost" data-trace="${esc(r.id)}" title="Show what this one affects">${icon("impact", 'style="width:13px;height:13px"')}</button>${fnLink(r)}</div></div>`;
 }
