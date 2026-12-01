@@ -14,6 +14,7 @@ def test_redact_removes_tokens_and_auth_headers():
     assert "AUTHORIZATION: bearer [redacted]" in out
     assert redact("AUTHORIZATION: basic eDphYmM=") == "AUTHORIZATION: basic [redacted]"
     assert redact("nothing secret here") == "nothing secret here"
+    assert redact(out) == out  # running it again changes nothing
 
 
 def test_git_auth_uses_basic_auth():

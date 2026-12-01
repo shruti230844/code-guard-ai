@@ -7,7 +7,7 @@ import re
 
 _PATTERNS = [
     re.compile(r"\b(?:github_pat_|gh[pousr]_)[A-Za-z0-9_]{10,}"),  # GitHub tokens
-    re.compile(r"(?i)(authorization:\s*(?:basic|bearer|token)\s+)[^\s'\"\]]+"),  # auth headers
+    re.compile(r"(?i)(authorization:\s*(?:basic|bearer|token)\s+)(?!\[redacted\])[^\s'\"\]]+"),  # auth headers
 ]
 
 
