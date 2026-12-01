@@ -1,0 +1,66 @@
+# CodeGuard AI on pull requests: analyse the PR's changes against its base branch, post (or update) one
+# comment with the risk, affected functions and tests to run, and warn on high-risk changes.
+# Runs entirely in GitHub Actions (no server, no secrets beyond the default GITHUB_TOKEN).
+name: CodeGuard AI impact
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: codeguard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  impact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0  # full history: the analysis compares the PR head with its merge base
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Install the analyzer
+        run: pip install -q GitPython==3.2.1 tree-sitter==0.27.0 tree-sitter-language-pack==1.28.0
+      - name: Analyse the pull request
+        id: analyse
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          set +e
+          python -m analyzer.cli --base "$BASE_SHA" --head "$HEAD_SHA" --depth 3 --format markdown \
+            --title "PR: $PR_TITLE" --output codeguard.md --fail-on high
+          code=$?
+          python -m analyzer.cli --base "$BASE_SHA" --head "$HEAD_SHA" --depth 3 --format json --output codeguard.json
+          cat codeguard.md >> "$GITHUB_STEP_SUMMARY"
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" = "1" ]; then exit 1; fi
+      - name: Post or update the PR comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          id=$(gh api "repos/${{ github.repository }}/issues/$PR/comments" --paginate \
+                 --jq '[.[] | select(.body | contains("<!-- codeguard-ai-report -->"))][0].id // empty')
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/${{ github.repository }}/issues/comments/$id" -F body=@codeguard.md > /dev/null
+          else
+            gh pr comment "$PR" --body-file codeguard.md
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: codeguard-report
+          path: codeguard.json
+      - name: Warn on high risk
+        if: steps.analyse.outputs.exit == '2'
+        run: |
+          echo "::warning title=CodeGuard AI::High-risk change: see the CodeGuard AI comment for what can break and which tests to run."
+          # To block merging high-risk changes instead of warning, replace the line above with: exit 1

@@ -68,6 +68,43 @@ def test_call_interface_ignores_type_annotations():
     assert ts1.params == ts2.params == "a, b?, c=" and ts3.params == "a, b"
 
 
+TYPED = {
+    "svc/__init__.py": "",
+    "svc/repo.py": (
+        "class Repo:\n    def __init__(self, path):\n        self.path = path\n\n"
+        "    @property\n    def ready(self):\n        return self.check()\n\n"
+        "    def check(self):\n        return True\n\n"
+        "    def info(self):\n        return self.path\n"
+    ),
+    "svc/service.py": (
+        "from fastapi import APIRouter\nfrom svc.repo import Repo\n\nrouter = APIRouter(prefix='/api/repos')\n\n\n"
+        "class Service:\n    def __init__(self):\n        self.repo = Repo('x')\n\n"
+        "    def status(self):\n        return self.repo.info()\n\n\n"
+        "def describe(repo: Repo):\n    return repo.info() if repo.ready else None\n\n\n"
+        "def build():\n    r = Repo('y')\n    return r.info()\n\n\n"
+        "@router.get('/{name}/info')\ndef info_route(name: str):\n    return build()\n"
+    ),
+    "tests/test_api.py": "def test_info(client):\n    assert client.get(f'/api/repos/{1}/info?x=1').status_code == 200\n",
+}
+
+
+def test_types_properties_and_http_routes():
+    from analyzer.callgraph import CERTAIN, POSSIBLE
+
+    graph = build_call_graph(Path("."), TYPED)
+    calls = graph.calls
+    info = "svc/repo.py::Repo.info"
+    assert calls["svc/service.py::Service.status"][info].confidence == CERTAIN  # self.repo = Repo(...)
+    assert calls["svc/service.py::describe"][info].confidence == CERTAIN  # repo: Repo
+    assert calls["svc/service.py::build"][info].confidence == CERTAIN  # r = Repo(...)
+    assert calls["svc/service.py::describe"]["svc/repo.py::Repo.ready"].kind == "call"  # property read runs it
+    assert graph.functions["svc/service.py::info_route"].api == "GET /api/repos/{name}/info"  # router prefix
+    edge = calls["tests/test_api.py::test_info"]["svc/service.py::info_route"]
+    assert edge.confidence == POSSIBLE and edge.kind == "http"  # matched by URL
+    tests = {r["qualname"] for r in impact(graph, [info], max_depth=4)["affected"] if r["is_test"]}
+    assert tests == {"test_info"}  # test -> route -> build -> Repo.info
+
+
 def test_python_routes_and_file_imports():
     graph = build_call_graph(Path("."), PY_API)
     assert graph.functions["api/routes.py::items"].api == "GET /items"

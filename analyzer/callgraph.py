@@ -61,6 +61,7 @@ class FunctionInfo:
     api: str | None = None  # HTTP endpoint this function serves, e.g. "GET /users/{id}" (FastAPI/Flask/Express)
     signature: str | None = None  # parameter list (and return annotation), for display
     params: str | None = None  # parameter names, kinds and defaults WITHOUT type annotations: the call interface
+    is_property: bool = False  # @property / cached_property: reading the attribute runs the function
 
     def public(self) -> dict[str, Any]:
         return asdict(self)
@@ -196,9 +197,35 @@ class _PyModule:
         return ".".join(parts[: len(parts) - (level - 1)] if level > 1 else parts)
 
 
+_ROUTER_FACTORIES = {"APIRouter": "prefix", "Blueprint": "url_prefix", "Router": "prefix"}
+
+
+def _router_prefixes(tree: ast.Module) -> dict[str, str]:
+    """`router = APIRouter(prefix="/api/x")` / `bp = Blueprint(..., url_prefix="/x")` -> {"router": "/api/x"}."""
+    out: dict[str, str] = {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Call) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            fn = node.value.func
+            name = fn.id if isinstance(fn, ast.Name) else fn.attr if isinstance(fn, ast.Attribute) else ""
+            key = _ROUTER_FACTORIES.get(name)
+            if key:
+                prefix = next((k.value.value for k in node.value.keywords if k.arg == key and isinstance(k.value, ast.Constant)), "")
+                out[node.targets[0].id] = str(prefix or "")
+    return out
+
+
+def _is_property(node: ast.FunctionDef | ast.AsyncFunctionDef) -> bool:
+    for d in node.decorator_list:
+        name = d.id if isinstance(d, ast.Name) else d.attr if isinstance(d, ast.Attribute) else ""
+        if name in ("property", "cached_property"):
+            return True
+    return False
+
+
 def _py_defs(rel: str, tree: ast.Module) -> _PyModule:
     mod = _PyModule(rel, tree)
     test_file = _is_test_path(rel)
+    prefixes = _router_prefixes(tree)
     lines = max((getattr(n, "end_lineno", 1) or 1 for n in ast.walk(tree) if hasattr(n, "end_lineno")), default=1)
     mod.defs["<module>"] = (tree, FunctionInfo(f"{rel}::<module>", "<module>", "<module>", rel, 1, lines, "module", "python", None, test_file))
 
@@ -210,7 +237,8 @@ def _py_defs(rel: str, tree: ast.Module) -> _PyModule:
                 kind = "method" if class_name else "function"
                 is_test = (test_file or rel.endswith(".ipynb")) and (child.name.startswith("test") or bool(class_name and class_name.split(".")[-1].startswith("Test")))
                 info = FunctionInfo(f"{rel}::{qual}", child.name, qual, rel, start, child.end_lineno or child.lineno, kind, "python", class_name, is_test,
-                                    api=_py_route(child.decorator_list), signature=_py_signature(child), params=_py_params(child))
+                                    api=_py_route(child.decorator_list, prefixes), signature=_py_signature(child), params=_py_params(child),
+                                    is_property=_is_property(child))
                 mod.defs[qual] = (child, info)
                 collect(child, qual + ".", None)
             elif isinstance(child, ast.ClassDef):
@@ -271,22 +299,53 @@ def _py_params(node: ast.FunctionDef | ast.AsyncFunctionDef) -> str:
 _HTTP_VERBS = {"get", "post", "put", "patch", "delete", "head", "options", "websocket"}
 
 
-def _py_route(decorators: list[ast.expr]) -> str | None:
-    """`@app.get("/x")`, `@router.post("/x")`, `@app.route("/x", methods=["POST"])` -> "GET /x" (FastAPI, Flask, ...)."""
+def _py_route(decorators: list[ast.expr], prefixes: dict[str, str] | None = None) -> str | None:
+    """`@app.get("/x")`, `@router.post("/x")`, `@app.route("/x", methods=["POST"])` -> "GET /x" (FastAPI, Flask, ...).
+
+    A module-level `router = APIRouter(prefix="/api")` is prepended (`@router.get("/x")` -> "GET /api/x")."""
     for d in decorators:
         if not (isinstance(d, ast.Call) and isinstance(d.func, ast.Attribute) and d.args):
             continue
         first = d.args[0]
         if not (isinstance(first, ast.Constant) and isinstance(first.value, str)):
             continue
+        owner = d.func.value.id if isinstance(d.func.value, ast.Name) else ""
+        path = (prefixes or {}).get(owner, "") + first.value
         attr = d.func.attr.lower()
         if attr in _HTTP_VERBS:
-            return f"{attr.upper()} {first.value}"
+            return f"{attr.upper()} {path or '/'}"
         if attr in ("route", "api_route"):
             methods = next((k.value for k in d.keywords if k.arg == "methods"), None)
             names = [e.value.upper() for e in getattr(methods, "elts", []) if isinstance(e, ast.Constant) and isinstance(e.value, str)]
-            return f"{'|'.join(names) or 'GET'} {first.value}"
+            return f"{'|'.join(names) or 'GET'} {path or '/'}"
     return None
+
+
+_ROUTE_PARAM = re.compile(r"\{[^}/]+\}|:[A-Za-z_]\w*")
+
+
+def route_regex(template: str) -> re.Pattern[str]:
+    """"/users/{id}" or "/users/:id" -> a regex that matches concrete request paths (and f-string placeholders)."""
+    parts, last = [], 0
+    for m in _ROUTE_PARAM.finditer(template):
+        parts.append(re.escape(template[last:m.start()]))
+        parts.append(".+" if m.group(0).endswith(":path}") else "[^/]+")
+        last = m.end()
+    parts.append(re.escape(template[last:]))
+    return re.compile("^" + "".join(parts) + "/?$")
+
+
+def _request_path(node: ast.expr) -> str | None:
+    """The path of `client.get("/x")` / `client.get(f"/x/{id}")` (placeholders become `0`), without the query."""
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        text = node.value
+    elif isinstance(node, ast.JoinedStr):
+        text = "".join(v.value if isinstance(v, ast.Constant) else "0" for v in node.values)
+    else:
+        return None
+    if not text.startswith("/"):
+        return None
+    return text.split("?")[0].split("#")[0]
 
 
 def _own_nodes(node: ast.AST):
@@ -316,11 +375,16 @@ class _PyResolver:
     def __init__(self, modules: dict[str, _PyModule], graph: CallGraph):
         self.modules = modules  # by module name
         self.graph = graph
+        self._attr_types: dict[tuple[str, str], dict[str, tuple[_PyModule, str]]] = {}
+        self.http_calls: list[tuple[str, str, str]] = []  # (caller id, METHOD, path) e.g. test client requests
         self.by_method: dict[str, list[str]] = defaultdict(list)
+        self.by_property: dict[str, list[str]] = defaultdict(list)
         for mod in modules.values():
             for _n, info in mod.defs.values():
                 if info.kind == "method":
                     self.by_method[info.name].append(info.id)
+                    if info.is_property:
+                        self.by_property[info.name].append(info.id)
 
     def module(self, name: str) -> _PyModule | None:
         if name in self.modules:
@@ -400,9 +464,104 @@ class _PyResolver:
                 return [(hit, CERTAIN)]
         return []
 
-    def resolve_attr(self, mod: _PyModule, info: FunctionInfo, node: ast.Attribute) -> list[tuple[str, str]]:
+    # ------------------------------------------------------------- types
+    def class_ref(self, mod: _PyModule, expr: ast.expr | None, depth: int = 0) -> tuple[_PyModule, str] | None:
+        """The repository class an expression or annotation names: X, mod.X, "X", Optional[X], X | None."""
+        if expr is None or depth > 3:
+            return None
+        if isinstance(expr, ast.Constant) and isinstance(expr.value, str):
+            try:
+                return self.class_ref(mod, ast.parse(expr.value, mode="eval").body, depth + 1)
+            except SyntaxError:
+                return None
+        if isinstance(expr, ast.Subscript):  # Optional[X], Union[X, None]
+            inner = expr.slice.elts if isinstance(expr.slice, ast.Tuple) else [expr.slice]
+            for e in inner:
+                hit = self.class_ref(mod, e, depth + 1)
+                if hit:
+                    return hit
+            return None
+        if isinstance(expr, ast.BinOp) and isinstance(expr.op, ast.BitOr):
+            return self.class_ref(mod, expr.left, depth + 1) or self.class_ref(mod, expr.right, depth + 1)
+        if isinstance(expr, ast.Name):
+            if expr.id in mod.classes:
+                return mod, expr.id
+            tmod, tqual = self.import_target(mod, expr.id)
+            return (tmod, tqual) if tmod and tqual in tmod.classes else None
+        if isinstance(expr, ast.Attribute) and isinstance(expr.value, ast.Name):
+            tmod, tqual = self.import_target(mod, expr.value.id, expr.attr)
+            return (tmod, tqual) if tmod and tqual in tmod.classes else None
+        return None
+
+    def constructed(self, mod: _PyModule, value: ast.expr | None) -> tuple[_PyModule, str] | None:
+        """`ClassName(...)` -> that class."""
+        return self.class_ref(mod, value.func) if isinstance(value, ast.Call) else None
+
+    def attr_types(self, mod: _PyModule, cls: str) -> dict[str, tuple[_PyModule, str]]:
+        """Instance attribute types of a class: `self.x = C(...)`, `self.x: C`, class-level `x: C` (dataclasses)."""
+        key = (mod.rel, cls)
+        if key in self._attr_types:
+            return self._attr_types[key]
+        self._attr_types[key] = out = {}
+        node = mod.classes.get(cls)
+        if node is None:
+            return out
+        for stmt in node.body:
+            if isinstance(stmt, ast.AnnAssign) and isinstance(stmt.target, ast.Name):
+                hit = self.class_ref(mod, stmt.annotation)
+                if hit:
+                    out[stmt.target.id] = hit
+        for n in ast.walk(node):
+            target = value = annotation = None
+            if isinstance(n, ast.Assign) and len(n.targets) == 1:
+                target, value = n.targets[0], n.value
+            elif isinstance(n, ast.AnnAssign):
+                target, value, annotation = n.target, n.value, n.annotation
+            if isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name) and target.value.id == "self":
+                hit = self.class_ref(mod, annotation) or self.constructed(mod, value)
+                if hit:
+                    out.setdefault(target.attr, hit)
+        return out
+
+    def local_types(self, mod: _PyModule, node: ast.AST, own: list[ast.AST]) -> dict[str, tuple[_PyModule, str]]:
+        """Variables of known repository classes in one function: annotated parameters, `x = C(...)`, `x: C`."""
+        out: dict[str, tuple[_PyModule, str]] = {}
+        args = getattr(node, "args", None)
+        if isinstance(args, ast.arguments):
+            for a in [*args.posonlyargs, *args.args, *args.kwonlyargs]:
+                hit = self.class_ref(mod, a.annotation)
+                if hit:
+                    out[a.arg] = hit
+        for n in own:
+            if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
+                hit = self.constructed(mod, n.value)
+                if hit:
+                    out[n.targets[0].id] = hit
+            elif isinstance(n, ast.AnnAssign) and isinstance(n.target, ast.Name):
+                hit = self.class_ref(mod, n.annotation) or self.constructed(mod, n.value)
+                if hit:
+                    out[n.target.id] = hit
+            elif isinstance(n, ast.withitem) and isinstance(n.optional_vars, ast.Name):
+                hit = self.constructed(mod, n.context_expr)
+                if hit:
+                    out[n.optional_vars.id] = hit
+        return out
+
+    def receiver_class(self, mod: _PyModule, info: FunctionInfo, value: ast.expr, types: dict) -> tuple[_PyModule, str] | None:
+        cls = info.class_name or (info.qualname.rsplit(".", 1)[0] if info.kind == "method" else None)
+        if isinstance(value, ast.Name) and value.id in types:
+            return types[value.id]
+        if isinstance(value, ast.Attribute) and isinstance(value.value, ast.Name) and value.value.id == "self" and cls:
+            return self.attr_types(mod, cls).get(value.attr)
+        return self.constructed(mod, value)  # C(...).method()
+
+    def resolve_attr(self, mod: _PyModule, info: FunctionInfo, node: ast.Attribute, types: dict | None = None) -> list[tuple[str, str]]:
         value, attr = node.value, node.attr
         cls = info.class_name or (info.qualname.rsplit(".", 1)[0] if info.kind == "method" else None)
+        known = self.receiver_class(mod, info, value, types or {})
+        if known is not None:
+            hit = self.method_in_class(known[0], known[1], attr)
+            return [(hit, CERTAIN)] if hit else []  # a typed receiver without that method: external/base class
         if isinstance(value, ast.Name) and value.id in ("self", "cls") and cls:
             hit = self.method_in_class(mod, cls, attr)
             if hit:
@@ -453,26 +612,55 @@ class _PyResolver:
             scope = info.qualname if info.kind != "module" else ""
             called: set[int] = set()
             nodes = list(_own_nodes(node))
+            types = self.local_types(mod, node, nodes) if info.kind != "class" else {}
             for n in nodes:
                 if isinstance(n, ast.Call):
                     called.add(id(n.func))
                     targets = (
                         self.resolve_name(mod, scope, n.func.id) if isinstance(n.func, ast.Name)
-                        else self.resolve_attr(mod, info, n.func) if isinstance(n.func, ast.Attribute)
+                        else self.resolve_attr(mod, info, n.func, types) if isinstance(n.func, ast.Attribute)
                         else []
                     )
                     for target, confidence in targets:
                         self.graph.add_edge(info.id, target, confidence, "call")
-            for n in nodes:  # functions used as values (callbacks, dispatch tables, decorators)
+                    if isinstance(n.func, ast.Attribute) and n.func.attr.lower() in _HTTP_VERBS and n.args:
+                        path = _request_path(n.args[0])  # client.get("/x"): a request to a route
+                        if path:
+                            self.http_calls.append((info.id, n.func.attr.upper(), path))
+            for n in nodes:  # functions used as values (callbacks, dispatch tables, decorators) and property reads
                 if id(n) in called:
                     continue
                 if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load):
                     for target, confidence in self.resolve_name(mod, scope, n.id):
                         self.graph.add_edge(info.id, target, confidence, "reference")
-                elif isinstance(n, ast.Attribute) and isinstance(n.ctx, ast.Load) and isinstance(n.value, ast.Name) and n.value.id in ("self", "cls"):
-                    for target, confidence in self.resolve_attr(mod, info, n):
-                        if confidence == CERTAIN:
-                            self.graph.add_edge(info.id, target, confidence, "reference")
+                elif isinstance(n, ast.Attribute) and isinstance(n.ctx, ast.Load):
+                    self._attribute_load(mod, info, n, types)
+
+    def _attribute_load(self, mod: _PyModule, info: FunctionInfo, n: ast.Attribute, types: dict) -> None:
+        """`obj.prop` runs a @property; `self.method` (not called) is a reference, e.g. a callback."""
+        known = self.receiver_class(mod, info, n.value, types)
+        if known is not None or (isinstance(n.value, ast.Name) and n.value.id in ("self", "cls")):
+            for target, confidence in self.resolve_attr(mod, info, n, types):
+                if confidence == CERTAIN:
+                    prop = self.graph.functions[target].is_property
+                    self.graph.add_edge(info.id, target, confidence, "call" if prop else "reference")
+            return
+        candidates = self.by_property.get(n.attr, [])  # unknown receiver: properties matched by name
+        if 1 <= len(candidates) <= 2 and n.attr not in _GENERIC:
+            for c in candidates:
+                self.graph.add_edge(info.id, c, POSSIBLE, "call")
+
+    def link_http(self) -> None:
+        """Requests made in code (typically tests through a test client) -> the route handlers they reach."""
+        routes = []
+        for f in self.graph.functions.values():
+            if f.api:
+                methods, _, template = f.api.partition(" ")
+                routes.append((set(methods.split("|")), route_regex(template), f.id))
+        for caller, method, path in self.http_calls:
+            for methods, rx, target in routes:
+                if (method in methods or "ALL" in methods) and rx.match(path):
+                    self.graph.add_edge(caller, target, POSSIBLE, "http")  # reached through the web framework
 
 
 # ===================================================================== JavaScript / TypeScript (heuristic)
@@ -707,6 +895,7 @@ def build_call_graph(root: Path, sources: dict[str, str] | None = None) -> CallG
     if js:
         _analyse_js(graph, js)
         graph.parser["javascript/typescript"] = "patterns"
+    resolver.link_http()  # after JS too: Express routes can be reached from Python test clients and vice versa
     if py_modules:
         graph.parser["python"] = "ast"
     return graph

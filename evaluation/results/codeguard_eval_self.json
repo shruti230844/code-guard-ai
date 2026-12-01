@@ -1,0 +1,63 @@
+{
+  "repository": "shruti230844/code-guard-ai",
+  "path": ".",
+  "head": "7117cb024378c2200144b836efc156ec875ba51b",
+  "static": {
+    "functions": 704,
+    "tests": 128,
+    "build_seconds": 1.87,
+    "parsers": {
+      "python": "ast"
+    },
+    "skipped_files": []
+  },
+  "runtime": {
+    "tests_run": 142,
+    "pytest": "141 passed, 1 skipped in 44.49s",
+    "seconds": 48.6,
+    "functions_executed": 580
+  },
+  "call_links": {
+    "http_links": 99,
+    "runtime_links": 877,
+    "static_certain": 956,
+    "static_possible": 192,
+    "recall_certain": 0.8164,
+    "recall_all": 0.935,
+    "precision_certain_observable": 0.9029,
+    "precision_possible_observable": 0.6887,
+    "observable_certain": 793,
+    "observable_possible": 151,
+    "unmapped_runtime_calls": 281
+  },
+  "test_selection": {
+    "functions_evaluated": 452,
+    "recall_macro": 0.8449,
+    "precision_macro": 0.7124,
+    "recall_micro": 0.5634,
+    "precision_micro": 0.5569,
+    "functions_with_a_correct_test": 0.9159
+  },
+  "impact_depth3": {
+    "functions_with_runtime_callers": 339,
+    "recall_macro": 0.8764,
+    "observable_precision_macro": 0.7593
+  },
+  "examples_missed_links": [
+    "parse_js -> _js_info_factory.make",
+    "parse_js.add_def -> _js_info_factory.make",
+    "run_tests -> test_sandbox_run_with_fake_podman.fake_run",
+    "_indexer -> RecordingIndexer.__init__",
+    "run_job -> FakeIndexer.full_index",
+    "run_job -> RecordingIndexer.full_index",
+    "run_job -> test_failed_job_never_stores_the_token.Boom.full_index",
+    "ready -> FakeCollection.count",
+    "add_repository -> github_ok.lookup",
+    "add_repository -> test_add_repository_reports_github_errors.missing",
+    "_run -> analyze_change",
+    "_run -> graph_at",
+    "_run -> repo_overview",
+    "_run -> RepoAccess.code_sources",
+    "_run -> RepoAccess.recent_commits"
+  ]
+}

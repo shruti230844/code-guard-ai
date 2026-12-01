@@ -1,0 +1,62 @@
+{
+  "repository": "shruti230844/code-guard-ai",
+  "path": ".",
+  "head": "7117cb024378c2200144b836efc156ec875ba51b",
+  "static": {
+    "functions": 692,
+    "tests": 127,
+    "build_seconds": 14.41,
+    "parsers": {
+      "python": "ast"
+    },
+    "skipped_files": []
+  },
+  "runtime": {
+    "tests_run": 141,
+    "pytest": "140 passed, 1 skipped in 46.77s",
+    "seconds": 50.9,
+    "functions_executed": 568
+  },
+  "call_links": {
+    "runtime_links": 855,
+    "static_certain": 847,
+    "static_possible": 242,
+    "recall_certain": 0.7532,
+    "recall_all": 0.9029,
+    "precision_certain_observable": 0.8982,
+    "precision_possible_observable": 0.7901,
+    "observable_certain": 717,
+    "observable_possible": 162,
+    "unmapped_runtime_calls": 280
+  },
+  "test_selection": {
+    "functions_evaluated": 441,
+    "recall_macro": 0.3754,
+    "precision_macro": 0.7243,
+    "recall_micro": 0.2455,
+    "precision_micro": 0.6563,
+    "functions_with_a_correct_test": 0.5828
+  },
+  "impact_depth3": {
+    "functions_with_runtime_callers": 328,
+    "recall_macro": 0.8422,
+    "observable_precision_macro": 0.7884
+  },
+  "examples_missed_links": [
+    "repo_overview -> RepoAccess.info",
+    "parse_js -> _js_info_factory.make",
+    "parse_js.add_def -> _js_info_factory.make",
+    "run_tests -> Settings.allow_test_sandbox",
+    "run_tests -> test_sandbox_run_with_fake_podman.fake_run",
+    "Settings.allow_local_repos -> Settings.is_production",
+    "Settings.allow_test_sandbox -> Settings.is_production",
+    "_indexer -> RecordingIndexer.__init__",
+    "run_job -> FakeIndexer.full_index",
+    "run_job -> RecordingIndexer.full_index",
+    "run_job -> test_failed_job_never_stores_the_token.Boom.full_index",
+    "ready -> FakeCollection.count",
+    "RepoTarget.web_url -> RepoTarget.is_local",
+    "add_local_repository -> Settings.allow_local_repos",
+    "add_repository -> github_ok.lookup"
+  ]
+}

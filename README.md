@@ -1,10 +1,83 @@
-# CodeGuard AI v2
+# CodeGuard AI
 
-An AI developer assistant that uses **RAG + LLMs** to understand a repository's **current code and its development history** (commits and diffs, pull requests, issues, documentation). It answers questions such as *"Why was this code changed?"* or *"What caused this bug?"* with **evidence you can click**: file path and line range, commit SHA, PR or issue number. The knowledge base **updates itself** when the repository changes, through GitHub webhooks and a GitHub Actions workflow.
+**CodeGuard AI** tells developers what a code change can break **before** it is merged or deployed: which functions, classes, API endpoints and tests are affected, **why** (the exact call chain), how risky the change is (**Low / Medium / High**, with a score, a confidence and the evidence), and which tests to run first. It can explain the impact in plain language with a local **Ollama** model (or a hosted one), grounded in the analysis and in retrieved repository context (RAG), and it posts the same report on **GitHub pull requests**.
 
-v2 is an in-place upgrade of v1. The v1 endpoints, dashboard and evaluation scripts are kept, and v1's measured results are the "before" baseline (see [docs/V1_BASELINE.md](docs/V1_BASELINE.md)).
+It also keeps its original ability to answer questions about a repository's code and history with cited evidence (see *Knowledge features* below).
 
-## What's new in v2
+## CodeGuard AI: impact analysis
+
+| Feature | How it works | Where |
+|---|---|---|
+| Repositories | Clone any public GitHub repository (blobless clone, full history), or register a local Git folder (local mode only) | `POST /repository/clone`, **Add repository** |
+| Change detection | Any two revisions (commits, branches, tags; branches use the merge base like a PR), a single commit, or **uncommitted changes** (local). Files added/modified/deleted/renamed and the exact **functions** added/modified/deleted | `POST /analyze`, **Analyze change** |
+| Dependency analysis | Call graph and import graph. **Python**: syntax tree (`ast`) with scopes, imports, relative imports, `self`/`super()`, base classes, constructors, type hints and `x = C()` receivers, `@property` reads, callbacks, notebooks (`.ipynb` code cells). **JavaScript/TypeScript**: **Tree-sitter** (functions, arrow functions, classes, methods, `import`/`require`, `new`). **API endpoints**: FastAPI/Flask/Express routes (with router prefixes); test-client requests are linked to the routes they hit | `analyzer/callgraph.py`, `analyzer/js_ts.py` |
+| Impact prediction | Everything that calls or uses the changed code, level by level, each with the link that makes it affected; callers of **deleted** functions are flagged as breaking; files that only import a changed module are listed | every analysis |
+| Risk assessment | Rule-based and explainable: breaking calls, interface (signature) changes, blast radius, API endpoints, untested changed code, hotspots, size. Each factor shows points, evidence, and whether it is **verified** (diff + resolved links) or **inferred** (name-matched links, heuristics) | `analyzer/risk.py` |
+| What-If | Pick a function and a planned change (behaviour / signature / rename / delete), optionally paste the new code: every Python call site is checked against the new parameters | `POST /what-if`, **Predict impact** |
+| Test selection | Tests that reach the change through the call graph (with the chain as the reason), plus tests that import or are named after changed modules; ready-to-run `pytest` command; optional **sandboxed run** (local mode: Podman, no network, limits) | **Test recommendations** |
+| Dependency graph | Interactive graph (Cytoscape.js): change in the centre, rings of callers, tests, dependencies; name-only links dashed | `GET /analysis/{id}/graph`, **Dependency graph** |
+| AI explanation | Facts from the analysis + top chunks from the repository knowledge base → LLM report (Summary, What could break and why, Possible regressions, Tests, Recommendation) with `[F]`/`[E#]` citations that are checked | `POST /analysis/{id}/explain` |
+| Reports | JSON (`codeguard.analysis/v1`) and PDF | `GET /analysis/{id}/report.json`, `.pdf`, **Reports** |
+| CI / pull requests | `python -m analyzer.cli` (no server needed) and the `CodeGuard AI impact` workflow: comments on every PR update, step summary, JSON artifact, warning on high risk | `.github/workflows/codeguard-pr.yml` |
+| History | Every analysis is saved and can be reopened, graphed, exported or deleted | `GET /analyses`, `GET /analysis/{id}` |
+
+### API
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/` | Application status (browsers are redirected to the dashboard `/app`) |
+| GET | `/health` | Health check |
+| POST | `/repository/clone` | Clone a public GitHub repository, or register a local folder (local mode) |
+| GET | `/repository/info` | Branches, commits, languages, functions/classes/tests/links, recent commits |
+| POST | `/analyze` | `{repository, base?, head?, depth}`: change detection + impact + risk + tests (saved) |
+| POST | `/what-if` | `{repository, function, change? \| new_code?, depth}`: hypothetical change (saved) |
+| GET | `/analyses` | Analysis history |
+| GET | `/analysis/{id}` | One analysis |
+| GET | `/analysis/{id}/graph` | Nodes and edges for visualisation |
+| POST | `/analysis/{id}/explain` | AI explanation (cached; `?refresh=true` to regenerate) |
+| POST | `/analysis/{id}/tests/run` | Run selected tests in the sandbox (local mode) |
+| GET | `/analysis/{id}/report.json`, `/report.pdf` | Exports |
+| GET | `/settings` | Read-only server configuration (no secrets) |
+
+Interactive documentation: `/docs`. All endpoints except `/` and `/health` require sign-in when `AUTH_REQUIRED=true`.
+
+### Run it locally (Windows)
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+ollama pull llama3.2:1b
+ollama pull nomic-embed-text
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+Open http://127.0.0.1:8000/app, choose **Add repository** and paste a GitHub URL or the full path of a local Git folder. Then use **Analyze change** (latest commit, two branches, or *My uncommitted changes*) or **Predict impact**.
+
+Command line, for CI or before pushing:
+```powershell
+.\.venv\Scripts\python.exe -m analyzer.cli --base origin/main --head HEAD --format markdown --output impact.md --fail-on high
+```
+
+### Accuracy (measured)
+
+Ground truth comes from running a repository's own test suite with runtime call tracing (`evaluation/codeguard_eval.py`): which functions really call which, and which tests really execute each function. Static predictions are compared against it. Measured on CodeGuard AI's own code (142 tests, 580 functions executed), before and after the improvements the first measurement pointed to; see [docs/CODEGUARD_EVALUATION.md](docs/CODEGUARD_EVALUATION.md) for the method, the limits and the raw files.
+
+| Metric | Baseline | Now |
+|---|---:|---:|
+| Call links found (certain / incl. name-matched) | 75.3% / 90.3% | **81.6% / 93.5%** |
+| Precision of certain links (both ends executed) | 89.8% | **90.3%** |
+| Test selection recall (macro / micro) | 37.5% / 24.6% | **84.5% / 56.3%** |
+| Functions with at least one correct recommended test | 58.3% | **91.6%** |
+| Impact recall, callers within 3 levels | 84.2% | **87.6%** |
+
+This is one repository: other code bases (heavy dynamic dispatch, dependency injection, other languages) will score differently. Third-party repositories are evaluated only inside the test sandbox.
+
+## Knowledge features (Q&A over code and history)
+
+CodeGuard AI also answers questions such as *"Why was this code changed?"* or *"What caused this bug?"* with **evidence you can click**: file path and line range, commit SHA, PR or issue number. The knowledge base **updates itself** when the repository changes, through GitHub webhooks and a GitHub Actions workflow.
+
+The earlier versions' endpoints, dashboard (`/v1`) and evaluation scripts are kept, and v1's measured results are the "before" baseline (see [docs/V1_BASELINE.md](docs/V1_BASELINE.md)).
+
+### Knowledge features in detail
 
 | Area | v2 |
 |---|---|
@@ -18,9 +91,8 @@ v2 is an in-place upgrade of v1. The v1 endpoints, dashboard and evaluation scri
 | Security | JWT login (access + refresh), login rate limit, signed webhooks, secrets only in `.env` |
 | Containers | **Podman**: `Containerfile`, `compose.yaml` (+ dev / prod overrides), Caddy HTTPS for the live server |
 | CI/CD | GitHub Actions: CI, security scans, image build → GHCR, approval-gated deploy, KB update, Sweep-equivalent issue → draft PR, Qodo test generation and PR review |
-| Clients | New web dashboard (`/app`), the v1 dashboard (`/`), and a **Kotlin + Jetpack Compose Android app** |
+| Clients | Web dashboard (`/app`), the v1 dashboard (`/v1`), and a **Kotlin + Jetpack Compose Android app** |
 | Multi-repository | **Add repository** in the dashboard: paste `owner/name` or a GitHub URL. It is checked on GitHub, then indexed in the background into its **own** Chroma collection, so answers, cache, commit log and webhooks stay per repository. Private repositories are read with `GITHUB_TOKEN` from `.env`; tokens are never entered in the UI |
-| Change impact | **Impact** page (`/api/impact`): pick a function, a commit, or paste your `git diff`, and see every function that calls it, directly or through others, grouped by distance, plus the tests to re-run and the files affected. Python is analysed from its syntax tree (scopes, imports, `self`/`super()`, base classes, constructors, callbacks); JavaScript/TypeScript by pattern matching. Links matched only by name are marked *possible* |
 
 ## Quick start (Windows, Podman)
 

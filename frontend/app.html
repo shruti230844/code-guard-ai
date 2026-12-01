@@ -2077,7 +2077,8 @@ $("#impDiffGo").addEventListener("click", runDiffImpact);
 const fnLink = f => f.url ? `<a class="btn ghost" href="${esc(f.url)}" target="_blank" rel="noopener" title="Open on GitHub">${icon("ext", 'style="width:13px;height:13px"')}</a>` : "";
 function affRow(r) {
   const how = { reference: "uses it as a value (callback, registry, decorator)", member: "is a method of", "calls-deleted": "still calls the deleted",
-    "breaks-signature": "calls it in a way the new parameters reject:", "must-update": "calls it: review this call after changing the parameters of" }[r.relation] || "calls";
+    "breaks-signature": "calls it in a way the new parameters reject:", "must-update": "calls it: review this call after changing the parameters of",
+    http: "sends an HTTP request that reaches" }[r.relation] || "calls";
   return `<div class="aff${["calls-deleted", "breaks-signature"].includes(r.relation) ? " broken" : ""}">${kindIco(r)}<div style="min-width:0"><div class="q">${r.risk ? `<span class="rdot ${esc(r.risk)}" title="${esc(r.risk)} risk"></span>` : ""}${esc(qn(r))}${r.is_test ? ' <span class="chip ok" style="vertical-align:1px">test</span>' : ""}${r.api ? ` <span class="chip mono" style="vertical-align:1px">${esc(r.api)}</span>` : ""}</div>
     <div class="w">${where(r)} · ${how} <code>${esc(r.via_name === "<module>" ? "top-level code" : r.via_name)}</code></div></div>
     <div class="acts">${r.confidence === "possible" ? '<span class="chip warn" title="Matched by name only: the object it is called on could be of another type">possible</span>' : ""}<button class="btn ghost" data-trace="${esc(r.id)}" title="Show what this one affects">${icon("impact", 'style="width:13px;height:13px"')}</button>${fnLink(r)}</div></div>`;

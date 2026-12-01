@@ -68,7 +68,8 @@ def assess(changes: dict[str, Any], report: dict[str, Any], graph_callers: dict[
         possible_share = s.get("possible", 0) / max(1, s.get("total", 1))
         factor("blast", min(25.0, 6 * math.log2(1 + n)), "Blast radius",
                f"{n} other function(s) can behave differently ({s.get('direct', 0)} directly) across {s.get('files', 0)} file(s).",
-               [f"depth {r['depth']}: {r['qualname']} ({r['file']})" for r in affected if not r["is_test"]][:8],
+               [f"depth {r['depth']}: {'top-level code' if r.get('kind') == 'module' else r['qualname']} ({r['file']})"
+                for r in affected if not r["is_test"]][:8],
                "verified" if possible_share < 0.5 else "inferred")
 
     apis = report.get("apis", [])
