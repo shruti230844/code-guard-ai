@@ -1,0 +1,16 @@
+{
+  "success_rate_percent": {
+    "baseline": 95.0,
+    "rag": 100.0
+  },
+  "average_latency_seconds": {
+    "baseline": 11.32,
+    "rag": 37.11
+  },
+  "keyword_coverage_percent": {
+    "baseline": 23.71,
+    "rag": 17.25
+  },
+  "rag_expected_source_hit_rate_percent": 90.0,
+  "rag_average_retrieved_evidence": 5
+}

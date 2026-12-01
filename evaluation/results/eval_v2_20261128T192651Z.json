@@ -1,0 +1,1182 @@
+{
+  "created_at": "20261128T192651Z",
+  "base_url": "http://127.0.0.1:8000",
+  "delay_seconds": 6.0,
+  "metrics": {
+    "total_questions": 20,
+    "successful_questions": 20,
+    "success_rate_percent": 100.0,
+    "expected_source_hit_rate_percent": 85.0,
+    "citation_validity_rate_percent": 100.0,
+    "insufficient_evidence_rate_percent": 35.0,
+    "average_keyword_coverage_percent": 63.75,
+    "latency_total_ms": {
+      "count": 20,
+      "p50": 3589.88,
+      "p95": 3937.0,
+      "p99": null,
+      "mean": 4002.72
+    },
+    "latency_ttft_ms": {
+      "count": 20,
+      "p50": 3324.83,
+      "p95": 3785.52,
+      "p99": null,
+      "mean": 3701.25
+    },
+    "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite"
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "category": "Technology",
+      "question": "What technologies are used in the AI Email Automation System?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 66.67,
+      "insufficient": false,
+      "total_ms": 12917.82,
+      "ttft_ms": 12046.28,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The AI Email Automation System uses the following technologies and components:\n\n* **Machine Learning / Spam Detection:** TF-IDF and Multinomial Naive Bayes (MultinomialNB) [E2][E6].\n* **AI / LLM Analysis:** Google Gemini (versions 1.5/2.0) for email analysis, categorization, urgency/sentiment analysis, action-item/deadline extraction, and smart reply generation [E1][E2][E6].\n* **Backend & API:** FastAPI backend (`backend/main.py`, `backend/database.py`, `backend/auto_processor.py`) [E3][E4][E6].\n* **Database / Storage:** SQLite database [E2][E4].\n* **Frontend & Dashboard:** Streamlit (`frontend/app.py`) [E1][E2][E3][E6].\n* **Inbox Integration:** Gmail IMAP / IMAP4 / Mock Loop [E2][E6].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "category": "Machine Learning",
+      "question": "What machine learning method is used for spam detection?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 3841.07,
+      "ttft_ms": 3785.52,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "Spam detection is performed using **TF-IDF + Multinomial Naive Bayes** [E3]. \n\n* **Method Details:** The backend transforms the text using TF-IDF and classifies it with a classifier model (`predict_spam` in `backend/main.py`) [E1][E3].\n* **Reference:** README.md documents that spam detection utilizes TF-IDF and Multinomial Naive Bayes [E3].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "category": "AI Integration",
+      "question": "What role does Google Gemini play in the AI Email Automation System?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 33.33,
+      "insufficient": false,
+      "total_ms": 3937.0,
+      "ttft_ms": 3405.9,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "Google Gemini serves as the Large Language Model (LLM) powering the system's email analysis and intelligence features [E1][E2][E4]. \n\nSpecifically, Google Gemini plays the following roles:\n* **Email Analysis & Categorization:** It analyzes and categorizes incoming emails [E1][E2].\n* **Urgency and Sentiment Analysis:** It performs urgency and sentiment analysis on emails [E2].\n* **Action-Item and Deadline Extraction:** It extracts action items and deadlines from messages [E2].\n* **Smart Reply Generation:** It generates AI-powered smart replies [E1][E2].\n\n**Implementation Details:**\n* In `backend/main.py`, the `get_genai_model()` function configures the Gemini API key and attempts to load an available generative model (such as `gemini-3.6-flash`, `gemini-3.0-flash`, `gemini-2.0-flash`, `gemini-1.5-flash`, or `gemini-pro`) with a rule-based fallback if it is not connected [E4][E6].\n* Setup requires adding a Gemini API key to a `.env` file [E3].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "category": "Database",
+      "question": "What database does the AI Email Automation System use?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 2853.17,
+      "ttft_ms": 2757.89,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The AI Email Automation System uses a SQLite database [E2][E4].\n\nSupporting details:\n* The system architecture and features list explicitly state the use of an SQLite database [E2][E4].\n* Database interactions are managed via functions in `backend/database.py` (such as `get_email_by_id` and connection helpers) [E5].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "category": "Frontend",
+      "question": "What frontend dashboard technology is used by the system?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 3583.46,
+      "ttft_ms": 3440.12,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The system uses **Streamlit** as its frontend dashboard technology [E2][E3]. \n\nSupporting details:\n* **Frontend Implementation:** The dashboard is built using Streamlit (`import streamlit as st`), as seen in `frontend/app.py` [E6].\n* **Architecture:** The dashboard displays results, system configurations, and analytics in the Streamlit UI, communicating with a FastAPI backend [E2][E3][E4][E5].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "category": "Architecture",
+      "question": "What is the main processing architecture of the AI Email Automation System?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 3573.46,
+      "ttft_ms": 3038.83,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The main processing architecture of the AI Email Automation System flows from the Gmail inbox through an IMAP Email Processor and FastAPI Backend, which connects to an ML Spam AI, Gemini Analysis component, and a SQLite Database, before outputting to a Streamlit Dashboard [E2]. \n\nSupporting architectural details include:\n* **Inbox Engine / Processor:** Connects via Gmail IMAP integration or runs a mock worker loop (`run_worker_loop` in `backend/auto_processor.py`) [E4][E5][E6].\n* **Spam Classifier:** Uses TF-IDF + Multinomial Naive Bayes [E4][E6].\n* **LLM / Analysis:** Uses Google Gemini for email categorization, urgency/sentiment analysis, action-item extraction, and smart reply generation [E2][E4][E6].\n* **Storage:** Uses an SQLite database [E2][E4][E6].\n* **Interface:** Results and system control are displayed through a Streamlit dashboard (`frontend/app.py`) [E1][E2][E6].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "category": "Project Structure",
+      "question": "What are the major directories and files in the AI Email Automation System?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 3782.1,
+      "ttft_ms": 3337.84,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The major directories and files in the AI Email Automation System project structure are [E2]:\n\n* **`backend/`**\n  * `main.py` [E2]\n  * `database.py` [E2]\n  * `auto_processor.py` [E2]\n* **`frontend/`**\n  * `app.py` [E2]\n* **`model/`**\n  * `dataset.csv` [E2]\n  * `model.pkl` [E2]\n  * `vectorizer.pkl` [E2]\n  * `model_metrics.json` [E2]\n  * `train.py` [E2]\n* **Root files:**\n  * `.env.example` [E2]\n  * `.gitignore` [E2]\n  * `requirements.txt` [E2]\n  * `README.md` [E2]",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "category": "Model Evaluation",
+      "question": "What performance metrics are reported for the spam detection model?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 5,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": true,
+      "total_ms": 3606.27,
+      "ttft_ms": 3324.83,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\n**What is missing:**\n* The specific performance metrics (such as accuracy, precision, recall, or F1-score) reported for the spam detection model. While the code defines an endpoint to fetch model metrics from a metrics file (`get_model_metrics` in `backend/main.py`), the actual values or contents of the metrics file are not present in the provided evidence.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "category": "Email Integration",
+      "question": "What email protocols are used by the AI Email Automation System?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 66.67,
+      "insufficient": false,
+      "total_ms": 3391.29,
+      "ttft_ms": 3251.26,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The AI Email Automation System uses Gmail IMAP integration for email retrieval [E2][E3]. \n\nSupporting details:\n* The system connects to Gmail and uses an IMAP Email Processor to handle incoming emails from the inbox [E1][E3].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "category": "Backend",
+      "question": "What backend framework is used by the AI Email Automation System?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 50.0,
+      "insufficient": false,
+      "total_ms": 3240.76,
+      "ttft_ms": 2966.88,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The backend framework used by the AI Email Automation System is **FastAPI** [E4].\n\nSupporting details:\n* The architecture diagram in `README.md` shows the **FastAPI Backend** sitting between the IMAP Email Processor and the ML/Gemini/SQLite components [E4].\n* The frontend code in `frontend/app.py` references checking the backend API health status via endpoints like `${API_URL}/health` and notes to run FastAPI when offline [E2].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "category": "Features",
+      "question": "What features are provided for analyzing incoming emails?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 3606.13,
+      "ttft_ms": 3019.41,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "Based on the provided evidence, the features available for analyzing incoming emails include:\n\n* **Spam Detection:** Uses TF-IDF and Multinomial Naive Bayes to detect and categorize emails as spam or legitimate [E1], displaying confidence metrics [E4].\n* **AI Email Categorization:** Categorizes emails using Google Gemini [E1], which can be viewed in the UI and filtered via database queries [E3, E4].\n* **Urgency and Sentiment Analysis:** Analyzes and displays the urgency level and sentiment of incoming emails [E1, E4].\n* **Action-Item and Deadline Extraction:** Automatically extracts and displays action items and deadlines from email content [E1, E4].\n* **AI-Powered Smart Reply Generation:** Generates smart replies for non-spam emails, allowing users to edit, save drafts, or approve and send them [E1, E4].\n* **Database and Filtering Support:** Retrieves stored emails with optional filters such as spam status, category, and keyword search [E3, E4].\n* **Manual Email Testing Studio:** Allows testing new emails against the ML spam detector, multi-dimensional categorization, and smart reply generator using customizable inputs or preset templates [E5].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "category": "Automation",
+      "question": "What functionality is provided for generating email replies?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 0.0,
+      "insufficient": false,
+      "total_ms": 3405.71,
+      "ttft_ms": 3163.63,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The system provides functionality for generating smart email replies through a dedicated API endpoint and a fallback mechanism [E1][E2]:\n\n* **Endpoint & Logic (`generate_reply` in `backend/main.py`)**: \n  - Exposed via the `@app.post(\"/reply\")` route [E2].\n  - Uses the Google Gemini (`llm_model`) when available to draft a context-aware, relevant, and clear reply tailored to a selected tone (defaulting to \"Professional\") and any custom instructions [E2].\n  - Returns only the email reply body without meta explanations [E2].\n  - Includes a fallback reply generator if the LLM encounters an error [E2].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "category": "Configuration",
+      "question": "What credentials and services are configured in the environment example?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 50.0,
+      "insufficient": false,
+      "total_ms": 3870.03,
+      "ttft_ms": 3398.92,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The environment example (`.env.example`) configures the following credentials and services [E1]:\n\n* **Gemini API:** `GEMINI_API_KEY=your_gemini_api_key` [E1]\n* **API URL:** `API_URL=http://localhost:8000` [E1]\n* **IMAP Service (Gmail):**\n  * Server: `imap.gmail.com` [E1]\n  * Port: `993` [E1]\n  * User: `your_email@example.com` [E1]\n  * Password: `your_16_character_app_password` [E1]\n* **SMTP Service (Gmail):**\n  * Server: `smtp.gmail.com` [E1]\n  * Port: `587` [E1]\n  * User: `your_email@example.com` [E1]\n  * Password: `your_16_character_app_password` [E1]",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "config",
+          "file_path": ".env.example",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "category": "Setup",
+      "question": "What are the main steps for setting up the AI Email Automation System?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 3589.88,
+      "ttft_ms": 3359.63,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The main steps for setting up the AI Email Automation System are:\n\n* Clone the repository and navigate into the project directory using `git clone https://github.com/Rmehta26/AI-Email-Automation-System.git` and `cd AI-Email-Automation-System` [E2].\n* Install the required dependencies using `pip install -r requirements.txt` [E2].\n* Create a `.env` file based on `.env.example` and add your Gemini API key and Gmail App Password [E2].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "category": "History",
+      "question": "What was the purpose of adding the live repository timeline?",
+      "intent": "code",
+      "expected_source_hit": false,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 50.0,
+      "insufficient": true,
+      "total_ms": 3097.53,
+      "ttft_ms": 2984.22,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\nWhat is missing:\n* None of the provided evidence blocks mention or discuss the addition of a \"live repository timeline\" or its purpose.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "category": "History",
+      "question": "What change was introduced by the commit that added expandable evidence details?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": true,
+      "total_ms": 3213.79,
+      "ttft_ms": 2972.72,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\nWhat is missing: Evidence of a commit, pull request, or code change that added \"expandable evidence details.\" The current evidence only contains the initial commit of the repository and a commit adding a webhook test section to the README.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit",
+          "file_path": "model/model.pkl",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "commit",
+          "file_path": null,
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "commit",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "commit",
+          "file_path": ".gitignore",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q17",
+      "category": "History",
+      "question": "What change was introduced by the commit that polished AI answer presentation?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 0.0,
+      "insufficient": true,
+      "total_ms": 3870.62,
+      "ttft_ms": 3757.27,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\nWhat is missing:\n- Evidence regarding a commit that \"polished AI answer presentation.\" The provided evidence only contains the initial commit (\"Initial commit - AI Email Automation System\" by Rashmi on 2026-08-24) and the project documentation [E1][E2][E4][E5][E6].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit",
+          "file_path": null,
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "commit",
+          "file_path": "model/model.pkl",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "commit",
+          "file_path": "model/model_metrics.json",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "category": "Repository Intelligence",
+      "question": "What information does the repository history dashboard display about commits?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 4,
+      "keyword_coverage_percent": 0.0,
+      "insufficient": true,
+      "total_ms": 3827.98,
+      "ttft_ms": 3612.62,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\nWhat is missing:\n- The repository history contains commits for an AI Email Automation System and its Streamlit dashboard frontend (`frontend/app.py`), but there is no evidence of a \"repository history dashboard\" or any commits/features displaying repository history information [E1][E3].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit",
+          "file_path": "frontend/app.py",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "commit",
+          "file_path": "README.md",
+          "commit_sha": "3a67c1cb475107d43a6e335684cfea092a22c6be",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "commit",
+          "file_path": "model/dataset.csv",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q19",
+      "category": "RAG",
+      "question": "Why does the Repository History Assistant retrieve evidence before generating an answer?",
+      "intent": "history",
+      "expected_source_hit": false,
+      "citations_valid": true,
+      "evidence_count": 4,
+      "keyword_coverage_percent": 25.0,
+      "insufficient": true,
+      "total_ms": 3173.46,
+      "ttft_ms": 3058.89,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\nWhat is missing:\n- Evidence explaining why the Repository History Assistant retrieves evidence before generating an answer. The available evidence only contains an initial commit for an AI Email Automation System (`model/dataset.csv`), frontend UI code, backend action-item extraction logic, and database query code [E1][E2][E3][E4].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit",
+          "file_path": "model/dataset.csv",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q20",
+      "category": "Failure Analysis",
+      "question": "What happens when the local LLM exceeds the configured response timeout?",
+      "intent": "history",
+      "expected_source_hit": false,
+      "citations_valid": true,
+      "evidence_count": 4,
+      "keyword_coverage_percent": 33.33,
+      "insufficient": true,
+      "total_ms": 3672.84,
+      "ttft_ms": 3342.43,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\nWhat is missing:\n- The indexed evidence does not contain code, commits, or configuration settings related to a \"local LLM response timeout\" or how it is handled (the backend code in `backend/main.py` uses `llm_model.generate_content(prompt)` inside a generic `try...except Exception as e` block [E2], but does not mention timeout configurations or local LLM timeout handling).",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit",
+          "file_path": "model/dataset.csv",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "commit",
+          "file_path": "frontend/app.py",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    }
+  ]
+}

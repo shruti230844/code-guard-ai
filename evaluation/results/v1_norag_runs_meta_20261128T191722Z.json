@@ -1,0 +1,9 @@
+{
+  "runs": 3,
+  "machine": "Windows 11 Home, Intel i5-1135G7, 7.7 GB RAM, NVIDIA MX350 2 GB (Ollama on GPU/CPU split); local .venv",
+  "python": "3.12.16",
+  "v1_model": "ollama llama3.2:1b (rag/answer_generator.py, num_predict=60), embeddings nomic-embed-text",
+  "no_rag_model": "ollama llama3.2:1b (evaluation/run_baseline.py, num_predict=60)",
+  "v1_knowledge_base": "Chroma collection 'repository_history' rebuilt by rag/vector_store.py from data/embedded_chunks.json (53 chunks, Phase 0)",
+  "baseline_files_restored_unchanged": true
+}

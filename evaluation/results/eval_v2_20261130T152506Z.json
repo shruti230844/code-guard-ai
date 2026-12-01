@@ -1,0 +1,3766 @@
+{
+  "created_at": "20261130T152506Z",
+  "base_url": "http://127.0.0.1:8000",
+  "question_set": "v2",
+  "delay_seconds": 6.0,
+  "retries": 2,
+  "retry_wait_seconds": 60.0,
+  "complete": true,
+  "aborted_reason": null,
+  "metrics": {
+    "total_questions": 60,
+    "successful_questions": 60,
+    "success_rate_percent": 100.0,
+    "expected_source_hit_rate_percent": 93.33,
+    "citation_validity_rate_percent": 98.33,
+    "insufficient_evidence_rate_percent": 28.33,
+    "average_keyword_coverage_percent": 77.64,
+    "latency_total_ms": {
+      "count": 60,
+      "p50": 1796.37,
+      "p95": 3071.23,
+      "p99": null,
+      "mean": 1944.37
+    },
+    "latency_ttft_ms": {
+      "count": 60,
+      "p50": 1316.76,
+      "p95": 2124.64,
+      "p99": null,
+      "mean": 1427.8
+    },
+    "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite"
+  },
+  "questions": [
+    {
+      "id": "C01",
+      "category": "Code",
+      "question": "How is the spam classifier trained in model/train.py: which vectorizer and classifier are used, and with which settings?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 7033.88,
+      "ttft_ms": 6144.56,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "In `model/train.py`, within the `train_and_save` function, the spam classifier pipeline is trained using the following vectorizer, classifier, and settings [E2]:\n\n* **Vectorization:**\n  * **Vectorizer:** `TfidfVectorizer` (from `sklearn.feature_extraction.text`) [E2][E4].\n  * **Settings:**\n    * `stop_words=\"english\"` [E2]\n    * `ngram_range=(1, 2)` (unigrams and bigrams) [E2]\n    * `sublinear_tf=True` [E2]\n    * `max_features=5000` [E2]\n\n* **Classification:**\n  * **Classifier:** `MultinomialNB` (Multinomial Naive Bayes from `sklearn.naive_bayes`) [E2][E4].\n  * **Settings:**\n    * `alpha=0.1` [E2]\n\n* **Training Process and Evaluation:**\n  * Data is split into 75% training and 25% test sets using `train_test_split` with `test_size=0.25`, `random_state=42`, and `stratify=y` [E2].\n  * The model is evaluated on the test set, and metrics are saved [E2].\n  * Finally, the vectorizer and classifier are refit on the full dataset (`X`, `y`) for deployment and serialized using `joblib` [E2].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "model/train.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "model/train.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "category": "Code",
+      "question": "What train/test split does train_and_save use, and is the model refit afterwards?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1714.88,
+      "ttft_ms": 1352.03,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "* **Train/test split:** `train_and_save` uses a 75% train and 25% test split (`test_size=0.25`, `random_state=42`, `stratify=y`) [E2].\n* **Model refitting:** Yes, the model and vectorizer are refit on the full dataset afterwards before saving the artifacts [E2].\n\n*Details:*\n* **File:** `model/train.py` [E2]\n* **Function:** `train_and_save` [E2]",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "model/train.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "model/train.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "model/train.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "model/train.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "category": "Code",
+      "question": "Which artifacts does model/train.py save, and where?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1320.79,
+      "ttft_ms": 1017.37,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "`model/train.py` saves three artifacts via the `train_and_save()` function:\n\n* **Model**: Saved to `MODEL_PATH` (`model.pkl`) [E2][E3]\n* **Vectorizer**: Saved to `VECTORIZER_PATH` (`vectorizer.pkl`) [E2][E3]\n* **Metrics**: Saved to `METRICS_PATH` (`model_metrics.json`) [E2][E3]\n\nAll of these artifacts are saved within the same directory as the script (`CURRENT_DIR`, which is the `model/` directory) [E2][E3].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "model/train.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "model/train.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "model/train.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "category": "Code",
+      "question": "How many samples was the saved spam model trained on, and how many were spam and ham?",
+      "intent": "code",
+      "expected_source_hit": false,
+      "citations_valid": false,
+      "evidence_count": 4,
+      "keyword_coverage_percent": 0.0,
+      "insufficient": false,
+      "total_ms": 1953.91,
+      "ttft_ms": 1671.38,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The indexed evidence does not contain the dataset content or data-loading implementation (such as `load_data()` in `model/train.py`), so it does not state the exact counts or breakdown of how many spam and ham samples the model was trained on. \n\nWhat is missing:\n* The definition or implementation of `load_data()` which returns `X` and `y`.\n* The actual dataset values showing the total sample count and the specific breakdown of spam versus ham samples.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "model/train.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "category": "Code",
+      "question": "What does the confusion matrix in model_metrics.json show?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1385.9,
+      "ttft_ms": 922.14,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The confusion matrix in `model/model_metrics.json` shows the evaluation results on the test set, structured as a 2D array [E1][E4]:\n\n- **Values stored in `model/model_metrics.json`:**\n  ```json\n  \"confusion_matrix\": [\n      [10, 0],\n      [1, 9]\n  ]\n  ``` [E1]\n\n- **Frontend Display Representation (`frontend/app.py`):**\n  When displayed in the UI tab for Model Health and Evaluation, the confusion matrix maps to the following layout [E4]:\n  * **Actual Ham / Pred Ham:** `10`\n  * **Actual Ham / Pred Spam:** `0`\n  * **Actual Spam / Pred Ham:** `1`\n  * **Actual Spam / Pred Spam:** `9`",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "config",
+          "file_path": "model/model_metrics.json",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "model/train.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "model/train.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "category": "Code",
+      "question": "How does the /predict endpoint decide whether an email is spam and what confidence it returns?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 5,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 2096.53,
+      "ttft_ms": 1189.2,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The `/predict` endpoint (`predict_spam` in `backend/main.py`) decides whether an email is spam and calculates its confidence using the following logic [E1]:\n\n* **Text Processing:** It combines the request's subject and text (`f\"{request.subject} {request.text}\"`), strips whitespace, and transforms it using a vectorizer (`vectorizer.transform`) [E1].\n* **Model Prediction:** It runs the transformed text through a classifier to get a prediction (`classifier.predict`) and class probabilities (`classifier.predict_proba`) [E1].\n* **Spam Probability Calculation:** It maps the classifier classes to find the index for `\"spam\"` (defaulting to index `1` if not explicitly found) and extracts the corresponding `spam_prob` float value [E1].\n* **Spam Determination (`is_spam`):** An email is classified as spam (`is_spam = True`) if either the prediction equals `\"spam\"` or the `spam_prob` is greater than or equal to `0.5` (`(pred == \"spam\") or (spam_prob >= 0.5)`) [E1].\n* **Confidence Calculation:** The returned confidence is set to the `spam_prob` if the email is determined to be spam; otherwise, it is set to the inverse probability (`1.0 - spam_prob`) [E1]. Rounded to four decimal places, it is returned alongside `is_spam`, `spam_score`, and extracted indicators in an `EmailPredictResponse` model [E1][E2].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "category": "Code",
+      "question": "What are the 'indicators' returned by /predict and how are they computed?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 50.0,
+      "insufficient": false,
+      "total_ms": 1697.08,
+      "ttft_ms": 1413.76,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The `/predict` endpoint returns `indicators` as a list of strings representing detected spam trigger keywords [E1, E2]. \n\n* **What they are:** They are the spam trigger keywords found within the email text [E4].\n* **How they are computed:** In `backend/main.py`, the `predict_spam` function combines the email's subject and text into `full_text` and passes it to the `extract_indicators` function [E1]. The `extract_indicators` function converts the text to lowercase and returns any keyword from the `SPAM_KEYWORDS` list that is present in the text [E6].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "category": "Code",
+      "question": "What does /categorize do when Gemini is unavailable or returns invalid JSON?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 5,
+      "keyword_coverage_percent": 0.0,
+      "insufficient": true,
+      "total_ms": 1430.49,
+      "ttft_ms": 1088.78,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "retries": 0,
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\nWhile the evidence explains what happens when Gemini/AI endpoints are slow or time out (emails are saved with default categories/urgency due to a previous short 2-second timeout) [E1][E2][E5], **it does not contain the implementation or behavior of the `/categorize` endpoint itself when Gemini returns invalid JSON or is unavailable** (only the background email processor's handling of requests to `/categorize`, `/extract-actions`, and `/reply` is shown).",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit",
+          "file_path": ".env.example",
+          "commit_sha": "b80c0bf11ed4a724956b3d965ce92336f23cbd7a",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 2
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "commit",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "b80c0bf11ed4a724956b3d965ce92336f23cbd7a",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "commit",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "b80c0bf11ed4a724956b3d965ce92336f23cbd7a",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "category": "Code",
+      "question": "Which categories, urgency levels and sentiments can /categorize return?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1731.86,
+      "ttft_ms": 1321.35,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The `/categorize` endpoint (implemented in `backend/main.py` via the `categorize_email` function and `fallback_categorize` function) can return the following categories, urgency levels, and sentiments [E1][E2]:\n\n* **Categories:** `[\"Work\", \"Personal\", \"Promotions\", \"Finance\", \"Support\"]` [E1][E2]\n* **Urgency Levels:** `[\"High\", \"Medium\", \"Low\"]` [E1][E2]\n* **Sentiments:** `[\"Positive\", \"Neutral\", \"Negative\"]` [E1][E2]",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "category": "Code",
+      "question": "How does /reply build its Gemini prompt, and what is returned if Gemini fails?",
+      "intent": "bug",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 9,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 3246.85,
+      "ttft_ms": 2389.69,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+bug_v1",
+      "retries": 0,
+      "answer": "Based on the provided evidence, here is how `/reply` builds its Gemini prompt and what is returned if Gemini fails:\n\n### How `/reply` builds its Gemini prompt\nIn `backend/main.py`, the `generate_reply` function constructs the prompt as follows [E1]:\n* It determines the tone (defaulting to `\"Professional\"` if not specified) [E1].\n* It includes custom instructions if provided (`\\nAdditional Instructions: {request.custom_instructions}`) [E1].\n* It assembles the prompt string using the incoming email's sender, subject, and content/text [E1]:\n  ```python\n  prompt = f\"\"\"You are an executive email assistant.\n  Draft a {tone.lower()} reply to the following incoming email.\n  Make sure the response is relevant, clear, and context-aware.\n  Tone desired: {tone}{custom_inst}\n\n  Sender: {request.sender}\n  Subject: {request.subject}\n  Email Content:\n  {request.text}\n\n  Write only the email reply body. Do not include meta explanations.\"\"\"\n  ```\n\n### What is returned if Gemini fails\nIf `llm_model` raises an exception during `llm_model.generate_content(prompt)` or if `llm_model` is not configured:\n* The code catches the exception (printing a warning such as `\"Gemini reply error, using fallback: ...\"` if an exception occurs) [E1].\n* It invokes and returns a fallback reply generated by `fallback_reply(request.text, tone)` inside a `ReplyResponse` object [E1].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "commit",
+          "file_path": ".env.example",
+          "commit_sha": "b80c0bf11ed4a724956b3d965ce92336f23cbd7a",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 2
+        },
+        {
+          "id": "E4",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "bba4e2c1a938f49bf91590a629dedf2bd53e1f18",
+          "number": 5
+        },
+        {
+          "id": "E5",
+          "source_type": "commit",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "b80c0bf11ed4a724956b3d965ce92336f23cbd7a",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "42c7ce78c658ada5161606f4da2764b68cdf254f",
+          "number": 4
+        },
+        {
+          "id": "E7",
+          "source_type": "commit",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "b80c0bf11ed4a724956b3d965ce92336f23cbd7a",
+          "number": null
+        },
+        {
+          "id": "E8",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 1
+        },
+        {
+          "id": "E9",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "category": "Code",
+      "question": "Which reply tones does fallback_reply handle?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1336.65,
+      "ttft_ms": 1120.5,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The `fallback_reply` function in `backend/main.py` explicitly handles the following reply tones [E1]:\n\n* **Casual** [E1]\n* **Polite decline** [E1]\n* **Concise** [E1]\n* **Professional** (handled as the default fallback when none of the specific tone matches) [E1]",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "category": "Code",
+      "question": "How does /extract-actions find action items and deadlines without Gemini?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1718.6,
+      "ttft_ms": 1104.44,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "Without Gemini (when `llm_model` is not available), `/extract-actions` uses a fallback keyword-matching extraction method in `backend/main.py` inside the `extract_action_items` function [E1]. \n\nHere is how it finds them:\n* **Meeting Requested:** Checks if the lowercased text contains `\"meet\"` or `\"schedule\"` [E1].\n* **Action Items:** Splits the text into sentences and checks if any sentence is longer than 10 characters and contains any of the keywords: `\"please\"`, `\"could you\"`, `\"need to\"`, `\"action\"`, `\"review\"`, `\"approve\"`, or `\"submit\"`. It returns up to the first 3 matching sentences [E1].\n* **Deadlines:** Splits the text into sentences and checks if they contain any time/date-related keywords or phrases such as `\"by\"`, `\"before\"`, `\"due\"`, `\"deadline\"`, `\"at 1\"` through `\"at 12\"`, `\"am\"`, `\"pm\"`, `\"today\"`, `\"tomorrow\"`, `\"friday\"`, or `\"monday\"`. It returns up to the first 2 matching sentences [E1].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "category": "Code",
+      "question": "Which Gemini model names does get_genai_model try, and in what order?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1742.4,
+      "ttft_ms": 1474.09,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The function `get_genai_model` in `backend/main.py` tries the following Gemini model names in this order [E1]:\n\n1. `gemini-3.6-flash` [E1]\n2. `gemini-3.0-flash` [E1]\n3. `gemini-2.0-flash` [E1]\n4. `gemini-1.5-flash` [E1]\n5. `gemini-pro` [E1]\n\nIf none of these attempts succeed within the loop, it falls back to `gemini-pro` [E1].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "category": "Code",
+      "question": "How does backend/main.py load the Gemini API key?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 963.12,
+      "ttft_ms": 797.87,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "Backend/main.py loads the Gemini API key by checking if the environment file (`ENV_PATH`) exists, reading through it to find the line starting with `GEMINI_API_KEY=`, extracting and cleaning the key value, and then setting `os.environ[\"GEMINI_API_KEY\"]` [E1]. Finally, it retrieves the key from the environment using `os.environ.get(\"GEMINI_API_KEY\")` [E1].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "category": "Code",
+      "question": "What does the backend's /health endpoint report?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1368.12,
+      "ttft_ms": 945.08,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The backend's `/health` endpoint reports the following details in its JSON response [E1]:\n\n* **`status`**: Reports `\"healthy\"` [E1].\n* **`timestamp`**: Reports the current ISO-formatted timestamp (`datetime.datetime.now().isoformat()`) [E1].\n* **`model_loaded`**: Reports a boolean indicating whether the classifier is loaded (`classifier is not None`) [E1].\n* **`gemini_connected`**: Reports a boolean indicating whether the LLM model is connected (`llm_model is not None`) [E1].\n* **`database`**: Reports the database type and name (`\"SQLite (email_assistant.db)\"`) [E1].\n\nThis is implemented by the `health_check` function in `backend/main.py` [E1].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "category": "Code",
+      "question": "What does POST /retrain do?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1654.55,
+      "ttft_ms": 1232.52,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The `POST /retrain` endpoint triggers the retraining and reloading of the machine learning model [E1]. \n\n* **Implementation:** Defined in `backend/main.py` under the `retrain_model` function [E1].\n* **Actions Performed:**\n  * Calls `train_and_save()` to train and save the model [E1].\n  * Reloads the ML models into memory by calling `load_ml_models()` [E1].\n  * Logs an info event containing the total number of samples used [E1].\n  * Returns a success status message along with the training metrics [E1]. If an error occurs, it logs an error and raises an HTTP 500 exception [E1].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C17",
+      "category": "Code",
+      "question": "Which email-management REST endpoints does the FastAPI backend expose?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 66.67,
+      "insufficient": true,
+      "total_ms": 1156.08,
+      "ttft_ms": 790.5,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\nWhat is missing:\n- The full contents of `backend/main.py` showing all the email-management REST endpoints (such as `GET`, `POST`, or `DELETE` routes for `/emails`). The evidence only shows a partial view of `backend/main.py` including the `/health` check (referenced in `frontend/app.py`) [E3] and the `PATCH /emails/{email_id}` endpoint in `patch_email` [E5].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "config",
+          "file_path": ".env.example",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C18",
+      "category": "Code",
+      "question": "What columns does the emails table have?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 2437.49,
+      "ttft_ms": 1885.58,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The `emails` table has the following columns [E2]:\n\n* `id` (INTEGER PRIMARY KEY AUTOINCREMENT) [E2]\n* `sender` (TEXT) [E2]\n* `subject` (TEXT) [E2]\n* `body` (TEXT NOT NULL) [E2]\n* `is_spam` (INTEGER DEFAULT 0) [E2]\n* `spam_confidence` (REAL DEFAULT 0.0) [E2]\n* `category` (TEXT DEFAULT 'Personal') [E2]\n* `urgency` (TEXT DEFAULT 'Medium') [E2]\n* `sentiment` (TEXT DEFAULT 'Neutral') [E2]\n* `action_items` (TEXT DEFAULT '[]') [E2]\n* `reply` (TEXT DEFAULT '') [E2]\n* `status` (TEXT DEFAULT 'Processed') [E2]\n* `source` (TEXT DEFAULT 'mock') [E2]\n* `created_at` (TEXT NOT NULL) [E2]\n\nThese columns are defined in the `init_db` function within `backend/database.py` [E2].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C19",
+      "category": "Code",
+      "question": "How are action items stored in SQLite and read back?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 50.0,
+      "insufficient": true,
+      "total_ms": 1222.2,
+      "ttft_ms": 792.03,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\nWhat is missing:\n* Code or documentation showing the specific database table schema, SQL insert statements, or read queries used to store and retrieve action items in SQLite. \n* The evidence only shows that a SQLite database is used [E3][E4][E5], how a thread-safe SQLite connection is retrieved (`get_connection` in `backend/database.py`) [E2], and how action items are extracted from text via the FastAPI endpoint `extract_action_items` in `backend/main.py` [E1], but it does not show how those extracted action items are persisted to or read back from SQLite.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C20",
+      "category": "Code",
+      "question": "What filters does get_emails support, and how is search implemented?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1951.54,
+      "ttft_ms": 1153.6,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "Based on the provided evidence, `get_emails` supports the following filters and search implementation:\n\n### Supported Filters\nThe `get_emails` function (located in `backend/database.py`) supports the following optional parameters/filters [E2]:\n* **`limit`** (`int`, default `50`): Restricts the maximum number of retrieved email records [E2].\n* **`is_spam`** (`Optional[bool]`): Filters results by spam status (`is_spam = ?`, where boolean values are mapped to `1` or `0`) [E2].\n* **`category`** (`Optional[str]`): Filters results by a specific email category (skipped if the value is `\"All\"`) [E2].\n* **`search`** (`Optional[str]`): Filters results based on a keyword search query [E2].\n\n---\n\n### How Search is Implemented\nIn `backend/database.py`, the search functionality is implemented as a SQL `LIKE` query condition against three separate fields: `subject`, `body`, and `sender` [E2]:\n* If a search string is provided, it appends `AND (subject LIKE ? OR body LIKE ? OR sender LIKE ?)` to the SQL query [E2].\n* It constructs a wildcard pattern (`%search%`) for the search term and extends the query parameters to test against all three columns [E2].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C21",
+      "category": "Code",
+      "question": "What statistics does get_analytics_stats return for the dashboard?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1509.54,
+      "ttft_ms": 969.45,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "`get_analytics_stats` in `backend/database.py` returns a dictionary containing the following dashboard statistics [E2]:\n\n* `total_emails`: Total count of emails [E2].\n* `spam_count`: Total number of spam emails [E2].\n* `ham_count`: Total number of non-spam emails [E2].\n* `spam_percentage`: Percentage of spam emails rounded to one decimal place [E2].\n* `replies_count`: Count of non-spam emails that have a drafted reply [E2].\n* `categories`: A breakdown of email counts per category [E2].\n* `urgencies`: A breakdown of email counts per urgency level for non-spam emails [E2].\n* `statuses`: A breakdown of email counts per status [E2].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C22",
+      "category": "Code",
+      "question": "Where is the SQLite database file stored and what is it called?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": true,
+      "total_ms": 1643.0,
+      "ttft_ms": 1472.01,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The SQLite database is called `email_assistant.db` [E3]. \n\n* **Name:** `email_assistant.db` [E3]\n* **Storage Location:** The provided evidence indicates the database uses a path variable named `DB_PATH` in `backend/database.py` [E1], but the indexed evidence is insufficient to answer this fully.\n* **Missing Details:** The exact directory path where the database file is stored is not specified in the given evidence.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C23",
+      "category": "Code",
+      "question": "How does the auto processor choose between real IMAP email and mock mode?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 66.67,
+      "insufficient": false,
+      "total_ms": 2183.67,
+      "ttft_ms": 1880.18,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The auto processor chooses between real IMAP email and mock mode based on whether IMAP credentials (`IMAP_USER` and `IMAP_PASS`) are provided [E1][E2][E3]:\n\n* **Real IMAP Mode:** In `backend/auto_processor.py`, the `run_worker_loop` function calls `fetch_imap_emails()` [E1][E3]. If `IMAP_USER` or `IMAP_PASS` are missing, `fetch_imap_emails()` returns `None` [E1]. If valid credentials are provided and the connection succeeds, it fetches and processes real unread emails from the inbox [E1][E3].\n* **Smart Mock Mode:** If `fetch_imap_emails()` returns `None` (indicating no IMAP credentials are provided), the worker loop falls back to simulation mock mode, randomly generating simulated emails for testing and demos [E2][E3].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "config",
+          "file_path": ".env.example",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C24",
+      "category": "Code",
+      "question": "What steps does process_email_item run for each incoming email?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 75.0,
+      "insufficient": false,
+      "total_ms": 1996.55,
+      "ttft_ms": 1368.76,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "Based on `backend/auto_processor.py`, the function `process_email_item` runs the following steps for each incoming email:\n\n* **Step 1: Predict Spam** \u2013 Sends a POST request to the `/predict` API endpoint to check if the email is spam [E1]. If spam is detected, it inserts a spam record into the database, logs the event, syncs the legacy JSON, and exits early [E1]. If the API call fails, it uses an offline fallback keyword check [E1].\n* **Step 2: Categorize & Urgency** \u2013 Sends a POST request to the `/categorize` endpoint to determine the email's category, urgency, and sentiment [E1].\n* **Step 3: Extract Action Items** \u2013 Sends a POST request to the `/extract-actions` endpoint to pull any action items from the email body [E1].\n* **Step 4: Generate Smart Reply** \u2013 Sends a POST request to the `/reply` endpoint to draft a professional response [E1]. If the API call fails or returns an empty reply, it assigns a default fallback text [E1].\n* **Database & Log Syncing** \u2013 Saves the processed email record to the database, logs the successful processing event, and syncs the legacy JSON file [E1].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C25",
+      "category": "Code",
+      "question": "How many unread IMAP emails are fetched per cycle, and how is the email body extracted?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1507.75,
+      "ttft_ms": 986.32,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "Up to 5 unread IMAP emails are fetched per cycle, and the email body is extracted by the `extract_body` function in `backend/auto_processor.py` [E1][E5].\n\n* **Fetch Count:** In `backend/auto_processor.py` (`fetch_imap_emails`), the code searches for unseen emails and slices the resulting list to process up to 5 at a time (`for e_id in email_ids[:5]:`) [E1].\n* **Body Extraction:** The `extract_body` function in `backend/auto_processor.py` handles extraction as follows [E5]:\n  * If the message is multipart, it walks through the parts looking for a `text/plain` part (excluding attachments), decodes its payload, and breaks [E5].\n  * If no `text/plain` part is found, it falls back to a `text/html` part, decodes it, and strips HTML tags using a regular expression (`re.sub(r\"<[^>]+>\", \" \", html_str)`) [E5].\n  * If the message is not multipart, it directly decodes the payload of the message [E5].\n  * It returns the stripped and decoded text body [E5].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "config",
+          "file_path": ".env.example",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C26",
+      "category": "Code",
+      "question": "What is automation_logs.json used for?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1840.74,
+      "ttft_ms": 1154.9,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "`automation_logs.json` is used for backwards compatibility by maintaining a log of automation records [E1]. \n\n* **Implementation:** In `backend/auto_processor.py`, the function `sync_legacy_json(record: dict)` updates `automation_logs.json` by loading existing logs, inserting the new record at the beginning, capping the total list at 50 items, and saving it back to the file [E1].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C27",
+      "category": "Code",
+      "question": "What tabs does the Streamlit dashboard have?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1816.43,
+      "ttft_ms": 1325.18,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The Streamlit dashboard has three tabs [E1]:\n\n* **\ud83d\udcca Real-Time Live Inbox** (`tab1`) [E1]\n* **\ud83e\uddea Manual Email Studio** (`tab2`) [E1]\n* **\u2699\ufe0f Model Health & Settings** (`tab3`) [E1]\n\nThese are defined in `frontend/app.py` [E1].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "requirements.txt",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C28",
+      "category": "Code",
+      "question": "What can a user do with a drafted (non-spam) email in the Live Inbox tab?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 5,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 2288.0,
+      "ttft_ms": 1316.76,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "In the Live Inbox tab (`frontend/app.py`), a user can perform the following actions on a drafted, non-spam (legitimate) email:\n\n* **Edit the AI-drafted reply:** Modify the generated smart reply text in an editable text area before taking action [E4].\n* **Approve and Mark as Sent:** Click the \"Approve & Mark Sent\" button to update the email status to \"Sent\" with any edits made [E3, E4].\n* **Save Draft Edits:** Click the \"Save Draft Edits\" button to update and save the draft's changes while keeping its status as \"Drafted\" [E3].\n* **Delete Record:** Click the \"Delete Record\" button to delete the email record entirely [E3].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C29",
+      "category": "Code",
+      "question": "Which demo templates does the Manual Email Studio offer?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1864.6,
+      "ttft_ms": 1534.76,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The Manual Email Studio offers the following demo templates:\n\n* **Custom** [E1]\n* **\ud83d\udea8 Phishing Attempt** [E1]\n* **\ud83d\udcbc Work Meeting Request** [E1]\n* **\ud83d\udcb0 Invoice / Billing** [E1]\n* **\ud83c\udf81 Promotional Offer** [E1]\n\nThese templates are defined in `frontend/app.py` under the `TEMPLATES` dictionary in the module-level implementation of Tab 2 (Manual Testing Studio) [E1].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C30",
+      "category": "Code",
+      "question": "Which Python packages does the project depend on?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 0.0,
+      "insufficient": true,
+      "total_ms": 1888.53,
+      "ttft_ms": 1662.98,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\nWhat is missing:\n* The contents of `requirements.txt` (which lists the project's Python package dependencies) are not shown in the provided evidence.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C31",
+      "category": "Code",
+      "question": "Which environment variables does .env.example define?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1815.46,
+      "ttft_ms": 1510.65,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": ".env.example defines the following environment variables:\n\n* `GEMINI_API_KEY` [E2]\n* `API_URL` [E2]\n* `API_TIMEOUT_SECONDS` [E2]\n* `IMAP_SERVER` [E2]\n* `IMAP_PORT` [E2]\n* `IMAP_USER` [E2]\n* `IMAP_PASS` [E2]\n* `SMTP_SERVER` [E2]\n* `SMTP_PORT` [E2]\n* `SMTP_USER` [E2]\n* `SMTP_PASS` [E2]",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "config",
+          "file_path": ".env.example",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C32",
+      "category": "Code",
+      "question": "How do you run the three components of the system?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1631.5,
+      "ttft_ms": 1235.54,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "You can run the three components of the system using the following commands:\n\n* **FastAPI Backend:** Run `python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000` [E1].\n* **Email Processor:** Run `python backend/auto_processor.py` (which executes the `run_worker_loop()` function when run as the main module) [E1][E5].\n* **Streamlit Dashboard:** Run `streamlit run frontend/app.py` [E1].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "C33",
+      "category": "Code",
+      "question": "What happens if /predict is called while the model files are missing?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1727.09,
+      "ttft_ms": 1097.68,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "If `/predict` is called while the model files are missing, the backend attempts to load the ML models via `load_ml_models()`, which fails because the files do not exist [E1][E2]. As a result, an HTTP 503 error is raised [E2].\n\n* **Function / File:** `predict_spam` in `backend/main.py` [E2].\n* **Behavior:** \n  - The endpoint checks if `classifier` or `vectorizer` is loaded [E2].\n  - It calls `load_ml_models()`, which prints a warning (\"Warning: Model files not found. Run model/train.py to train.\") and returns `False` [E1][E2].\n  - It raises an `HTTPException` with `status_code=503` and the detail `\"ML model is not loaded.\"` [E2].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "model/train.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "H01",
+      "category": "History",
+      "question": "Which commit first added the project's source code, and who authored it?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1411.48,
+      "ttft_ms": 1017.25,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "retries": 0,
+      "answer": "The project's source code was first added in the initial commit by Rashmi [E1][E5].\n\n* **Commit:** `bd38f8e` (authored by Rashmi on 2026-08-24T01:15:00+05:30) [E1][E5].\n* **What changed:** Added the initial files for the project, including source files (`backend/auto_processor.py`, `backend/database.py`, `backend/main.py`, `frontend/app.py`, `model/train.py`), datasets, models, configuration templates, and requirements (`.env.example`, `.gitignore`, `requirements.txt`, `model/dataset.csv`, `model/model.pkl`, `model/model_metrics.json`, `model/vectorizer.pkl`) [E5].\n* **Stated reason:** \"Initial commit - AI Email Automation System\" [E5].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit_log",
+          "file_path": null,
+          "commit_sha": null,
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 3
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": 6
+        },
+        {
+          "id": "E5",
+          "source_type": "commit",
+          "file_path": null,
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "commit",
+          "file_path": "model/model.pkl",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "category": "History",
+      "question": "Which files were added in the initial commit?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": true,
+      "total_ms": 2308.47,
+      "ttft_ms": 1537.67,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "retries": 0,
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\nWhat is missing: The prompt asks to \"Explain WHY the code changed\" for a code change, but the prompt's initial question (\"Which files were added in the initial commit?\") refers to a different query than the instruction checklist (\"Explain WHY the code changed...\"). \n\nHowever, addressing the initial question directly from the evidence:\nThe files added in the initial commit (`bd38f8e` by Rashmi on 2026-08-24) are [E1][E4]:\n- `.env.example` [E1][E4]\n- `.gitignore` [E1][E4]\n- `backend/auto_processor.py` [E1][E4]\n- `backend/database.py` [E1][E4]\n- `backend/main.py` [E1][E4]\n- `frontend/app.py` [E1][E4]\n- `model/dataset.csv` [E1][E4]\n- `model/model.pkl` [E1][E4]\n- `model/model_metrics.json` [E4]\n- `model/train.py` [E4]\n- `model/vectorizer.pkl` [E4]\n- `requirements.txt` [E4]",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit_log",
+          "file_path": null,
+          "commit_sha": null,
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "42c7ce78c658ada5161606f4da2764b68cdf254f",
+          "number": 4
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "commit",
+          "file_path": null,
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "commit",
+          "file_path": "model/model.pkl",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": 6
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "category": "History",
+      "question": "When was the README added, and in which commit?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 50.0,
+      "insufficient": true,
+      "total_ms": 1398.36,
+      "ttft_ms": 1147.1,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "retries": 0,
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\nWhat is missing: The evidence contains a commit that modifies the README (`af384b8338` by Rashmi Mehta on 2026-11-28 adding a webhook test section) [E1], but it does not contain the commit or PR that initially created or added the README file itself.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": 6
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "42c7ce78c658ada5161606f4da2764b68cdf254f",
+          "number": 4
+        },
+        {
+          "id": "E6",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 3
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "category": "History",
+      "question": "What did the most recent commit change, and why?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 0.0,
+      "insufficient": false,
+      "total_ms": 1995.33,
+      "ttft_ms": 1255.86,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "retries": 0,
+      "answer": "The most recent commit is a merge commit (PR #6) that updated a comment in `model/train.py` [E1][E2].\n\n* **Commit / PR:** Pull Request #6 (Merge commit `445c1ae`, authored by Rashmi Mehta on 2026-11-29T07:35:53+05:30; PR created/merged by Rmehta26 on 2026-11-29) [E1][E2].\n* **What changed:** The comment in `model/train.py` (`train_and_save()`) was corrected from saying \"80% train, 20% test\" to reflect the actual 75/25 train-test split used by the code (`test_size=0.25`) [E2][E5]. No code behavior was changed [E2].\n* **Why it changed:** The comment was inaccurate because the code holds out 25% of the dataset rather than 20% (as evidenced by a 20-sample test split matching the 20-sample confusion matrix in `model/model_metrics.json`), and the documentation needed to be aligned with the actual implementation for readers [E2][E5].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit_log",
+          "file_path": null,
+          "commit_sha": null,
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": 6
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "commit",
+          "file_path": "model/model.pkl",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 3
+        },
+        {
+          "id": "E6",
+          "source_type": "commit",
+          "file_path": null,
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "category": "History",
+      "question": "How many commits does the repository have, and in what order were they made?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 5,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 2947.62,
+      "ttft_ms": 1372.91,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "retries": 0,
+      "answer": "The repository has **9** commits in total [E1]. They are listed below in chronological order (from oldest to newest, corresponding to items 9 down to 1 in the knowledge base) [E1]:\n\n1. **bd38f8e** | 2026-08-24T01:15:00+05:30 | Rashmi | Initial commit - AI Email Automation System [E1]\n2. **3a67c1c** | 2026-08-24T01:35:24+05:30 | Rashmi Mehta | Create README.md for AI Email Automation System [E1]\n3. **af384b8** | 2026-11-28T23:57:13+05:30 | Rashmi Mehta | Add webhook test section to README [E1]\n4. **78ece83** | 2026-11-29T03:40:32+05:30 | Rashmi Mehta | Keep email status when PATCH /emails/{id} sends only a reply [E1]\n5. **b80c0bf** | 2026-11-29T03:40:53+05:30 | Rashmi Mehta | Wait up to API_TIMEOUT_SECONDS for AI endpoints in the email processor [E1]\n6. **051857b** | 2026-11-29T03:40:58+05:30 | Rashmi Mehta | Fix train.py split comment: the code holds out 25%, not 20% (Fixes #3) [E1]\n7. **42c7ce7** | 2026-11-29T03:35:45+05:30 | Rashmi Mehta | Merge pull request #4 from Rmehta26/fix/patch-keeps-status [E1]\n8. **bba4e2c** | 2026-11-29T03:35:49+05:30 | Rashmi Mehta | Merge pull request #5 from Rmehta26/fix/processor-api-timeouts [E1]\n9. **445c1ae** | 2026-11-29T03:35:53+05:30 | Rashmi Mehta | Merge pull request #6 from Rmehta26/docs/train-split-comment [E1]",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit_log",
+          "file_path": null,
+          "commit_sha": null,
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 3
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 2
+        },
+        {
+          "id": "E5",
+          "source_type": "commit",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "category": "History",
+      "question": "Has backend/main.py changed since it was first committed?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": true,
+      "total_ms": 1398.2,
+      "ttft_ms": 1120.26,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "retries": 0,
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\n**What is missing:**\nWhile the commit log shows `backend/main.py` was included in the initial commit (`bd38f8e`) [E1][E4], the provided evidence does not contain any commit logs, diffs, or PRs showing subsequent modifications specifically to `backend/main.py`. The evidence only mentions `backend/main.py` in the context of an issue description detailing why a bug occurred [E5].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit_log",
+          "file_path": null,
+          "commit_sha": null,
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "42c7ce78c658ada5161606f4da2764b68cdf254f",
+          "number": 4
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "commit",
+          "file_path": null,
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 1
+        },
+        {
+          "id": "E6",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "bba4e2c1a938f49bf91590a629dedf2bd53e1f18",
+          "number": 5
+        }
+      ]
+    },
+    {
+      "id": "H07",
+      "category": "History",
+      "question": "Which commit introduced the SPAM_KEYWORDS list in the backend?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": true,
+      "total_ms": 1929.46,
+      "ttft_ms": 1590.23,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "retries": 0,
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\n**What is missing:**\nThe evidence shows that `SPAM_KEYWORDS` exists in `backend/main.py` [E3], but the commit diffs showing the exact addition of the `SPAM_KEYWORDS` list are not present in the provided evidence. The evidence only lists the commit logs and initial file list for `bd38f8e` (Initial commit) and subsequent commits [E1], without the patch content for `backend/main.py`.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit_log",
+          "file_path": null,
+          "commit_sha": null,
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "42c7ce78c658ada5161606f4da2764b68cdf254f",
+          "number": 4
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "commit",
+          "file_path": null,
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": 6
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "category": "History",
+      "question": "How much time passed between the initial commit and the README commit?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1629.59,
+      "ttft_ms": 1484.43,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "retries": 0,
+      "answer": "20 minutes and 24 seconds passed between the initial commit and the README commit [E1].\n\n* **Initial commit:** `bd38f8e` on 2026-08-24 at 01:15:00+05:30 by Rashmi [E1].\n* **README commit:** `3a67c1c` on 2026-08-24 at 01:35:24+05:30 by Rashmi Mehta, with the message \"Create README.md for AI Email Automation System\" [E1].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit_log",
+          "file_path": null,
+          "commit_sha": null,
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "bba4e2c1a938f49bf91590a629dedf2bd53e1f18",
+          "number": 5
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "commit",
+          "file_path": null,
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "commit",
+          "file_path": "model/model.pkl",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "commit",
+          "file_path": ".gitignore",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "category": "History",
+      "question": "Which file is the only one changed after the initial import?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1891.53,
+      "ttft_ms": 1372.56,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "retries": 0,
+      "answer": "The indexed evidence does not show any file that was *only* changed after the initial import. \n\nHowever, looking at the commit history after the initial import (`bd38f8e`), the files that received changes across subsequent commits are:\n- `README.md` [E1]\n- `backend/database.py` [E1]\n- `tests/test_database.py` [E1]\n- `backend/auto_processor.py` [E1]\n- `tests/test_auto_processor.py` [E1]\n- `.env.example` [E1]\n- `model/train.py` [E1]\n\n**What is missing:** The prompt asks for \"the only one changed after the initial import,\" but multiple files were changed across different commits following the initial import, and none of them were modified exclusively by themselves without other files also being touched across the repository's history [E1].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit_log",
+          "file_path": null,
+          "commit_sha": null,
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "42c7ce78c658ada5161606f4da2764b68cdf254f",
+          "number": 4
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "commit",
+          "file_path": "model/model.pkl",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": 6
+        },
+        {
+          "id": "E6",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 1
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "category": "History",
+      "question": "According to the repository, when was the spam model last trained?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 0.0,
+      "insufficient": true,
+      "total_ms": 1384.12,
+      "ttft_ms": 1173.12,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "retries": 0,
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\nWhat is missing: The evidence contains commit logs, pull requests, and file contents related to the project setup, documentation comments, and timeout fixes [E1][E2][E5], but it does not contain any record or mention of when the spam model was last trained (beyond its initial inclusion in the repository).",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit_log",
+          "file_path": null,
+          "commit_sha": null,
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": 6
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "commit",
+          "file_path": "model/dataset.csv",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 2
+        },
+        {
+          "id": "E6",
+          "source_type": "commit",
+          "file_path": "README.md",
+          "commit_sha": "3a67c1cb475107d43a6e335684cfea092a22c6be",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "category": "History",
+      "question": "Which author names appear in the commit history?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1796.37,
+      "ttft_ms": 1089.75,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "retries": 0,
+      "answer": "Author names that appear in the commit history:\n* Rashmi Mehta [E1]\n* Rashmi [E1]\n\n---\n\n### Explanation of the change for `model/train.py` (Issue #3 / PR #6):\n\n* **Commit/PR:** \n  * Commit `051857b` by Rashmi Mehta on 2026-11-29T03:40:58+05:30 [E1].\n  * Pull request #6 authored by Rmehta26, merged on 2026-11-29T02:05:53Z [E2].\n* **What changed:** \n  * The comment inside `model/train.py` was updated from describing an 80/20 train-test split to a 75/25 split [E2]. No code behavior was changed [E2].\n* **Stated reason:** \n  * The comment in `train_and_save()` previously stated \"80% train, 20% test\", but the code actually uses `test_size=0.25` [E2][E6]. The update corrects the comment to reflect the actual 75/25 split and aligns with the 20-sample test confusion matrix found in `model/model_metrics.json` [E2][E6].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit_log",
+          "file_path": null,
+          "commit_sha": null,
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": 6
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "commit",
+          "file_path": null,
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "commit",
+          "file_path": "model/model.pkl",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 3
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "category": "Bug",
+      "question": "The comment in train_and_save says the data is split 80% train / 20% test. Is that what the code does?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1809.28,
+      "ttft_ms": 1503.53,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "No, that is not what the code does [E1]. \n\n* **Actual split:** In `model/train.py`, the `train_and_save` function uses `test_size=0.25`, which splits the data into a **75% train / 25% test** ratio [E1].\n* **Explanation in the comment:** The code comment itself notes this discrepancy, explaining that `test_size=0.25` holds out 20 of the 80 emails to match the 20-sample confusion matrix [E1].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "model/train.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "model/train.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "config",
+          "file_path": "model/model_metrics.json",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "category": "Bug",
+      "question": "What happens to an email's status if a client sends PATCH /emails/{id} with only a new reply and no status?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1144.4,
+      "ttft_ms": 793.98,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The email's status is kept unchanged (it is not overwritten with null or modified) [E1][E3][E5].\n\n* **Details:**\n  * In `backend/database.py`, the `update_email_status` function only updates fields that are provided (`status is not None`), ensuring that sending a reply-only update does not overwrite the existing status [E3].\n  * Tests in `tests/test_database.py` (such as `test_reply_only_update_keeps_the_status` and `test_patch_call_with_status_none_keeps_the_status`) verify that the status remains preserved (e.g., staying \"Drafted\") when only a new reply is sent via `PATCH /emails/{id}` [E1][E5].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "category": "Bug",
+      "question": "Does get_genai_model really fall back to another Gemini model when the first one is unavailable?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 50.0,
+      "insufficient": false,
+      "total_ms": 2139.5,
+      "ttft_ms": 1018.26,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "retries": 0,
+      "answer": "Yes, `get_genai_model` iterates through a list of models (`\"gemini-3.6-flash\"`, `\"gemini-3.0-flash\"`, `\"gemini-2.0-flash\"`, `\"gemini-1.5-flash\"`, and `\"gemini-pro\"`), tries to instantiate each one in a `try...except` block, and falls back to `\"gemini-pro\"` if none of the preceding ones succeed [E3].\n\n***\n\n### Explanation of Why the Code Changed (Context from Evidence)\n\nAlthough the question asks about `get_genai_model`, the surrounding repository changes focus on resolving background processor timeouts and ensuring consistent fallbacks when Gemini calls fail [E2][E6]. \n\n* **Commit / PR information:** \n  * PR #5 (*\"Configurable API timeout (30 s) and consistent reply fallback in the email processor\"*) and commit `b80c0bf` were authored by Rashmi Mehta on November 29, 2026 [E1][E6].\n* **What changed in the diffs:** \n  * The timeout for internal API calls (`/categorize`, `/extract-actions`, and `/reply`) in `backend/auto_processor.py` was increased from a restrictive 2 seconds to a configurable `API_TIMEOUT_SECONDS` environment variable defaulting to 30 seconds [E2][E6].\n  * Fallback behavior for failed or non-200 `/reply` endpoints was standardized to use consistent fallback text [E2][E6].\n* **Stated reason:** \n  * According to Issue #2 and PR #5, Gemini calls frequently took longer than 2 seconds, causing `requests` to time out silently and resulting in default or empty replies without visible errors [E2][E6].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit_log",
+          "file_path": null,
+          "commit_sha": null,
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 2
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "commit",
+          "file_path": "backend/main.py",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "bba4e2c1a938f49bf91590a629dedf2bd53e1f18",
+          "number": 5
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "category": "Bug",
+      "question": "Why can the rule-based categorizer put an email about the office, a price or approving something in the wrong category?",
+      "intent": "bug",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 9,
+      "keyword_coverage_percent": 50.0,
+      "insufficient": true,
+      "total_ms": 2714.42,
+      "ttft_ms": 2005.23,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+bug_v1",
+      "retries": 0,
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\nSpecifically, the provided evidence does not contain historical commits or PRs explaining when or why the `fallback_categorize` function was originally written, so candidate commits/PRs introducing the specific categorizer keyword matching logic cannot be listed from the evidence.\n\nHowever, based on the provided source code, here are the details regarding the rule-based categorizer:\n\n1. **Candidate changes:**\n   - None available in the provided evidence. *(Missing: commit history for `backend/main.py`)*.\n\n2. **Relevant code:**\n   - `backend/main.py`: specifically the `fallback_categorize` function (lines 160\u2013196), which uses keyword checks on the combined subject and text to determine categories, urgency, and sentiment [E8].\n\n3. **Next steps:**\n   - Inspect the exact keywords checked in `fallback_categorize` (e.g., checking if words like \"office\", price-related terms, or approval terms are missing from the `if/elif` keyword lists for \"Work\", \"Finance\", or other categories) [E8].\n   - Add unit tests passing emails about the office, prices, or approvals into `fallback_categorize` to observe how they are miscategorized due to missing or overlapping keywords.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "commit",
+          "file_path": "README.md",
+          "commit_sha": "3a67c1cb475107d43a6e335684cfea092a22c6be",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 2
+        },
+        {
+          "id": "E4",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 1
+        },
+        {
+          "id": "E5",
+          "source_type": "commit",
+          "file_path": "model/dataset.csv",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "commit",
+          "file_path": "frontend/app.py",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E7",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 3
+        },
+        {
+          "id": "E8",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E9",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "42c7ce78c658ada5161606f4da2764b68cdf254f",
+          "number": 4
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "category": "Bug",
+      "question": "Why can processed emails end up as 'Personal' with an empty or generic reply when Gemini is slow?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 5,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1973.77,
+      "ttft_ms": 1228.78,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "retries": 0,
+      "answer": "Based on the provided evidence, here is why processed emails ended up as 'Personal' with an empty or generic reply when Gemini was slow:\n\n* **Stated Reason:** \n  * The background email processor (`backend/auto_processor.py`) called the AI endpoints (`/categorize`, `/extract-actions`, and `/reply`) with a strict **2-second timeout** [E1, E2].\n  * Because Gemini calls frequently take longer than 2 seconds, the requests timed out silently. This caused the processor to fall back on its default values (such as `Personal`/`Medium`/`Neutral` category and urgency) [E1, E2].\n  * Additionally, non-200 responses from `/reply` resulted in an empty reply string instead of the fallback text produced during exceptions [E1, E2].\n\n* **What Changed (according to the diff):**\n  * Introduced a configurable `API_TIMEOUT_SECONDS` variable (defaulting to 30 seconds, read after `load_env()`) to replace the hardcoded 2-second timeout across API calls [E1].\n  * Updated non-200 responses from `/reply` to use the same fallback reply text as exceptions [E1].\n\n* **Commit / PR Details:**\n  * **Commit:** `b80c0bf11e` (Commit hash: `b80c0bf11ed4a724956b3d965ce92336f23cbd7a`) by Rashmi Mehta, dated 2026-11-29 [E1].\n  * **Pull Request:** PR #5 by Rmehta26, merged on 2026-11-29 (linked to Issue #2) [E2, E5].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "b80c0bf11ed4a724956b3d965ce92336f23cbd7a",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 2
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "commit",
+          "file_path": ".env.example",
+          "commit_sha": "b80c0bf11ed4a724956b3d965ce92336f23cbd7a",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "bba4e2c1a938f49bf91590a629dedf2bd53e1f18",
+          "number": 5
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "category": "Bug",
+      "question": "What is wrong with the offline spam fallback in process_email_item?",
+      "intent": "bug",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 9,
+      "keyword_coverage_percent": 0.0,
+      "insufficient": true,
+      "total_ms": 1830.35,
+      "ttft_ms": 1428.46,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+bug_v1",
+      "retries": 0,
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\nSpecifically, the provided evidence does not contain any bug report, issue, or mention of an \"offline spam fallback\" problem in `process_email_item`. The available evidence discusses API timeouts, reply fallbacks for non-200 responses [E2, E3, E6], a database patch issue [E8], and a train-test split comment discrepancy [E9], but does not mention an offline spam fallback bug. \n\nWhat is missing:\n- Bug reports or issues describing the incorrect behavior of the offline spam fallback.\n- Code or commit diffs addressing issues within the spam prediction fallback block in `process_email_item`.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "commit",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "b80c0bf11ed4a724956b3d965ce92336f23cbd7a",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "bba4e2c1a938f49bf91590a629dedf2bd53e1f18",
+          "number": 5
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "commit",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "b80c0bf11ed4a724956b3d965ce92336f23cbd7a",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 2
+        },
+        {
+          "id": "E7",
+          "source_type": "commit",
+          "file_path": null,
+          "commit_sha": "bba4e2c1a938f49bf91590a629dedf2bd53e1f18",
+          "number": null
+        },
+        {
+          "id": "E8",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 1
+        },
+        {
+          "id": "E9",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 3
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "category": "Bug",
+      "question": "In the Manual Email Studio, does 'Save This Analysis to Inbox History' actually save the email?",
+      "intent": "history",
+      "expected_source_hit": false,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 0.0,
+      "insufficient": true,
+      "total_ms": 2305.08,
+      "ttft_ms": 2124.64,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "retries": 0,
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\n**What is missing:**\nThe provided evidence contains information about the project structure, a README, and a bug fix for `PATCH /emails/{id}` wiping the email's status [E1][E2][E4], but it lacks any details or code regarding the \"Manual Email Studio\" or its \"Save This Analysis to Inbox History\" feature.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit",
+          "file_path": "README.md",
+          "commit_sha": "3a67c1cb475107d43a6e335684cfea092a22c6be",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "42c7ce78c658ada5161606f4da2764b68cdf254f",
+          "number": 4
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 1
+        },
+        {
+          "id": "E5",
+          "source_type": "commit",
+          "file_path": "backend/database.py",
+          "commit_sha": "78ece83acb77e67e4c9773ed77e7df783d6f0d5b",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "commit",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "78ece83acb77e67e4c9773ed77e7df783d6f0d5b",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "category": "Bug",
+      "question": "Does 'Approve & Mark Sent' actually send the reply by email?",
+      "intent": "code",
+      "expected_source_hit": false,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 50.0,
+      "insufficient": false,
+      "total_ms": 1498.36,
+      "ttft_ms": 1095.42,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "No, 'Approve & Mark Sent' does not actually send the reply by email [E1][E2][E5]. \n\nInstead, it only updates the database status of the email to \"Sent\" (and optionally updates the reply text) via the backend endpoint `patch_email` in `backend/main.py` [E1][E2][E5].\n\n* **Backend implementation:** `patch_email` in `backend/main.py` calls `update_email_status` to modify the database record rather than triggering an email dispatch mechanism [E5].\n* **Database tests:** Tests like `test_status_only_update_keeps_the_reply` and `test_status_and_reply_update` in `tests/test_database.py` confirm that the action only updates the stored database fields (such as changing status to \"Sent\") [E1][E2].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "B09",
+      "category": "Bug",
+      "question": "Is the FastAPI backend's CORS and access configuration safe?",
+      "intent": "docs",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 1795.89,
+      "ttft_ms": 1343.14,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "No, the FastAPI backend's CORS configuration is not fully secure for production use [E2]. \n\n* **File:** `backend/main.py` [E2]\n* **Symbol:** `<module>` (FastAPI application setup) [E2]\n* **Configuration:** The `CORSMiddleware` is configured to allow all origins, methods, and headers using wildcard values (`\"*\"`) and permits credentials (`allow_credentials=True`) [E2]:\n  ```python\n  app.add_middleware(\n      CORSMiddleware,\n      allow_origins=[\"*\"],\n      allow_credentials=True,\n      allow_methods=[\"*\"],\n      allow_headers=[\"*\"],\n  )\n  ```\nUsing `allow_origins=[\"*\"]` combined with `allow_credentials=True` is generally considered insecure as it permits any external domain to make authenticated cross-origin requests to the API.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "category": "Bug",
+      "question": "Does the dashboard sidebar describe the Gemini model the backend actually uses?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 0.0,
+      "insufficient": true,
+      "total_ms": 1310.86,
+      "ttft_ms": 1247.25,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\nWhat is missing:\n* Evidence showing the backend's exact endpoint or function that returns the specific model name/version used, so it can be directly compared against what the sidebar describes.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "category": "Bug",
+      "question": "What reply does the system give for the 'Follow-up / Meeting Confirmation' tone when Gemini is unavailable?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 50.0,
+      "insufficient": true,
+      "total_ms": 1844.22,
+      "ttft_ms": 1671.92,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "retries": 0,
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\n**What is missing:**\nThe provided evidence discusses fallback reply text when Gemini is unavailable or times out (such as *\"Thank you for your email. I have received it and will follow up shortly.\"* in `backend/auto_processor.py`), but it does not contain information specific to a 'Follow-up / Meeting Confirmation' tone or any tone-specific reply handling.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit",
+          "file_path": ".env.example",
+          "commit_sha": "b80c0bf11ed4a724956b3d965ce92336f23cbd7a",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 2
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "commit",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "b80c0bf11ed4a724956b3d965ce92336f23cbd7a",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "bba4e2c1a938f49bf91590a629dedf2bd53e1f18",
+          "number": 5
+        },
+        {
+          "id": "E6",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "42c7ce78c658ada5161606f4da2764b68cdf254f",
+          "number": 4
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "category": "Bug",
+      "question": "Why can get_emails silently hide malformed action items?",
+      "intent": "history",
+      "expected_source_hit": false,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 2492.32,
+      "ttft_ms": 1349.92,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+history_v1",
+      "retries": 0,
+      "answer": "Based on the provided evidence, here is why malformed or missing action items (and default categories/replies) could occur silently, and how it was addressed:\n\n* **Why it happened (The Cause):** `backend/auto_processor.py` made requests to endpoints such as `/categorize`, `/extract-actions`, and `/reply` with a hard-coded timeout of only **2 seconds** [E2][E4][E6]. Because calls to Google Gemini often take longer than 2 seconds, `requests` raised a timeout exception without any visible error, causing the processor to silently keep and save its default values (e.g., no action items, default categories, and empty/generic replies) [E2][E4][E6].\n* **Which commit/PR made the change:** \n  * PR #5 / Commit `b80c0bf11e` (and associated PR/commit updates), authored by Rashmi Mehta on November 28\u201329, 2026 [E2][E4][E6].\n* **What changed according to the diff/PR:**\n  * A new configurable setting, `API_TIMEOUT_SECONDS`, was introduced (defaulting to **30 seconds** and documented in `.env.example`) so that it reads after environment loading and allows `.env` overrides [E4][E6].\n  * All API calls in the processor now utilize this configurable timeout [E4][E6].\n  * Reply failure cases (such as non-200 responses) were updated to consistently fall back to the same fallback text rather than leaving the reply empty [E4][E6].\n  * Unit tests (`tests/test_auto_processor.py`) were added to verify timeouts and fallback behavior [E4][E6].\n* **Stated Reason:** As detailed in the commit message, pull request description, and issue #2, the hard-coded 2-second timeout was too short for Gemini LLM calls, causing silent timeouts and default storage; the change fixes this by making the API timeout configurable (defaulting to 30s) and unifying reply error fallbacks [E2][E4][E6].",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit",
+          "file_path": "README.md",
+          "commit_sha": "3a67c1cb475107d43a6e335684cfea092a22c6be",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 2
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "bba4e2c1a938f49bf91590a629dedf2bd53e1f18",
+          "number": 5
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "commit",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "b80c0bf11ed4a724956b3d965ce92336f23cbd7a",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "B13",
+      "category": "Bug",
+      "question": "What does the spam_confidence column actually contain for legitimate emails?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": true,
+      "total_ms": 3333.38,
+      "ttft_ms": 3023.09,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\nWhat is missing:\n* Evidence detailing how the spam detection model or processor calculates the `spam_confidence` value specifically for legitimate (non-spam) emails. The provided evidence only shows how `spam_confidence` is stored in the database (`backend/database.py`) and displayed in the UI (`frontend/app.py`), but does not show the classification logic or model implementation that assigns the confidence score.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "B14",
+      "category": "Bug",
+      "question": "Can an IMAP email be lost if processing it fails?",
+      "intent": "bug",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 10,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 2660.93,
+      "ttft_ms": 1149.39,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+bug_v1",
+      "retries": 0,
+      "answer": "Based on the provided evidence, here is the investigation into whether an IMAP email can be lost if processing fails:\n\n### 1. Candidate Changes\n*(Note: No commits or PRs in the evidence explicitly introduce a bug where emails are permanently lost or deleted from IMAP. However, the commits below touch the relevant auto-processor and environment files.)*\n* **[E10] / [E2] / [E7] (Commit b80c0bf11e / PR #5)** \u2014 Confidence: **Low** (One-line reason: Adjusts API timeouts and fallback handling in `backend/auto_processor.py`, but does not alter IMAP deletion/fetching logic).\n* **[E6] (Commit bd38f8eeee)** \u2014 Confidence: **Low** (One-line reason: Initial commit of the repository and `.env.example`).\n\n---\n\n### 2. Relevant Code\n* **`backend/auto_processor.py` (specifically `fetch_imap_emails` [E1] and `run_worker_loop` [E9])**:\n  * `fetch_imap_emails()` searches for unread emails (`\"UNSEEN\"`) and fetches them via `mail.fetch(e_id, \"(RFC822)\")` [E1].\n  * Crucially, the code **never marks the IMAP emails as read** (e.g., via `\\Seen` flag) or deletes them from the IMAP server during or after processing [E1].\n\n---\n\n### 3. Next Steps / Answer\n**Can an IMAP email be lost if processing it fails?**\nNo, an IMAP email is not permanently lost from your inbox if processing fails. \n\n* **Why:** The `fetch_imap_emails()` function queries the IMAP server specifically for `\"UNSEEN\"` emails [E1]. It retrieves their contents (`RFC822`) and passes them to `process_email_item()` [E1][E9], but it does not issue any command to update the flags (such as marking them read/seen) or delete them from the inbox [E1]. \n* **Confirmation check:** If processing fails (e.g., due to an exception, worker loop error, or API timeout), the email remains marked as unread (`UNSEEN`) on the IMAP server. On the next worker loop iteration, `fetch_imap_emails()` will fetch it again. To verify this, inspect `backend/auto_processor.py` to confirm that no `mail.store(e_id, \"+FLAGS\", \"\\\\Seen\")` or similar IMAP state mutation is performed after fetching.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "commit",
+          "file_path": ".env.example",
+          "commit_sha": "b80c0bf11ed4a724956b3d965ce92336f23cbd7a",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 1
+        },
+        {
+          "id": "E4",
+          "source_type": "config",
+          "file_path": ".env.example",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "42c7ce78c658ada5161606f4da2764b68cdf254f",
+          "number": 4
+        },
+        {
+          "id": "E6",
+          "source_type": "commit",
+          "file_path": ".env.example",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E7",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "bba4e2c1a938f49bf91590a629dedf2bd53e1f18",
+          "number": 5
+        },
+        {
+          "id": "E8",
+          "source_type": "commit",
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "b80c0bf11ed4a724956b3d965ce92336f23cbd7a",
+          "number": null
+        },
+        {
+          "id": "E9",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E10",
+          "source_type": "commit",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "b80c0bf11ed4a724956b3d965ce92336f23cbd7a",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "B15",
+      "category": "Bug",
+      "question": "What happens if the IMAP login fails, for example because of a wrong app password?",
+      "intent": "bug",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 10,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 3071.23,
+      "ttft_ms": 1573.19,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+bug_v1",
+      "retries": 0,
+      "answer": "Based on the repository evidence, here is what happens when IMAP login fails (e.g., due to a wrong app password), along with the relevant code and investigation steps.\n\n### What Happens on IMAP Login Failure\nWhen an IMAP login failure occurs (such as with an incorrect app password), `mail.login(imap_user, imap_pass)` raises an exception, which is caught by the `try...except` block in `fetch_imap_emails()` [E9]:\n* The system logs an error event: `log_event(\"ERROR\", f\"IMAP connection failed: {str(e)}\")` [E9].\n* It prints an error message to the console: `print(f\"[-] IMAP Error: {e}\")` [E9].\n* The function returns `None` [E9].\n\n---\n\n### 1. Candidate Changes\n*(Note: There are no specific bugfix commits for IMAP login handling in the evidence; these are the foundational commits establishing the codebase and features.)*\n1. **[E2] Commit bd38f8eeee** (Initial commit - AI Email Automation System) \u2014 **Confidence: High**\n   - *Reason:* Introduced the initial implementation of the IMAP connection and credential configuration in `.env.example`.\n2. **[E10] Commit bd38f8eeee (frontend/app.py)** / **[E8] Commit 3a67c1cb47** (Create README.md) \u2014 **Confidence: Low**\n   - *Reason:* Added setup documentation and dashboard UI code mentioning Gmail App Passwords and IMAP integration, but did not modify backend IMAP error handling logic.\n\n---\n\n### 2. Relevant Code\n* **`fetch_imap_emails()` in `backend/auto_processor.py`** (lines 130\u2013179) [E9]\n  - Handles connecting via `imaplib.IMAP4_SSL`, logging in with credentials, searching for unseen messages, and catching exceptions during failure.\n\n---\n\n### 3. Next Steps & Confirmation\nTo confirm how the application reacts further upstream when `fetch_imap_emails()` returns `None`, perform the following checks:\n* Inspect the caller of `fetch_imap_emails()` in `backend/auto_processor.py` to see whether a `None` return value triggers fallback behavior (such as entering Smart Mock Mode or silently skipping the poll cycle).\n* Test the background processor with an intentionally invalid `IMAP_PASS` in `.env` to verify whether error logs are correctly written and whether the system remains stable.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "commit",
+          "file_path": ".env.example",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "github_pull_request",
+          "file_path": null,
+          "commit_sha": "bba4e2c1a938f49bf91590a629dedf2bd53e1f18",
+          "number": 5
+        },
+        {
+          "id": "E4",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 1
+        },
+        {
+          "id": "E5",
+          "source_type": "config",
+          "file_path": ".env.example",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "commit",
+          "file_path": ".env.example",
+          "commit_sha": "b80c0bf11ed4a724956b3d965ce92336f23cbd7a",
+          "number": null
+        },
+        {
+          "id": "E7",
+          "source_type": "github_issue",
+          "file_path": null,
+          "commit_sha": null,
+          "number": 2
+        },
+        {
+          "id": "E8",
+          "source_type": "commit",
+          "file_path": "README.md",
+          "commit_sha": "3a67c1cb475107d43a6e335684cfea092a22c6be",
+          "number": null
+        },
+        {
+          "id": "E9",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E10",
+          "source_type": "commit",
+          "file_path": "frontend/app.py",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "B16",
+      "category": "Bug",
+      "question": "Do the README's model metrics describe the model that is actually deployed?",
+      "intent": "docs",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 0.0,
+      "insufficient": true,
+      "total_ms": 1771.65,
+      "ttft_ms": 1629.14,
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "prompt_version": "system_v1+answer_v1",
+      "retries": 0,
+      "answer": "The indexed evidence is insufficient to answer this fully. \n\nWhat is missing: The provided evidence includes backend code, training scripts, and metrics files, but it does **not** include the contents of `README.md` itself (only its project structure directory tree) to show what model metrics are actually documented in the README.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "config",
+          "file_path": "model/model_metrics.json",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "model/train.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    }
+  ]
+}

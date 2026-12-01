@@ -1,0 +1,502 @@
+{
+  "test": "post-merge: signed push webhook (local API, simulated delivery) -> incremental index -> live history/bug questions",
+  "machine": "Windows 11 Home, i5-1135G7, 7.7 GB RAM, NVIDIA MX350 2 GB; local .venv, no containers",
+  "repository": "Rmehta26/AI-Email-Automation-System",
+  "head_after_merge": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+  "merged_prs": [
+    4,
+    5,
+    6
+  ],
+  "state_before": {
+    "repository": "Rmehta26/AI-Email-Automation-System",
+    "branch": "main",
+    "last_indexed_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+    "last_indexed_at": "2026-11-28T18:58:37+00:00",
+    "chunk_count": 91
+  },
+  "webhook": {
+    "first": {
+      "http": 202,
+      "body": {
+        "status": "queued",
+        "job_id": 2,
+        "kind": "incremental"
+      }
+    },
+    "duplicate": {
+      "http": 202,
+      "body": {
+        "status": "duplicate",
+        "delivery_id": "merge-445c1ae-001"
+      }
+    },
+    "bad_signature": {
+      "http": 401,
+      "body": {
+        "detail": "Invalid signature"
+      }
+    }
+  },
+  "job": {
+    "id": 2,
+    "kind": "incremental",
+    "trigger": "github_push",
+    "status": "succeeded",
+    "detail": {
+      "event": "push",
+      "delivery_id": "merge-445c1ae-001",
+      "after": "445c1ae9a44cc8244e909ec97be366b989bc45af"
+    },
+    "stats": {
+      "mode": "incremental",
+      "from": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+      "added": 2,
+      "modified": 4,
+      "deleted": 0,
+      "renamed": 0,
+      "commit_chunks": 9,
+      "github_chunks": 6,
+      "seconds": 26.38,
+      "head": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+      "chunk_count": 122,
+      "embedded": 46,
+      "attempts": 1
+    },
+    "error": null,
+    "created_at": "2026-11-29T02:07:11+00:00",
+    "started_at": "2026-11-29T02:07:11+00:00",
+    "finished_at": "2026-11-29T02:07:44+00:00"
+  },
+  "client_wall_clock_send_to_observed_done_s": 33.82,
+  "state_after": {
+    "repository": "Rmehta26/AI-Email-Automation-System",
+    "branch": "main",
+    "last_indexed_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+    "last_indexed_at": "2026-11-29T02:07:43+00:00",
+    "chunk_count": 122
+  },
+  "answers": [
+    {
+      "question": "Why was update_email_status changed?",
+      "http": 200,
+      "client_seconds": 8.99,
+      "intent": "history",
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "answer": "`update_email_status` was changed to prevent `PATCH /emails/{id}` requests that contain only a reply from accidentally overwriting an email's existing status with `NULL` [E1][E2][E5].\n\n* **Commit / PR:** PR #4 (and commit `78ece83acb`), authored by Rashmi Mehta on November 29, 2026 [E1][E5].\n* **What changed:** \n  * `update_email_status` was modified to accept optional `status` and `reply` arguments and dynamically build the SQL `SET` clause so that only fields explicitly provided are updated [E1][E5].\n  * If neither field is provided, it returns whether the email exists [E1][E5].\n  * A new test suite (`tests/test_database.py`) was added to verify status-only, reply-only, and combined updates [E1][E4][E5].\n* **Stated reason:** Previously, `patch_email()` passed `req.status` as `None` when a reply-only body was sent, and `update_email_status()` unconditionally executed an SQL statement setting `status = ?`, which erased the email's status [E1][E2][E5].",
+      "citations": {
+        "cited": [
+          "E1",
+          "E2",
+          "E4",
+          "E5"
+        ],
+        "invalid": [],
+        "valid": true
+      },
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit",
+          "label": null,
+          "file_path": "backend/database.py",
+          "commit_sha": "78ece83acb77e67e4c9773ed77e7df783d6f0d5b",
+          "number": null,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/commit/78ece83acb77e67e4c9773ed77e7df783d6f0d5b"
+        },
+        {
+          "id": "E2",
+          "source_type": "github_issue",
+          "label": null,
+          "file_path": null,
+          "commit_sha": null,
+          "number": 1,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/issues/1"
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "label": null,
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/blob/445c1ae9a44cc8244e909ec97be366b989bc45af/tests/test_database.py#L34-L38"
+        },
+        {
+          "id": "E4",
+          "source_type": "commit",
+          "label": null,
+          "file_path": "tests/test_database.py",
+          "commit_sha": "78ece83acb77e67e4c9773ed77e7df783d6f0d5b",
+          "number": null,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/commit/78ece83acb77e67e4c9773ed77e7df783d6f0d5b"
+        },
+        {
+          "id": "E5",
+          "source_type": "github_pull_request",
+          "label": null,
+          "file_path": null,
+          "commit_sha": "42c7ce78c658ada5161606f4da2764b68cdf254f",
+          "number": 4,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/pull/4"
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "label": null,
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/blob/af384b833845f9e169c89ffd76d4eb6bed1a4efe/backend/main.py#L406-L411"
+        }
+      ],
+      "timings": {
+        "classify_ms": 0.03,
+        "retrieve_history_ms": 2511.97,
+        "retrieve_pr_issue_ms": 2315.15,
+        "retrieve_code_ms": 264.22,
+        "rank_ms": 0.34,
+        "generate_ms": 6062.87,
+        "embedding_cache_hit": 0.0,
+        "total_ms": 8630.78
+      }
+    },
+    {
+      "question": "What caused the email status to be wiped when PATCH /emails/{id} sends only a reply?",
+      "http": 200,
+      "client_seconds": 7.74,
+      "intent": "bug",
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "answer": "Based on the repository evidence, here is the investigation into what caused the email status to be wiped when `PATCH /emails/{id}` sends only a reply:\n\n### 1. Candidate changes\n* **Commit `78ece83acb` / PR #4 / Issue #1**: Confidence: **Low** (This commit and PR actually *fixed* the bug by updating `update_email_status()` to dynamically build its SQL query based on provided fields) [E2][E3][E4].\n* *Note:* The indexed evidence does not contain the historical commit that originally introduced the bug; it only contains the issue description, fix, and tests for it [E2][E3][E4].\n\n### 2. Relevant code\n* **`backend/database.py` (specifically `update_email_status()`)** and **`backend/main.py` (specifically `patch_email()`)**: These functions handled the passing of `req.status` (which was `None` when omitted) directly into an SQL update statement that unconditionally set `status = ?` [E2][E3][E5].\n\n### 3. Next steps\n* Verify input payload handling: Check if `UpdateEmailRequest` in `backend/main.py` properly distinguishes between omitted fields and explicit `null` values if partial updates are expected.\n* Run the database tests: Execute `python -m pytest -q tests/test_database.py` to confirm that reply-only updates correctly preserve existing email statuses [E1][E4].",
+      "citations": {
+        "cited": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "invalid": [],
+        "valid": true
+      },
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "label": null,
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/blob/445c1ae9a44cc8244e909ec97be366b989bc45af/tests/test_database.py#L34-L38"
+        },
+        {
+          "id": "E2",
+          "source_type": "commit",
+          "label": null,
+          "file_path": "backend/database.py",
+          "commit_sha": "78ece83acb77e67e4c9773ed77e7df783d6f0d5b",
+          "number": null,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/commit/78ece83acb77e67e4c9773ed77e7df783d6f0d5b"
+        },
+        {
+          "id": "E3",
+          "source_type": "github_issue",
+          "label": null,
+          "file_path": null,
+          "commit_sha": null,
+          "number": 1,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/issues/1"
+        },
+        {
+          "id": "E4",
+          "source_type": "github_pull_request",
+          "label": null,
+          "file_path": null,
+          "commit_sha": "42c7ce78c658ada5161606f4da2764b68cdf254f",
+          "number": 4,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/pull/4"
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "label": null,
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/blob/af384b833845f9e169c89ffd76d4eb6bed1a4efe/backend/main.py#L406-L411"
+        },
+        {
+          "id": "E6",
+          "source_type": "commit",
+          "label": null,
+          "file_path": "tests/test_database.py",
+          "commit_sha": "78ece83acb77e67e4c9773ed77e7df783d6f0d5b",
+          "number": null,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/commit/78ece83acb77e67e4c9773ed77e7df783d6f0d5b"
+        }
+      ],
+      "timings": {
+        "classify_ms": 0.01,
+        "retrieve_code_ms": 2382.64,
+        "retrieve_history_ms": 2335.17,
+        "retrieve_pr_issue_ms": 2418.33,
+        "rank_ms": 0.48,
+        "generate_ms": 5155.5,
+        "embedding_cache_hit": 0.0,
+        "total_ms": 7590.62
+      }
+    },
+    {
+      "question": "Why does the email processor now wait API_TIMEOUT_SECONDS for the AI endpoints?",
+      "http": 200,
+      "client_seconds": 8.09,
+      "intent": "history",
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "answer": "Based on the provided evidence, here is why the email processor now waits `API_TIMEOUT_SECONDS` for the AI endpoints:\n\n* **PR / Commit Information:** \n  * PR #5 / Commit `b80c0bf11e` (Author: Rashmi Mehta / Rmehta26, Date: 2026-11-29) [E1][E2].\n* **What Changed:**\n  * The hard-coded 2-second timeout for the `/categorize`, `/extract-actions`, and `/reply` endpoints was replaced with a configurable `API_TIMEOUT_SECONDS` setting (defaulting to 30 seconds) read after `load_env()` [E1][E2][E4].\n  * Documentation and an example configuration were added to `.env.example` [E2][E4][E5].\n  * Non-200 responses from `/reply` now correctly fall back to the standard fallback text instead of returning an empty reply [E1][E2].\n* **Stated Reason:**\n  * Gemini API calls often take longer than the previous 2-second hard-coded timeout [E1][E2]. As a result, requests timed out silently, causing the email processor to save emails with default categories/urgencies and empty or generic replies [E1][E2][E6].",
+      "citations": {
+        "cited": [
+          "E1",
+          "E2",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "invalid": [],
+        "valid": true
+      },
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit",
+          "label": null,
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "b80c0bf11ed4a724956b3d965ce92336f23cbd7a",
+          "number": null,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/commit/b80c0bf11ed4a724956b3d965ce92336f23cbd7a"
+        },
+        {
+          "id": "E2",
+          "source_type": "github_pull_request",
+          "label": null,
+          "file_path": null,
+          "commit_sha": "bba4e2c1a938f49bf91590a629dedf2bd53e1f18",
+          "number": 5,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/pull/5"
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "label": null,
+          "file_path": "tests/test_auto_processor.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/blob/445c1ae9a44cc8244e909ec97be366b989bc45af/tests/test_auto_processor.py#L53-L62"
+        },
+        {
+          "id": "E4",
+          "source_type": "commit",
+          "label": null,
+          "file_path": ".env.example",
+          "commit_sha": "b80c0bf11ed4a724956b3d965ce92336f23cbd7a",
+          "number": null,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/commit/b80c0bf11ed4a724956b3d965ce92336f23cbd7a"
+        },
+        {
+          "id": "E5",
+          "source_type": "config",
+          "label": null,
+          "file_path": ".env.example",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/blob/445c1ae9a44cc8244e909ec97be366b989bc45af/.env.example#L1-L15"
+        },
+        {
+          "id": "E6",
+          "source_type": "github_issue",
+          "label": null,
+          "file_path": null,
+          "commit_sha": null,
+          "number": 2,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/issues/2"
+        }
+      ],
+      "timings": {
+        "classify_ms": 0.04,
+        "retrieve_history_ms": 2340.12,
+        "retrieve_pr_issue_ms": 2256.37,
+        "retrieve_code_ms": 2297.03,
+        "rank_ms": 0.3,
+        "generate_ms": 5596.65,
+        "embedding_cache_hit": 0.0,
+        "total_ms": 7946.91
+      }
+    },
+    {
+      "question": "Which issue reported the wrong train/test split comment in train.py, and how was it fixed?",
+      "http": 200,
+      "client_seconds": 7.65,
+      "intent": "bug",
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "answer": "Based on the repository evidence, here is the investigation into the reported wrong train/test split comment:\n\n* **Reporting Issue:** The wrong train/test split comment in `train.py` was reported in **Issue #3** (\"train.py comment says 80/20 split but the code uses 75/25\") [E4].\n* **How it was fixed:** It was fixed via **Pull Request #6**, which updated the comment in `model/train.py` from `# Train-test split (80% train, 20% test)` to state `# Train-test split (75% train, 25% test): test_size=0.25 -> 20 of the 80 emails are held out, matching the 20-sample confusion matrix in model_metrics.json` [E2][E3].\n\n---\n\n### Investigation: Likely Cause\n\n1. **Candidate changes:**\n   * *Note: The provided evidence indexes the fix (`051857b914` / PR #6) but does not contain the historical commit that originally introduced the incorrect comment text.* Therefore, no prior candidate commits can be listed from the evidence.\n2. **Relevant code:**\n   * `model/train.py` (specifically within the `train_and_save()` function around the `train_test_split` call) [E1][E2].\n3. **Next steps:**\n   * Check git blame or log history specifically for `model/train.py` prior to commit `051857b914` to identify which commit or author originally added the mismatched `80/20` comment.\n   * Verify that any documentation or downstream notes referencing the dataset split percentages are aligned with the actual `test_size=0.25` configuration",
+      "citations": {
+        "cited": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "invalid": [],
+        "valid": true
+      },
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "label": null,
+          "file_path": "model/train.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/blob/445c1ae9a44cc8244e909ec97be366b989bc45af/model/train.py#L24-L100"
+        },
+        {
+          "id": "E2",
+          "source_type": "commit",
+          "label": null,
+          "file_path": "model/train.py",
+          "commit_sha": "051857b91445f1d09dd00b54758fb684be815b45",
+          "number": null,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/commit/051857b91445f1d09dd00b54758fb684be815b45"
+        },
+        {
+          "id": "E3",
+          "source_type": "github_pull_request",
+          "label": null,
+          "file_path": null,
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": 6,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/pull/6"
+        },
+        {
+          "id": "E4",
+          "source_type": "github_issue",
+          "label": null,
+          "file_path": null,
+          "commit_sha": null,
+          "number": 3,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/issues/3"
+        },
+        {
+          "id": "E5",
+          "source_type": "commit",
+          "label": null,
+          "file_path": null,
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/commit/445c1ae9a44cc8244e909ec97be366b989bc45af"
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "label": null,
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/blob/af384b833845f9e169c89ffd76d4eb6bed1a4efe/backend/main.py#L239-L249"
+        }
+      ],
+      "timings": {
+        "classify_ms": 0.01,
+        "retrieve_code_ms": 2402.24,
+        "retrieve_history_ms": 2345.37,
+        "retrieve_pr_issue_ms": 2421.15,
+        "rank_ms": 0.26,
+        "generate_ms": 5060.17,
+        "embedding_cache_hit": 0.0,
+        "total_ms": 7508.14
+      }
+    },
+    {
+      "question": "How many commits does the repository have, and what was the most recent change?",
+      "http": 200,
+      "client_seconds": 6.13,
+      "intent": "history",
+      "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+      "answer": "Based on the repository history, here are the details regarding the number of commits and the most recent change:\n\n### Total Commits\n* The repository has **9** commits in the knowledge base [E1].\n\n---\n\n### Most Recent Change\n* **Commit / PR:** Commit `445c1ae` (Merge pull request #6 from `Rmehta26/docs/train-split-comment`) [E1], authored by Rashmi Mehta on 2026-11-29 at 07:35:53+05:30 [E1].\n* **What changed (according to the diff/PR):** \n  * The pull request updated the train/test split comment in `model/train.py` [E2].\n* **The stated reason:** \n  * The code actually uses a 75/25 split (`test_size=0.25`) over the 80-email dataset, but the comment in `train_and_save()` incorrectly stated an \"80% train, 20% test\" split [E2][E4]. The comment was corrected to reflect 75/25 so it accurately matches the code and the 20-sample confusion matrix in `model/model_metrics.json` [E2][E4].",
+      "citations": {
+        "cited": [
+          "E1",
+          "E2",
+          "E4"
+        ],
+        "invalid": [],
+        "valid": true
+      },
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit_log",
+          "label": null,
+          "file_path": null,
+          "commit_sha": null,
+          "number": null,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/commits"
+        },
+        {
+          "id": "E2",
+          "source_type": "github_pull_request",
+          "label": null,
+          "file_path": null,
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": 6,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/pull/6"
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "label": null,
+          "file_path": "tests/test_database.py",
+          "commit_sha": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+          "number": null,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/blob/445c1ae9a44cc8244e909ec97be366b989bc45af/tests/test_database.py#L34-L38"
+        },
+        {
+          "id": "E4",
+          "source_type": "github_issue",
+          "label": null,
+          "file_path": null,
+          "commit_sha": null,
+          "number": 3,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/issues/3"
+        },
+        {
+          "id": "E5",
+          "source_type": "commit",
+          "label": null,
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/commit/bd38f8eeee780334a53c31b5f1cc350fafd0dda3"
+        },
+        {
+          "id": "E6",
+          "source_type": "github_pull_request",
+          "label": null,
+          "file_path": null,
+          "commit_sha": "42c7ce78c658ada5161606f4da2764b68cdf254f",
+          "number": 4,
+          "url": "https://github.com/Rmehta26/AI-Email-Automation-System/pull/4"
+        }
+      ],
+      "timings": {
+        "classify_ms": 0.03,
+        "retrieve_history_ms": 2425.63,
+        "retrieve_pr_issue_ms": 2341.94,
+        "retrieve_code_ms": 2379.87,
+        "rank_ms": 0.28,
+        "generate_ms": 3551.12,
+        "embedding_cache_hit": 0.0,
+        "total_ms": 5986.27
+      }
+    }
+  ]
+}

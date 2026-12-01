@@ -1,0 +1,62 @@
+{
+  "test": "step5 incremental indexing via signed GitHub push webhook (local API, simulated delivery)",
+  "machine": "Windows 11 Home, i5-1135G7, 7.7 GB RAM, NVIDIA MX350 2 GB; local .venv, no containers",
+  "repository": "Rmehta26/AI-Email-Automation-System",
+  "commit_before": "3a67c1cb475107d43a6e335684cfea092a22c6be",
+  "commit_after": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+  "job": {
+    "id": 1,
+    "kind": "incremental",
+    "trigger": "github_push",
+    "status": "succeeded",
+    "detail": {
+      "event": "push",
+      "delivery_id": "step5-af384b8-001",
+      "after": "af384b833845f9e169c89ffd76d4eb6bed1a4efe"
+    },
+    "stats": {
+      "mode": "incremental",
+      "from": "3a67c1cb475107d43a6e335684cfea092a22c6be",
+      "added": 0,
+      "modified": 1,
+      "deleted": 0,
+      "renamed": 0,
+      "commit_chunks": 1,
+      "github_chunks": 0,
+      "seconds": 5.06,
+      "head": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+      "chunk_count": 91,
+      "embedded": 2,
+      "attempts": 1
+    },
+    "error": null,
+    "created_at": "2026-11-28T18:29:42+00:00",
+    "started_at": "2026-11-28T18:29:42+00:00",
+    "finished_at": "2026-11-28T18:29:53+00:00"
+  },
+  "duplicate_delivery_response": {
+    "body": {
+      "delivery_id": "step5-af384b8-001",
+      "status": "duplicate"
+    },
+    "http": 202
+  },
+  "bad_signature_response": {
+    "body": {
+      "detail": "Invalid signature"
+    },
+    "http": 401
+  },
+  "jobs_after_duplicate_and_bad_signature": 1,
+  "client_wall_clock_send_to_observed_done_s": 15.67,
+  "query_check": {
+    "question": "Which commit added the webhook test section with the marker blue-heron-42 to the README, and what does it say?",
+    "E1": "commit af384b8 README.md",
+    "citations_valid": true,
+    "cited": [
+      "E1"
+    ],
+    "model": "ollama/llama3.2:1b",
+    "E2": "doc af384b8 README.md:113-114 Webhook test"
+  }
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "H01",
+    "category": "History",
+    "question": "Why was <function or file> changed in the most recent commits?",
+    "expected_sources": ["<file name or 'git history'>"],
+    "expected_keywords": ["<word the correct answer must contain>"],
+    "evaluation_target": "Change rationale from commit messages, diffs and linked PRs",
+    "note": "Copy to questions_v2.json, replace the <...> parts with facts you verified in the target repository."
+  },
+  {
+    "id": "B01",
+    "category": "Bug",
+    "question": "What caused <a real bug or issue #N in the target repository>?",
+    "expected_sources": ["git history"],
+    "expected_keywords": ["<short SHA or PR number of the real fix>"],
+    "evaluation_target": "Bug-introducing / fixing change ranked in the top evidence"
+  },
+  {
+    "id": "P01",
+    "category": "Pull request",
+    "question": "Which pull request changed <feature>?",
+    "expected_sources": ["<file changed by that PR>"],
+    "expected_keywords": ["#<PR number>"],
+    "evaluation_target": "PR retrieval"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "evaluation_type": "non_rag_baseline",
+  "model": "llama3.2:1b",
+  "total_questions": 20,
+  "successful_questions": 19,
+  "success_rate_percent": 95.0,
+  "average_keyword_coverage_percent": 23.71,
+  "average_latency_seconds": 11.32,
+  "minimum_latency_seconds": 7.2,
+  "maximum_latency_seconds": 45.09,
+  "timeout_count": 1,
+  "timeout_rate_percent": 5.0
+}

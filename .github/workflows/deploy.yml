@@ -1,0 +1,48 @@
+name: Deploy to live server
+
+# Manual, approval-gated deployment of an image built by build.yml.
+# Setup (once): Settings → Environments → "production" → add yourself as required reviewer,
+# and add secrets DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS.
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Image tag to deploy (12-char git SHA from build.yml)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Configure SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      - name: Pull and restart on the server
+        env:
+          TAG: ${{ inputs.image_tag }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          ssh "$USER@$HOST" "cd ~/rha && ./deploy/deploy.sh ghcr.io/${owner}/repository-history-assistant:${TAG}"
+
+      - name: Smoke test over HTTPS
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS "https://${{ secrets.DEPLOY_DOMAIN }}/api/health/ready"; then exit 0; fi
+            sleep 6
+          done
+          echo "Smoke test failed" && exit 1

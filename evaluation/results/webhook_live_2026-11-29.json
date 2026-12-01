@@ -1,0 +1,28 @@
+{
+  "test": "GitHub-delivered webhook to the live server (production)",
+  "date": "2026-11-29",
+  "repository": "Rmehta26/AI-Email-Automation-System",
+  "webhook": {
+    "id": 718422254,
+    "url": "https://repo-history-assistant.indiasouthcentral.cloudapp.azure.com/api/webhooks/github",
+    "content_type": "json",
+    "events": ["push", "pull_request", "issues", "issue_comment"],
+    "secret": "GITHUB_WEBHOOK_SECRET from .env (HMAC-SHA256), not recorded here",
+    "created_by": "author's go-ahead in chat; created with gh api"
+  },
+  "deliveries_from_github": [
+    {"event": "ping", "delivered_at": "2026-11-29T15:01:17.833Z", "status": 202, "guid": "ba12b6b0-ec05-11f1-8b73-9902cc77ee09"},
+    {"event": "push", "delivered_at": "2026-11-29T15:01:31.078Z", "status": 202, "guid": "c1abae86-ec05-11f1-8b7a-e15bedf98bf4",
+     "response": {"status": "queued", "job_id": 2, "kind": "incremental"}, "duration_seconds": 0.63,
+     "note": "push sent by GitHub's 'test hook' API for the repository's latest push"}
+  ],
+  "server_job": {
+    "id": 2, "kind": "incremental", "trigger": "github_push", "status": "succeeded",
+    "delivery_id": "c1abae86-ec05-11f1-8b7a-e15bedf98bf4",
+    "stats": {"from": "445c1ae9a44cc8244e909ec97be366b989bc45af", "head": "445c1ae9a44cc8244e909ec97be366b989bc45af",
+              "added": 0, "modified": 0, "deleted": 0, "commit_chunks": 0, "github_chunks": 0, "embedded": 0, "seconds": 0.37, "chunk_count": 122},
+    "created_at": "2026-11-29T15:01:30+00:00", "finished_at": "2026-11-29T15:01:56+00:00"
+  },
+  "interpretation": "GitHub reached the live URL over HTTPS, the HMAC signature verified (otherwise 401), and the job ran. Nothing was re-embedded because the latest commit was already indexed. A push with a new commit would embed only the changed files, as measured locally in webhook_incremental_2026-11-28.json and history_demo_20261129T020853Z.json.",
+  "not_verified": "a delivery carrying a brand-new commit to the live server (needs a new commit in the target repository)"
+}

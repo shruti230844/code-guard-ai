@@ -1,0 +1,49 @@
+name: Knowledge base update
+
+# Tells the live assistant that the repository changed, so it re-indexes ONLY what changed.
+# Works alongside (or instead of) a GitHub webhook. Copy this file into the repository you
+# index (e.g. AI-Email-Automation-System) and add two secrets there:
+#   KB_API_URL         https://<your-domain>
+#   KB_WEBHOOK_SECRET  same value as CI_WEBHOOK_SECRET in the server's .env
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, edited, synchronize, closed, reopened]
+  issues:
+    types: [opened, edited, closed, reopened, labeled]
+  issue_comment:
+    types: [created, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    if: ${{ vars.KB_UPDATE_ENABLED != 'false' }}
+    steps:
+      - name: Send signed update request
+        env:
+          KB_API_URL: ${{ secrets.KB_API_URL }}
+          SECRET: ${{ secrets.KB_WEBHOOK_SECRET }}
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || '' }}
+          DELIVERY: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          if [ -z "$KB_API_URL" ] || [ -z "$SECRET" ]; then
+            echo "KB_API_URL / KB_WEBHOOK_SECRET not set; skipping."; exit 0
+          fi
+          body=$(jq -cn --arg r "$REPO" --arg s "$SHA" --arg e "$EVENT" --arg n "$NUMBER" \
+            '{repository:$r, sha:$s, event:$e, number:($n|if .=="" then null else tonumber end)}')
+          sig="sha256=$(printf '%s' "$body" | openssl dgst -sha256 -hmac "$SECRET" | awk '{print $2}')"
+          start=$(date +%s%3N)
+          code=$(curl -sS -o response.json -w '%{http_code}' -X POST "$KB_API_URL/api/webhooks/ci" \
+            -H "Content-Type: application/json" -H "X-Signature-256: $sig" -H "X-Delivery-Id: $DELIVERY" \
+            --data "$body")
+          echo "HTTP $code in $(( $(date +%s%3N) - start )) ms"; cat response.json; echo
+          test "$code" = "202"

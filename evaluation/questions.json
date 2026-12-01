@@ -1,0 +1,162 @@
+[
+  {
+    "id": "Q01",
+    "category": "Technology",
+    "question": "What technologies are used in the AI Email Automation System?",
+    "expected_sources": ["README.md"],
+    "expected_keywords": ["Python", "FastAPI", "Streamlit", "Scikit-learn", "Google Gemini", "SQLite"],
+    "evaluation_target": "Technology identification"
+  },
+  {
+    "id": "Q02",
+    "category": "Machine Learning",
+    "question": "What machine learning method is used for spam detection?",
+    "expected_sources": ["README.md"],
+    "expected_keywords": ["TF-IDF", "Multinomial Naive Bayes"],
+    "evaluation_target": "ML method identification"
+  },
+  {
+    "id": "Q03",
+    "category": "AI Integration",
+    "question": "What role does Google Gemini play in the AI Email Automation System?",
+    "expected_sources": ["README.md"],
+    "expected_keywords": ["Google Gemini", "email categorization", "AI analysis"],
+    "evaluation_target": "AI component identification"
+  },
+  {
+    "id": "Q04",
+    "category": "Database",
+    "question": "What database does the AI Email Automation System use?",
+    "expected_sources": ["README.md"],
+    "expected_keywords": ["SQLite"],
+    "evaluation_target": "Database identification"
+  },
+  {
+    "id": "Q05",
+    "category": "Frontend",
+    "question": "What frontend dashboard technology is used by the system?",
+    "expected_sources": ["README.md"],
+    "expected_keywords": ["Streamlit"],
+    "evaluation_target": "Frontend identification"
+  },
+  {
+    "id": "Q06",
+    "category": "Architecture",
+    "question": "What is the main processing architecture of the AI Email Automation System?",
+    "expected_sources": ["README.md"],
+    "expected_keywords": ["Gmail", "IMAP", "FastAPI", "ML", "Gemini", "SQLite", "Streamlit"],
+    "evaluation_target": "Architecture understanding"
+  },
+  {
+    "id": "Q07",
+    "category": "Project Structure",
+    "question": "What are the major directories and files in the AI Email Automation System?",
+    "expected_sources": ["README.md"],
+    "expected_keywords": ["backend", "frontend", "model", "requirements.txt", "README.md"],
+    "evaluation_target": "Repository structure retrieval"
+  },
+  {
+    "id": "Q08",
+    "category": "Model Evaluation",
+    "question": "What performance metrics are reported for the spam detection model?",
+    "expected_sources": ["README.md"],
+    "expected_keywords": ["Accuracy", "Precision", "Recall", "F1"],
+    "evaluation_target": "Metric retrieval"
+  },
+  {
+    "id": "Q09",
+    "category": "Email Integration",
+    "question": "What email protocols are used by the AI Email Automation System?",
+    "expected_sources": ["README.md", ".env.example"],
+    "expected_keywords": ["IMAP", "SMTP", "Gmail"],
+    "evaluation_target": "Integration retrieval"
+  },
+  {
+    "id": "Q10",
+    "category": "Backend",
+    "question": "What backend framework is used by the AI Email Automation System?",
+    "expected_sources": ["README.md", "requirements.txt"],
+    "expected_keywords": ["FastAPI", "uvicorn"],
+    "evaluation_target": "Backend identification"
+  },
+  {
+    "id": "Q11",
+    "category": "Features",
+    "question": "What features are provided for analyzing incoming emails?",
+    "expected_sources": ["README.md"],
+    "expected_keywords": ["spam detection", "categorization", "urgency", "sentiment", "action items"],
+    "evaluation_target": "Feature retrieval"
+  },
+  {
+    "id": "Q12",
+    "category": "Automation",
+    "question": "What functionality is provided for generating email replies?",
+    "expected_sources": ["README.md"],
+    "expected_keywords": ["smart reply", "AI-powered", "reply generation"],
+    "evaluation_target": "Feature understanding"
+  },
+  {
+    "id": "Q13",
+    "category": "Configuration",
+    "question": "What credentials and services are configured in the environment example?",
+    "expected_sources": [".env.example"],
+    "expected_keywords": ["GEMINI_API_KEY", "IMAP_SERVER", "SMTP_SERVER", "API_URL"],
+    "evaluation_target": "Configuration retrieval"
+  },
+  {
+    "id": "Q14",
+    "category": "Setup",
+    "question": "What are the main steps for setting up the AI Email Automation System?",
+    "expected_sources": ["README.md"],
+    "expected_keywords": ["git clone", "pip install", ".env", "API key"],
+    "evaluation_target": "Setup instruction retrieval"
+  },
+  {
+    "id": "Q15",
+    "category": "History",
+    "question": "What was the purpose of adding the live repository timeline?",
+    "expected_sources": ["git history"],
+    "expected_keywords": ["live repository timeline", "repository history"],
+    "evaluation_target": "Git history reasoning"
+  },
+  {
+    "id": "Q16",
+    "category": "History",
+    "question": "What change was introduced by the commit that added expandable evidence details?",
+    "expected_sources": ["git history"],
+    "expected_keywords": ["expandable evidence details"],
+    "evaluation_target": "Commit retrieval"
+  },
+  {
+    "id": "Q17",
+    "category": "History",
+    "question": "What change was introduced by the commit that polished AI answer presentation?",
+    "expected_sources": ["git history"],
+    "expected_keywords": ["Polish AI answer presentation"],
+    "evaluation_target": "Commit message retrieval"
+  },
+  {
+    "id": "Q18",
+    "category": "Repository Intelligence",
+    "question": "What information does the repository history dashboard display about commits?",
+    "expected_sources": ["git history"],
+    "expected_keywords": ["commit message", "author", "date", "SHA"],
+    "evaluation_target": "Repository history understanding"
+  },
+  {
+    "id": "Q19",
+    "category": "RAG",
+    "question": "Why does the Repository History Assistant retrieve evidence before generating an answer?",
+    "expected_sources": ["repository history assistant code", "evaluation report"],
+    "expected_keywords": ["evidence", "grounded", "retrieval", "repository context"],
+    "evaluation_target": "RAG methodology understanding"
+  },
+  {
+    "id": "Q20",
+    "category": "Failure Analysis",
+    "question": "What happens when the local LLM exceeds the configured response timeout?",
+    "expected_sources": ["answer_generator.py"],
+    "expected_keywords": ["fallback", "evidence-based", "timeout"],
+    "evaluation_target": "Failure handling"
+  }
+]

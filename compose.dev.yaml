@@ -1,0 +1,12 @@
+# Local development (Windows + Podman Desktop, or Linux).
+# Ollama runs natively on the host; containers reach it via host.containers.internal.
+#   podman compose -f compose.yaml -f compose.dev.yaml up -d --build
+services:
+  api:
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL_CONTAINER:-http://host.containers.internal:11434}
+      APP_ENV: development
+  # chromadb is intentionally NOT published to the host: chromadb 1.5.9 has unfixed server-side
+  # vulnerabilities (docs/SECURITY_NOTES.md). The api reaches it on the internal compose network.

@@ -1,0 +1,28 @@
+[project]
+name = "repository-history-assistant"
+version = "2.0.0"
+description = "RAG + LLM developer assistant for code and development history"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = [".venv", "android", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = [
+  "B008",  # FastAPI dependency injection uses Depends() in defaults by design
+  "E501",  # long lines in v1 files and prompt strings
+]
+
+[tool.ruff.lint.per-file-ignores]
+"evaluation/*" = ["B", "UP"]
+"tests/*" = ["B"]
+# v1 modules kept as-is for the v1 baseline / evaluation comparison
+"rag/hybrid_retriever.py" = ["B905"]
+"ingestion/github_document_generator.py" = ["F841"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning:starlette.*"]

@@ -1,0 +1,19 @@
+# systemd user unit: starts the stack at boot (rootless Podman).
+# Install:  mkdir -p ~/.config/systemd/user && cp deploy/rha.service ~/.config/systemd/user/
+#           systemctl --user daemon-reload && systemctl --user enable --now rha.service
+#           sudo loginctl enable-linger $USER
+[Unit]
+Description=Repository History Assistant (Podman Compose)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=%h/rha
+ExecStart=/usr/bin/podman compose -f compose.yaml -f compose.prod.yaml up -d
+ExecStop=/usr/bin/podman compose -f compose.yaml -f compose.prod.yaml down
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,36 @@
+{
+  "test": "live deployment: full Podman stack with HTTPS on an Azure VM",
+  "date": "2026-11-29",
+  "server": {
+    "provider": "Azure for Students (credit, no card)",
+    "vm": "Standard_B2s, 2 vCPU, 3.8 GiB RAM + 2 GiB swap, 30 GiB Standard SSD",
+    "region": "India South Central (Central India had no B-series capacity for this subscription)",
+    "os": "Ubuntu 24.04.5 LTS, kernel 7.0.0-1020-azure",
+    "podman": "4.9.3 (rootless, user azureuser, linger enabled)",
+    "podman_compose": "1.0.6"
+  },
+  "urls": [
+    "https://repo-history-assistant.indiasouthcentral.cloudapp.azure.com",
+    "https://172-128-32-175.sslip.io"
+  ],
+  "deployed_commit": "d8c955c",
+  "image": "localhost/repository-history-assistant:d8c955c (793 MB, built on the server with podman build --format docker)",
+  "containers": ["rha_api_1 (healthy)", "rha_chromadb_1", "rha_redis_1 (healthy)", "rha_ollama_1", "rha_caddy_1 (ports 80, 443)", "rha_ollama-pull_1 (exited 0 after pulling nomic-embed-text)"],
+  "tls": "Let's Encrypt certificates obtained by Caddy for both names; curl ssl_verify_result 0; http redirects to https (308)",
+  "health": "GET /api/health -> 200 {\"status\":\"healthy\"} on both names",
+  "full_index": {"files": 11, "commit_chunks": 22, "github_chunks": 6, "chunk_count": 122, "embedded": 122, "seconds": 147.84, "head": "445c1ae9a44cc8244e909ec97be366b989bc45af", "embeddings": "nomic-embed-text in the Ollama container, CPU"},
+  "reboot_test": "systemd user unit rha.service enabled; after sudo reboot all 5 services came back by themselves and /api/health returned 200 (uptime 1 minute)",
+  "security_checks": {
+    "firewall": "ufw allows only 22, 80, 443",
+    "ssh": "PasswordAuthentication no, PermitRootLogin no (key-only)",
+    "internal_ports_from_internet": {"8000": false, "6379": false, "11434": false},
+    "anonymous_api": {"/api/repos": 401, "/api/chat": 401},
+    "headers": ["Strict-Transport-Security: max-age=31536000; includeSubDomains", "X-Content-Type-Options: nosniff", "X-Frame-Options: DENY"],
+    "auth": "AUTH_REQUIRED=true, ALLOW_REGISTRATION=false (only the first account can be created), new server-only JWT_SECRET, .env mode 600",
+    "updates": "unattended-upgrades enabled"
+  },
+  "not_verified_yet": [
+    "a GitHub-delivered webhook to the live URL (needs the author's OK to add the webhook in GitHub)",
+    "deploy.yml CI deploy and backups/restore drill"
+  ]
+}

@@ -1,0 +1,1182 @@
+{
+  "created_at": "20261128T201607Z",
+  "base_url": "http://127.0.0.1:8000",
+  "delay_seconds": 0.0,
+  "metrics": {
+    "total_questions": 20,
+    "successful_questions": 20,
+    "success_rate_percent": 100.0,
+    "expected_source_hit_rate_percent": 85.0,
+    "citation_validity_rate_percent": 75.0,
+    "insufficient_evidence_rate_percent": 25.0,
+    "average_keyword_coverage_percent": 59.7,
+    "latency_total_ms": {
+      "count": 20,
+      "p50": 37012.18,
+      "p95": 43701.79,
+      "p99": null,
+      "mean": 34331.73
+    },
+    "latency_ttft_ms": {
+      "count": 20,
+      "p50": 1897.53,
+      "p95": 5567.97,
+      "p99": null,
+      "mean": 2408.26
+    },
+    "model": "ollama/llama3.2:1b"
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "category": "Technology",
+      "question": "What technologies are used in the AI Email Automation System?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": false,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 83.33,
+      "insufficient": false,
+      "total_ms": 43350.21,
+      "ttft_ms": 5567.97,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The technologies used in the AI Email Automation System are:\n\n* Python [E#]\n* FastAPI [E#]\n* TensorFlow [E#]\n* PyTorch [E#]\n* Scikit-learn [E#]\n* Streamlit [E#]\n* SQLite [E#]\n* requests [E#]\n* pandas [E#]\n* numpy [E#]\n* matplotlib [E#]\n* seaborn [E#]\n* plotly [E#]\n* scikit-image [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E#]\n* scikit-learn [E",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "category": "Machine Learning",
+      "question": "What machine learning method is used for spam detection?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 23454.25,
+      "ttft_ms": 3062.58,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The machine learning method used for spam detection in this code is [TF-IDF + Multinomial Naive Bayes] [E3].\n\nThe code uses the following files and functions/classes:\n\n* `backend/main.py`: The file where the machine learning model is loaded and used for spam detection.\n* `backend/auto_processor.py`: The file where the background processor is run to extract emails.\n* `frontend/app.py`: The file where the smart reply is generated and displayed to the user.\n* `backend/main.py` [E#]: The function `predict_spam` where the spam detection is performed.\n\nThe evidence text is:\n```python\nif not classifier or not vectorizer:\n    success = load_ml_models()\n    if not success:\n        raise HTTPException(status_code=503, detail=\"ML model is not loaded.\")\n```\nThis code snippet indicates that the machine learning model is loaded and used for spam detection, but if the model is not loaded, an exception is raised.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "category": "AI Integration",
+      "question": "What role does Google Gemini play in the AI Email Automation System?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": false,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 33.33,
+      "insufficient": false,
+      "total_ms": 41314.95,
+      "ttft_ms": 1021.7,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The role of Google Gemini in the AI Email Automation System is to analyze emails using [E#] code \u00b7 backend/main.py:80-97, specifically the `get_genai_model` function, which returns a `GenerativeModel` object.\n\nThe `get_genai_model` function is responsible for initializing the Gemini AI model using the provided API key [E#] doc \u00b7 README.md:30-48, and configuring it for use in the system [E#] code \u00b7 backend/main.py:80-97.\n\nThe Gemini AI model is then used to analyze emails, which is a key function in the AI Email Automation System [E#] code \u00b7 frontend/app.py:61-120, specifically the `st.title` and `st.caption` functions, which display the AI-powered email automation system.\n\nThe Gemini AI model is also used to generate smart replies, extract action items, and display results through a Streamlit dashboard [E#] code \u00b7 frontend/app.py:61-120, and is integrated with Gmail IMAP integration [E#] doc \u00b7 README.md:5-16.\n\nThe Gemini AI model is connected to the system via the `get_genai_model` function, which is called when the system needs to analyze emails [E#] code \u00b7 backend/main.py:80-97, and is used to initialize the Gemini AI model [E#] doc \u00b7 README.md:30-48.\n\nThe Gemini AI model is used to detect spam, categorize emails, and extract action items, and is integrated with other components of the AI Email Automation System [E#] code \u00b7 README.md:5-16.\n\nThe Gemini AI model is also used to generate smart replies, which are used to automate email responses [E#] code \u00b7 frontend/app.py:61-120.\n\nThe Gemini AI model is connected to the system via the `get_genai_model` function, which is called when the system needs to analyze emails [E#] code \u00b7",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "category": "Database",
+      "question": "What database does the AI Email Automation System use?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 45025.64,
+      "ttft_ms": 2216.61,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The database used by the AI Email Automation System is SQLite.\n\nThe evidence [E5] code \u00b7 backend/database.py:149-164 provides the implementation of the `get_email_by_id` function, which retrieves a single email by its ID. This function uses the `get_connection` function to establish a connection to the SQLite database, and then executes a SQL query to select the email data based on the provided ID. The retrieved data is then converted to a dictionary and returned.\n\nThe indexing evidence [E6] code \u00b7 backend/main.py:1-50 provides the import statements for the `get_connection` function, which is used in the `get_email_by_id` function. The `get_connection` function is imported from the `database` module, and the `init_db` function is used to initialize the database.\n\nThe evidence [E4] code \u00b7 README.md:30-48 provides the architecture diagram, which shows the Gmail Inbox, IMAP Email Processor, FastAPI Backend, and Streamlit Dashboard as the layers of the system. The SQLite database is depicted as the bottom layer, and the ML models and Streamlit Dashboard are shown as the top layers.\n\nThe evidence [E5] code \u00b7 backend/database.py:149-164 provides the implementation of the `get_email_by_id` function, which retrieves a single email by its ID. This function uses the `get_connection` function to establish a connection to the SQLite database, and then executes a SQL query to select the email data based on the provided ID. The retrieved data is then converted to a dictionary and returned.\n\nThe evidence [E6] code \u00b7 backend/main.py:1-50 provides the import statements for the `get_connection` function, which is used in the `get_email_by_id` function. The `get_connection` function is imported from the `database` module, and the `init_db` function is used to initialize the database.\n\nThe evidence [E4] code \u00b7 README.md:",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "category": "Frontend",
+      "question": "What frontend dashboard technology is used by the system?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": false,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 40609.73,
+      "ttft_ms": 2406.43,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The frontend dashboard technology used by the system is Streamlit.\n\nThe code uses the `st.subheader` function to create a subheader with the title \"\ud83d\udcc1 Training Dataset Preview\".\n \nThe `st.dataframe` function is used to display the first 10 rows of the dataset.\n\nThe code also uses the `st.markdown` function to display the confusion matrix.\n\nThe `get_analytics_stats` function is used to retrieve analytics statistics.\n\nThe `init_db` function is used to initialize the database.\n\nThe `get_emails` function is used to retrieve emails from the database.\n\nThe `update_email_status` function is used to update the email status.\n\nThe `delete_email` function is used to delete emails from the database.\n\nThe `insert_email` function is used to insert new emails into the database.\n\nThe `get_metrics` function is used to retrieve model metrics.\n\nThe `update_model` function is used to update the model.\n\nThe `delete_model` function is used to delete the model.\n\nThe `get_analytics_stats` function is used to retrieve analytics statistics.\n\nThe `update_analytics` function is used to update the analytics statistics.\n\nThe `delete_analytics` function is used to delete the analytics statistics.\n\nThe `get_model_metrics` function is used to retrieve model metrics.\n\nThe `update_model_metrics` function is used to update the model metrics.\n\nThe `delete_model_metrics` function is used to delete the model metrics.\n\nThe `get_email_metrics` function is used to retrieve email metrics.\n\nThe `update_email_metrics` function is used to update the email metrics.\n\nThe `delete_email_metrics` function is used to delete the email metrics.\n\nThe `get_analytics` function is used to retrieve analytics.\n\nThe `update_analytics` function is used to update the analytics.\n\nThe `delete_analytics` function is used to delete the analytics.\n\nThe `get_model` function is used to retrieve the model.\n\nThe `update_model` function is used to",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "category": "Architecture",
+      "question": "What is the main processing architecture of the AI Email Automation System?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 85.71,
+      "insufficient": true,
+      "total_ms": 36885.1,
+      "ttft_ms": 1506.1,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The main processing architecture of the AI Email Automation System is as follows:\n\n* The system uses a backend API to interact with the Gmail IMAP server, which is handled by the `auto_processor.py` file.\n* The `auto_processor.py` file uses the FastAPI framework to create a backend API that processes emails.\n* The backend API is connected to a SQLite database, which is used to store processed emails and analytics data.\n* The system also uses a Streamlit dashboard to display results and provide a user interface.\n\nThe evidence does not provide a clear description of the architecture, but it does mention the following files and functions:\n\n* `auto_processor.py`: This file is responsible for processing emails and interacting with the Gmail IMAP server.\n* `backend/`: This directory contains the backend API code, which is used to connect to the Gmail IMAP server and process emails.\n* `frontend/`: This directory contains the frontend code, which is used to create the Streamlit dashboard and display results.\n* `model/`: This directory contains the machine learning models used to detect spam and categorize emails.\n* `requirements.txt`: This file lists the dependencies required to run the system.\n* `README.md`: This file provides an overview of the system and its features.\n\nThe evidence does not provide a clear description of the architecture, but it does mention the following:\n\n* The system uses a backend API to interact with the Gmail IMAP server.\n* The backend API is connected to a SQLite database.\n* The system uses a Streamlit dashboard to display results and provide a user interface.\n\nThe indexed evidence is insufficient to answer this fully. The evidence does not provide a clear description of the architecture, and it is not possible to determine the exact file and function responsible for the processing of emails.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "category": "Project Structure",
+      "question": "What are the major directories and files in the AI Email Automation System?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": false,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 39976.32,
+      "ttft_ms": 1450.95,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The major directories and files in the AI Email Automation System are:\n\n* `backend/`: contains the backend code, including the main.py file, database.py, auto_processor.py, model.pkl, vectorizer.pkl, model_metrics.json, train.py, .env.example, .gitignore, requirements.txt, and README.md.\n* `frontend/`: contains the frontend code, including the app.py file.\n* `model/`: contains the machine learning models, including dataset.csv, model.pkl, vectorizer.pkl, model_metrics.json, and train.py.\n* `.env.example`: a sample environment variable file.\n* `.gitignore`: a file indicating which files to ignore in the Git repository.\n* `requirements.txt`: a file listing the dependencies required to run the project.\n* `README.md`: a file providing an overview of the project, including its features, architecture, and setup instructions.\n\nThe code uses the following files and functions:\n\n* `main.py`: the entry point of the application, which initializes the database and FastAPI.\n* `database.py`: a module providing database-related functionality, including inserting, getting, updating, and deleting emails.\n* `auto_processor.py`: a module providing email processing functionality, including detecting spam and generating smart replies.\n* `model.pkl` and `vectorizer.pkl`: machine learning models used for email classification and vectorization.\n* `model_metrics.json`: a file containing model metrics.\n* `train.py`: a module providing training functionality for the machine learning models.\n* `.env.example`: a sample environment variable file.\n* `.gitignore`: a file indicating which files to ignore in the Git repository.\n* `requirements.txt`: a file listing the dependencies required to run the project.\n* `README.md`: a file providing an overview of the project, including its features, architecture, and setup instructions.\n\nThe code also uses the following classes and functions:\n\n* `FastAPI`: a framework for building web applications.\n* `Query`: a type from the",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "category": "Model Evaluation",
+      "question": "What performance metrics are reported for the spam detection model?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 5,
+      "keyword_coverage_percent": 25.0,
+      "insufficient": false,
+      "total_ms": 23931.28,
+      "ttft_ms": 3533.37,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "1. The code reports performance metrics for the spam detection model, including:\n   - Accuracy (confidence) of the spam detection model\n   - Spam probability\n   - Spam score\n   - Number of indicators detected\n   - Number of action items extracted\n   - Sentiment analysis of the email\n\n2. The performance metrics are reported in the following files and functions/classes:\n   - [E1] code \u00b7 backend/main.py:251-277\n     - Symbol: predict_spam\n     - Function: predict_spam\n   - [E2] doc \u00b7 README.md:5-16\n     - Symbol: Features\n   - [E3] code \u00b7 backend/main.py:232-237\n     - Symbol: get_model_metrics\n   - [E4] code \u00b7 frontend/app.py:362-421\n     - Symbol: <module>\n     - Function: process_email_item",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "category": "Email Integration",
+      "question": "What email protocols are used by the AI Email Automation System?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": true,
+      "total_ms": 18220.22,
+      "ttft_ms": 1878.84,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The code uses the following email protocols:\n\n* Gmail: The code uses Gmail IMAP integration to connect to the Gmail account.\n* Google Gemini: The code uses Google Gemini to analyze emails.\n* Streamlit dashboard: The code uses a Streamlit dashboard to display the results of the analysis.\n\nThe code also uses the following email protocols:\n\n* SMTP: The code uses SMTP to send the smart reply.\n* SQLite database: The code uses a SQLite database to store the action items and deadlines.\n* API: The code uses an API to make requests to the Gmail API and the Gemini API.\n\nThe code does not use any other email protocols.\n\nThe indexed evidence is insufficient to answer this fully. The code does not provide information about the specific email protocols used by the AI Email Automation System, and it does not mention any other protocols that may be used.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "category": "Backend",
+      "question": "What backend framework is used by the AI Email Automation System?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 50.0,
+      "insufficient": false,
+      "total_ms": 15015.22,
+      "ttft_ms": 1034.57,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The backend framework used by the AI Email Automation System is FastAPI [E3].\n\nThe evidence supports this answer because the code is written in FastAPI, which is a modern, fast (high-performance), web framework for building APIs with Python [E1]. Additionally, the code uses FastAPI's built-in support for backend APIs, database interactions, and streamlit dashboards [E4].\n\nThe evidence does not mention any other backend frameworks, such as Flask or Django, which are also popular Python web frameworks. Therefore, the answer is based solely on the evidence provided in the code.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "category": "Features",
+      "question": "What features are provided for analyzing incoming emails?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 0.0,
+      "insufficient": true,
+      "total_ms": 17795.61,
+      "ttft_ms": 6183.47,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The indexed evidence is insufficient to answer this fully.\n\nThe missing information is the implementation of the `remove_email` function and how it interacts with the database. The evidence only provides a high-level description of the function, but does not show the code that implements it.\n\nThe evidence does mention the `delete_email` function, which is called when the user clicks the \"Delete Record\" button, but it does not show the implementation of this function.\n\nTherefore, I cannot provide a complete answer to the question.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "category": "Automation",
+      "question": "What functionality is provided for generating email replies?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 0.0,
+      "insufficient": false,
+      "total_ms": 41018.52,
+      "ttft_ms": 1897.53,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The functionality provided for generating email replies is through the `generate_reply` function in the `backend/main.py` file.\n\nThe `generate_reply` function is a POST endpoint that takes a `ReplyRequest` object as input and returns a `ReplyResponse` object. It uses the following steps to generate an email reply:\n\n1. It determines the tone of the email based on the `tone` attribute of the `ReplyRequest` object.\n2. It extracts custom instructions from the `request.custom_instructions` attribute.\n3. If the `llm_model` is enabled, it uses the `generate_content` method of the `llm_model` object to generate a response based on the prompt provided.\n4. If the `llm_model` is not enabled, it uses a fallback categorize function to categorize the email based on the subject and text.\n5. It returns a `ReplyResponse` object with the generated reply and tone.\n\nThe evidence includes the following lines of code that demonstrate the functionality:\n\n[E1] doc \u00b7 README.md:1-4\nFile: README.md (lines 1-4)\nSymbol: \ud83e\udd16 AI Email Automation System\n# \ud83e\udd16 AI Email Automation System\n\n[E2] code \u00b7 backend/main.py:316-342\nFile: backend/main.py (lines 316-342)\nSymbol: generate_reply\n@app.post(\"/reply\", response_model=ReplyResponse)\ndef generate_reply(request: ReplyRequest):\n    tone = request.tone or \"Professional\"\n    custom_inst = f\"\\nAdditional Instructions: {request.custom_instructions}\" if request.custom_instructions else \"\"\n    \n    # ...\n\n[E3] code \u00b7 backend/main.py:406-411\nFile: backend/main.py (lines 406-411)\nSymbol: patch_email\n@app.patch(\"/emails/{email_id}\")\ndef patch_email(email_id: int, req: UpdateEmailRequest):\n    success = update_email_status(email_id, req.status, req.reply)\n    if not success",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "category": "Configuration",
+      "question": "What credentials and services are configured in the environment example?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 50.0,
+      "insufficient": false,
+      "total_ms": 36852.97,
+      "ttft_ms": 767.97,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The credentials and services configured in the environment example are:\n\n* Gemini API key: [E1]\n* Gmail App Password: [E2]\n* IMAP credentials: [E3]\n* SMTP credentials: [E4]\n\nThe code uses the following services:\n\n* Email API: [E3]\n* IMAP: [E3]\n* SMTP: [E4]\n\nThe code also uses the following files:\n\n* .env.example: [E1]\n* .gitignore: [E6]\n\nThe code is using the following models:\n\n* EmailPredictRequest: [E6]\n\nThe code is using the following functions:\n\n* init_db: [E6]\n* insert_email: [E6]\n* log_event: [E6]\n* get_analytics_stats: [E6]\n\nThe code is using the following classes:\n\n* BaseModel: [E6]\n\nThe code is using the following functions:\n\n* os: [E3]\n* sys: [E3]\n* json: [E3]\n* time: [E3]\n* email: [E3]\n* imaplib: [E3]\n* smtplib: [E4]\n* requests: [E6]\n\nThe code is using the following variables:\n\n* BASE_DIR: [E3]\n* DATASET_PATH: [E5]\n* LEGACY_LOG_FILE: [E4]\n* API_URL: [E3]\n* ENV_PATH: [E3]\n* LEGACY_LOG_FILE: [E4]\n* DATASET_PATH: [E5]\n* SMTP_PORT: [E4]\n* SMTP_USER: [E4]\n* SMTP_PASS: [E4]\n* IMAP_PORT: [E3]\n* IMAP_USER: [E3]\n* IMAP_PASS: [E3]\n* SMTP_SERVER: [E4]\n* SMTP_PORT: [E4]\n* SMTP_USER: [E4]\n* SMTP_PASS: [E4]\n* API_URL:",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "config",
+          "file_path": ".env.example",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "category": "Setup",
+      "question": "What are the main steps for setting up the AI Email Automation System?",
+      "intent": "code",
+      "expected_source_hit": true,
+      "citations_valid": false,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 38879.44,
+      "ttft_ms": 1157.2,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The main steps for setting up the AI Email Automation System are as follows:\n\n* Clone the repository using `git clone https://github.com/Rmehta26/AI-Email-Automation-System.git`\n* Install the required dependencies using `pip install -r requirements.txt`\n* Create a `.env` file using `.env.example` and add your Gemini API key and Gmail App Password\n* Initialize the database using `init_db()`\n\nThe code uses the following files and functions/classes:\n\n* `backend/main.py`: The main application file that handles the backend API\n* `backend/database.py`: A database-related file that interacts with the SQLite database\n* `backend/auto_processor.py`: A file that contains the AI email categorization logic\n* `frontend/app.py`: The main application file that handles the frontend interface\n* `model/dataset.csv`: A file that contains the dataset used for training the AI model\n* `model/model.pkl`: A file that contains the trained AI model\n* `model/vectorizer.pkl`: A file that contains the vectorizer used for text preprocessing\n* `model/model_metrics.json`: A file that contains the model metrics\n* `requirements.txt`: A file that lists the required dependencies\n* `.env.example`: A file that contains the example configuration for the `.env` file\n* `README.md`: The main README file that provides an overview of the system and its components\n\nThe architecture of the system is as follows:\n\n* Gmail Inbox \u2192 IMAP Email Processor \u2192 FastAPI Backend \u2192 SQLite Database \u2192 Streamlit Dashboard\n\nThe code uses the following functions/classes:\n\n* `requests.get()`: A function that sends a GET request to the backend API\n* `requests.get()` is used to check the backend API status and retrieve the health response\n* `requests.get()` is used to send a GET request to the backend API to check the Gemini AI status\n* `requests.get()` is used to send a GET request to the backend API to",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "category": "History",
+      "question": "What was the purpose of adding the live repository timeline?",
+      "intent": "code",
+      "expected_source_hit": false,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 50.0,
+      "insufficient": true,
+      "total_ms": 25913.2,
+      "ttft_ms": 2505.65,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+answer_v1",
+      "answer": "The purpose of adding the live repository timeline was to [E#] provide a visual representation of the repository's history, allowing developers to easily track changes and understand the evolution of the codebase [E1].\n\nThe live repository timeline is implemented using the `st.markdown` function to render a table of the repository's history, which is stored in the `stats` dictionary [E2]. The table displays the total emails, spam blocked, legitimate emails, and replies drafted for each category and urgency level [E4].\n\nThe `stats` dictionary is populated by the `stats[\"categories\"]` and `stats[\"urgencies\"]` values, which are retrieved from the `cat_df` and `urg_df` DataFrames [E5]. The `cat_df` and `urg_df` DataFrames are created using the `pd.DataFrame` function and are set as the index of the `stats` dictionary [E5].\n\nThe live repository timeline is updated whenever the `stats` dictionary changes, which is triggered by changes to the `stats` dictionary [E2]. The updated timeline is displayed in real-time, allowing developers to see the changes made to the codebase over time [E1].\n\nThe indexed evidence is insufficient to answer this fully. The code does not provide a clear explanation of how the live repository timeline is updated or what triggers the updates.",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/auto_processor.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "category": "History",
+      "question": "What change was introduced by the commit that added expandable evidence details?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 100.0,
+      "insufficient": false,
+      "total_ms": 41220.25,
+      "ttft_ms": 3866.35,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+history_v1",
+      "answer": "1. The change made by the commit that added expandable evidence details is [E4] commit \u00b7 commit af384b8338.\n   - The change made was adding a section for webhook testing with a timestamp.\n   - According to the diff, the change was made in the `backend/database.py` file.\n   - The stated reason is \"Add webhook test section to README\".\n2. The code changed is in the `backend/database.py` file.\n3. The reason for the change is to add a section for webhook testing with a timestamp.\n4. The commit message is \"Add webhook test section to README\".\n5. The pull request is [E5] code \u00b7 backend/database.py:54-64.\n   - The change made was in the `backend/database.py` file.\n   - According to the diff, the change was made in lines 54-64.\n6. The reason for the change is to add a section for webhook testing with a timestamp.\n7. The commit message is \"Add webhook test section to README\".\n8. The reason for the change is to add a section for webhook testing with a timestamp.\n9. The code changed is in the `backend/database.py` file.\n10. The reason for the change is to add a section for webhook testing with a timestamp.\n11. The commit message is \"Add webhook test section to README\".\n12. The reason for the change is to add a section for webhook testing with a timestamp.\n13. The code changed is in the `backend/database.py` file.\n14. The reason for the change is to add a section for webhook testing with a timestamp.\n15. The commit message is \"Add webhook test section to README\".\n16. The reason for the change is to add a section for webhook testing with a timestamp.\n17. The code changed is in the `backend/database.py` file.\n18. The reason for the change is to add a section for webhook testing with a timestamp.\n19",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit",
+          "file_path": "model/model.pkl",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "commit",
+          "file_path": null,
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "commit",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "code",
+          "file_path": "backend/database.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "commit",
+          "file_path": ".gitignore",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q17",
+      "category": "History",
+      "question": "What change was introduced by the commit that polished AI answer presentation?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 6,
+      "keyword_coverage_percent": 0.0,
+      "insufficient": false,
+      "total_ms": 43701.79,
+      "ttft_ms": 1546.62,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+history_v1",
+      "answer": "Here are the answers to the questions:\n\n1. What change was introduced by the commit that polished AI answer presentation?\n[E5] commit \u00b7 commit bd38f8eeee\nauthor: Rashmi \u00b7 date: 2026-08-24T01:15:00+05:30\nmessage: Initial commit - AI Email Automation System\nCommit bd38f8eeee780334a53c31b5f1cc350fafd0dda3\nAuthor: Rashmi\nDate: 2026-08-24T01:15:00+05:30\nMessage:\nInitial commit - AI Email Automation System\n\nThe change was the addition of a new file `model/model_metrics.json` and the modification of the existing file `model/model.pkl`.\n\n2. Which commit(s) or PR(s) made the change?\n[E5] commit \u00b7 commit bd38f8eeee\nauthor: Rashmi \u00b7 date: 2026-08-24T01:15:00+05:30\nmessage: Initial commit - AI Email Automation System\nCommit bd38f8eeee780334a53c31b5f1cc350fafd0dda3\nAuthor: Rashmi\nDate: 2026-08-24T01:15:00+05:30\nMessage:\nInitial commit - AI Email Automation System\n\nThe change was made in commit [E5].\n\n3. What changed, according to the diff?\n[E6] doc \u00b7 README.md:49-74\nFile: README.md (lines 49-74)\nSymbol: \ud83d\udcc1 Project Structure\n## \ud83d\udcc1 Project Structure\n\n```text\nAI-Email-Automation-System/\n\u2502\n\u251c\u2500\u2500 backend/\n\u2502   \u251c\u2500\u2500 main.py\n\u2502   \u251c\u2500\u2500 database.py\n\u2502   \u2514\u2500\u2500 auto_processor.py\n\u2502\n\u251c\u2500\u2500 frontend/\n\u2502   \u2514\u2500\u2500 app.py\n\u2502\n\u251c\u2500\u2500 model/\n\u2502   \u251c\u2500\u2500 dataset.csv",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit",
+          "file_path": null,
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "commit",
+          "file_path": "model/model.pkl",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E5",
+          "source_type": "commit",
+          "file_path": "model/model_metrics.json",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E6",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "category": "Repository Intelligence",
+      "question": "What information does the repository history dashboard display about commits?",
+      "intent": "history",
+      "expected_source_hit": true,
+      "citations_valid": true,
+      "evidence_count": 4,
+      "keyword_coverage_percent": 50.0,
+      "insufficient": true,
+      "total_ms": 35140.26,
+      "ttft_ms": 3519.91,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+history_v1",
+      "answer": "1. The indexed evidence is insufficient to answer this fully.\n2. The changes made to the commit history are as follows:\n   - [E1] commit \u00b7 commit bd38f8eeee\n     - author: Rashmi \u00b7 date: 2026-08-24T01:15:00+05:30\n       message: Initial commit - AI Email Automation System\n   - [E2] doc \u00b7 README.md:30-48\n     - File: README.md (lines 30-48)\n       - Symbol: \ud83c\udfd7\ufe0f Architecture\n       - ## \ud83c\udfd7\ufe0f Architecture\n         - ```text\n         - Gmail Inbox\n         -     \u2193\n         - IMAP Email Processor\n         -     \u2193\n         - FastAPI Backend\n         -     \u2193\n         - \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n         - \u2502             \u2502             \u2502\n         - ML          Gemini        SQLite\n         - Spam AI      Analysis      Database\n         - \u2502             \u2502             \u2502\n         - \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n         -               \u2193\n         -      Streamlit Dashboard\n         ```",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit",
+          "file_path": "frontend/app.py",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "doc",
+          "file_path": "README.md",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "commit",
+          "file_path": "README.md",
+          "commit_sha": "3a67c1cb475107d43a6e335684cfea092a22c6be",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "commit",
+          "file_path": "model/dataset.csv",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q19",
+      "category": "RAG",
+      "question": "Why does the Repository History Assistant retrieve evidence before generating an answer?",
+      "intent": "history",
+      "expected_source_hit": false,
+      "citations_valid": true,
+      "evidence_count": 4,
+      "keyword_coverage_percent": 0.0,
+      "insufficient": false,
+      "total_ms": 41317.5,
+      "ttft_ms": 2111.33,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+history_v1",
+      "answer": "1. The code changed from [E1] to [E3] in the line `@app.post(\"/extract-actions\", response_model=ActionItemsResponse)` in the `backend/main.py` file.\n   - Changed: Added a new endpoint `/extract-actions` to extract action items, deadlines, and whether a meeting is requested from an email.\n   - Reason: The code added a new endpoint to extract action items, deadlines, and meeting requested status from emails.\n2. The code changed from [E2] to [E4] in the line `if st.button(\"\ud83d\udd04 Refresh\"): st.rerun()` in the `frontend/app.py` file.\n   - Changed: Added a new button to refresh the app.\n   - Reason: The code added a new button to refresh the app.\n3. The code changed from [E3] to [E4] in the line `emails = get_emails(limit=50, is_spam=is_spam_val, category=cat_val, search=search_kw)` in the `backend/main.py` file.\n   - Changed: Added a new parameter `search` to the `get_emails` function.\n   - Reason: The code added a new parameter `search` to the `get_emails` function to filter emails based on the search keyword.\n4. The code changed from [E4] to [E3] in the line `for em in emails: ...` in the `backend/main.py` file.\n   - Changed: Removed the `is_spam` parameter from the `get_emails` function.\n   - Reason: The code removed the `is_spam` parameter from the `get_emails` function to filter emails based on the `is_spam` parameter.\n5. The code changed from [E3] to [E4] in the line `if not emails: ...` in the `backend/main.py` file.\n   - Changed: Added a new parameter `is_spam",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit",
+          "file_path": "model/dataset.csv",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    },
+    {
+      "id": "Q20",
+      "category": "Failure Analysis",
+      "question": "What happens when the local LLM exceeds the configured response timeout?",
+      "intent": "history",
+      "expected_source_hit": false,
+      "citations_valid": true,
+      "evidence_count": 4,
+      "keyword_coverage_percent": 66.67,
+      "insufficient": false,
+      "total_ms": 37012.18,
+      "ttft_ms": 930.0,
+      "model": "ollama/llama3.2:1b",
+      "prompt_version": "system_v1+history_v1",
+      "answer": "1. The code changed in [E1] commit \u00b7 commit bd38f8eeee\n   - Which commit(s) or PR(s) made the change: short SHA or PR number, author, date. Cite with [E#].\n   - What changed, according to the diff.\n   - The stated reason (commit message, PR description or linked issue). If no reason is stated, say so explicitly rather than guessing.\n   The code changed to use a fallback reply when the LLM model exceeds the configured response timeout. The reason is stated in the commit message as \"Use fallback: when LLM model exceeds timeout\".\n\n2. The code changed in [E3] commit \u00b7 commit bd38f8eeee\n   - Which commit(s) or PR(s) made the change: short SHA or PR number, author, date. Cite with [E#].\n   - What changed, according to the diff.\n   - The stated reason (commit message, PR description or linked issue). If no reason is stated, say so explicitly rather than guessing.\n   The code changed to initialize the database and set up the backend API connection. The reason is stated in the commit message as \"Initialize database and set up backend API connection\".\n\n3. The code changed in [E4] code \u00b7 frontend/app.py:302-361\n   - Which commit(s) or PR(s) made the change: short SHA or PR number, author, date. Cite with [E#].\n   - What changed, according to the diff.\n   - The stated reason (commit message, PR description or linked issue). If no reason is stated, say so explicitly rather than guessing.\n   The code changed to add a selectbox for the desired reply tone and a text input for custom reply instructions. The reason is stated in the commit message as \"Add tone selectbox and custom reply input\".",
+      "sources": [
+        {
+          "id": "E1",
+          "source_type": "commit",
+          "file_path": "model/dataset.csv",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E2",
+          "source_type": "code",
+          "file_path": "backend/main.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        },
+        {
+          "id": "E3",
+          "source_type": "commit",
+          "file_path": "frontend/app.py",
+          "commit_sha": "bd38f8eeee780334a53c31b5f1cc350fafd0dda3",
+          "number": null
+        },
+        {
+          "id": "E4",
+          "source_type": "code",
+          "file_path": "frontend/app.py",
+          "commit_sha": "af384b833845f9e169c89ffd76d4eb6bed1a4efe",
+          "number": null
+        }
+      ]
+    }
+  ]
+}

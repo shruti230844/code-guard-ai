@@ -1,0 +1,146 @@
+{
+  "created_at": "20261128T193928Z",
+  "base_url": "http://127.0.0.1:8000",
+  "label": "gemini-3.5-flash-lite",
+  "questions": 20,
+  "runs": 3,
+  "delay_seconds": 6.0,
+  "errors": 0,
+  "configs": {
+    "gemini-3.5-flash-lite \u00b7 uncached": {
+      "client_total_ms": {
+        "count": 60,
+        "p50": 1410.05,
+        "p95": 2870.21,
+        "p99": null,
+        "mean": 1709.73
+      },
+      "client_ttft_ms": {
+        "count": 60,
+        "p50": 1161.69,
+        "p95": 2410.63,
+        "p99": null,
+        "mean": 1444.18
+      },
+      "total_ms": {
+        "count": 60,
+        "p50": 1302.14,
+        "p95": 2818.49,
+        "p99": null,
+        "mean": 1599.84
+      },
+      "ttft_ms": {
+        "count": 60,
+        "p50": 1140.49,
+        "p95": 2404.21,
+        "p99": null,
+        "mean": 1422.71
+      },
+      "retrieve_code_ms": {
+        "count": 60,
+        "p50": 6.04,
+        "p95": 9.0,
+        "p99": null,
+        "mean": 6.56
+      },
+      "retrieve_history_ms": {
+        "count": 15,
+        "p50": 10.78,
+        "p95": 146.14,
+        "p99": null,
+        "mean": 27.8
+      },
+      "retrieve_pr_issue_ms": {
+        "count": 15,
+        "p50": 9.25,
+        "p95": 16.97,
+        "p99": null,
+        "mean": 9.71
+      },
+      "rank_ms": {
+        "count": 60,
+        "p50": 0.26,
+        "p95": 0.47,
+        "p99": null,
+        "mean": 0.29
+      },
+      "generate_ms": {
+        "count": 60,
+        "p50": 1261.35,
+        "p95": 2792.31,
+        "p99": null,
+        "mean": 1570.01
+      }
+    },
+    "gemini-3.5-flash-lite \u00b7 cached": {
+      "client_total_ms": {
+        "count": 20,
+        "p50": 26.62,
+        "p95": 28.18,
+        "p99": null,
+        "mean": 25.34
+      },
+      "client_ttft_ms": {
+        "count": 20,
+        "p50": 5.3,
+        "p95": 6.05,
+        "p99": null,
+        "mean": 5.82
+      },
+      "total_ms": {
+        "count": 20,
+        "p50": 1.9,
+        "p95": 2.33,
+        "p99": null,
+        "mean": 2.65
+      },
+      "ttft_ms": {
+        "count": 20,
+        "p50": 0.3,
+        "p95": 0.43,
+        "p99": null,
+        "mean": 0.32
+      },
+      "retrieve_code_ms": {
+        "count": 20,
+        "p50": 6.8,
+        "p95": 9.77,
+        "p99": null,
+        "mean": 7.03
+      },
+      "retrieve_history_ms": {
+        "count": 5,
+        "p50": 13.35,
+        "p95": 146.14,
+        "p99": null,
+        "mean": 60.11
+      },
+      "retrieve_pr_issue_ms": {
+        "count": 5,
+        "p50": 10.26,
+        "p95": 11.45,
+        "p99": null,
+        "mean": 10.04
+      },
+      "rank_ms": {
+        "count": 20,
+        "p50": 0.31,
+        "p95": 0.48,
+        "p99": null,
+        "mean": 0.34
+      },
+      "generate_ms": {
+        "count": 20,
+        "p50": 1176.41,
+        "p95": 1534.31,
+        "p99": null,
+        "mean": 1263.8
+      }
+    }
+  },
+  "v1_reference": {
+    "rag_average_latency_seconds": 37.11,
+    "no_rag_average_latency_seconds": 11.32,
+    "source": "evaluation/metrics.json, evaluation/baseline_metrics.json"
+  }
+}

@@ -1,0 +1,327 @@
+[
+  {
+    "id": "Q01",
+    "category": "Technology",
+    "question": "What technologies are used in the AI Email Automation System?",
+    "expected_keywords": [
+      "Python",
+      "FastAPI",
+      "Streamlit",
+      "Scikit-learn",
+      "Google Gemini",
+      "SQLite"
+    ],
+    "answer": "I'm uncertain about the specific technologies used in the AI Email Automation System. While I can provide general information on common technologies used in automation systems, such as natural language processing (NLP) and machine learning (ML), I don't have enough information to determine the exact technologies used in this particular system",
+    "latency_seconds": 5.89,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 0.0,
+    "error": null
+  },
+  {
+    "id": "Q02",
+    "category": "Machine Learning",
+    "question": "What machine learning method is used for spam detection?",
+    "expected_keywords": [
+      "TF-IDF",
+      "Multinomial Naive Bayes"
+    ],
+    "answer": "I'm uncertain about the specific machine learning method used for spam detection. While I can suggest that spam detection often involves techniques such as natural language processing (NLP), machine learning algorithms like decision trees, clustering, and support vector machines (SVMs), I don't have enough information to determine which",
+    "latency_seconds": 5.72,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 0.0,
+    "error": null
+  },
+  {
+    "id": "Q03",
+    "category": "AI Integration",
+    "question": "What role does Google Gemini play in the AI Email Automation System?",
+    "expected_keywords": [
+      "Google Gemini",
+      "email categorization",
+      "AI analysis"
+    ],
+    "answer": "I'm uncertain about the specific role of Google Gemini in the AI Email Automation System. While Gemini is a Google AI model, I don't have information on its direct involvement in the system. However, I can tell you that Gemini is likely used for natural language processing tasks, such as text generation and",
+    "latency_seconds": 6.79,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 0.333,
+    "error": null
+  },
+  {
+    "id": "Q04",
+    "category": "Database",
+    "question": "What database does the AI Email Automation System use?",
+    "expected_keywords": [
+      "SQLite"
+    ],
+    "answer": "I'm uncertain about the specific database used by the AI Email Automation System. While I can suggest that it might use a database management system like MySQL or PostgreSQL, I don't have enough information to confirm this. The system's database schema and data storage practices are likely proprietary and not publicly disclosed.",
+    "latency_seconds": 6.5,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 0.0,
+    "error": null
+  },
+  {
+    "id": "Q05",
+    "category": "Frontend",
+    "question": "What frontend dashboard technology is used by the system?",
+    "expected_keywords": [
+      "Streamlit"
+    ],
+    "answer": "I'm uncertain about the specific frontend dashboard technology used by the system. While I can suggest some popular options, such as React, Angular, or Vue.js, I don't have enough information to determine which one is used. Can you provide more context or clarify which system you're referring to?",
+    "latency_seconds": 6.68,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 0.0,
+    "error": null
+  },
+  {
+    "id": "Q06",
+    "category": "Architecture",
+    "question": "What is the main processing architecture of the AI Email Automation System?",
+    "expected_keywords": [
+      "Gmail",
+      "IMAP",
+      "FastAPI",
+      "ML",
+      "Gemini",
+      "SQLite",
+      "Streamlit"
+    ],
+    "answer": "The main processing architecture of the AI Email Automation System appears to involve a combination of natural language processing (NLP) and machine learning (ML) components, with a focus on automating email workflows and interactions. This includes natural language understanding (NLU) to extract relevant information from emails, followed by",
+    "latency_seconds": 6.56,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 0.143,
+    "error": null
+  },
+  {
+    "id": "Q07",
+    "category": "Project Structure",
+    "question": "What are the major directories and files in the AI Email Automation System?",
+    "expected_keywords": [
+      "backend",
+      "frontend",
+      "model",
+      "requirements.txt",
+      "README.md"
+    ],
+    "answer": "The AI Email Automation System consists of several major directories and files, including `config`, which contains sensitive settings and configuration data, `models`, which house the machine learning models used for email automation, `data`, which stores historical data and training datasets, and `logs`, which logs system activity and errors",
+    "latency_seconds": 7.12,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 0.2,
+    "error": null
+  },
+  {
+    "id": "Q08",
+    "category": "Model Evaluation",
+    "question": "What performance metrics are reported for the spam detection model?",
+    "expected_keywords": [
+      "Accuracy",
+      "Precision",
+      "Recall",
+      "F1"
+    ],
+    "answer": "I'm uncertain about the specific performance metrics reported for the spam detection model. While I can tell you that spam detection models typically use metrics such as precision, recall, and F1-score to evaluate their performance, I don't have information on the exact metrics used in this particular model. If you have",
+    "latency_seconds": 7.34,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 0.75,
+    "error": null
+  },
+  {
+    "id": "Q09",
+    "category": "Email Integration",
+    "question": "What email protocols are used by the AI Email Automation System?",
+    "expected_keywords": [
+      "IMAP",
+      "SMTP",
+      "Gmail"
+    ],
+    "answer": "I'm uncertain about the specific email protocols used by the AI Email Automation System. While I can suggest that email protocols such as SMTP (Simple Mail Transfer Protocol) and IMAP (Internet Message Access Protocol) are commonly used for email communication, I don't have any information about the specific protocols used by",
+    "latency_seconds": 5.71,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 0.667,
+    "error": null
+  },
+  {
+    "id": "Q10",
+    "category": "Backend",
+    "question": "What backend framework is used by the AI Email Automation System?",
+    "expected_keywords": [
+      "FastAPI",
+      "uvicorn"
+    ],
+    "answer": "I'm uncertain about the specific backend framework used by the AI Email Automation System. While I can suggest that it's likely a popular and widely-used framework, I don't have enough information to provide a definitive answer. If you have any additional context or details, I may be able to provide more insight",
+    "latency_seconds": 5.6,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 0.0,
+    "error": null
+  },
+  {
+    "id": "Q11",
+    "category": "Features",
+    "question": "What features are provided for analyzing incoming emails?",
+    "expected_keywords": [
+      "spam detection",
+      "categorization",
+      "urgency",
+      "sentiment",
+      "action items"
+    ],
+    "answer": "I can provide features for analyzing incoming emails. Some common features include email content analysis, keyword extraction, sentiment analysis, and entity extraction, which can help identify specific information such as sender, recipient, subject, and content. Additionally, some tools may also offer features like spam filtering, email classification, and",
+    "latency_seconds": 5.64,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 0.2,
+    "error": null
+  },
+  {
+    "id": "Q12",
+    "category": "Automation",
+    "question": "What functionality is provided for generating email replies?",
+    "expected_keywords": [
+      "smart reply",
+      "AI-powered",
+      "reply generation"
+    ],
+    "answer": "I can provide information on email reply generation. Many email clients and services offer built-in functionality for generating email replies, which can include tasks such as auto-responses, canned responses, and even automated email templates. These features can save developers time and effort by providing a pre-defined response to common inquiries or",
+    "latency_seconds": 5.61,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 0.333,
+    "error": null
+  },
+  {
+    "id": "Q13",
+    "category": "Configuration",
+    "question": "What credentials and services are configured in the environment example?",
+    "expected_keywords": [
+      "GEMINI_API_KEY",
+      "IMAP_SERVER",
+      "SMTP_SERVER",
+      "API_URL"
+    ],
+    "answer": "I'm uncertain about the specific credentials and services configured in the environment example. However, I can tell you that the environment example is often used to demonstrate a specific setup for testing or development, and it may include services such as databases, messaging queues, or authentication providers. If you can provide more context",
+    "latency_seconds": 5.87,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 0.0,
+    "error": null
+  },
+  {
+    "id": "Q14",
+    "category": "Setup",
+    "question": "What are the main steps for setting up the AI Email Automation System?",
+    "expected_keywords": [
+      "git clone",
+      "pip install",
+      ".env",
+      "API key"
+    ],
+    "answer": "To set up the AI Email Automation System, you would typically follow these steps: \n\n1. Define the automation rules and triggers, such as sending emails based on specific conditions or events, to automate tasks and workflows.\n2. Integrate the AI system with email services, such as Gmail or Outlook,",
+    "latency_seconds": 6.39,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 0.0,
+    "error": null
+  },
+  {
+    "id": "Q15",
+    "category": "History",
+    "question": "What was the purpose of adding the live repository timeline?",
+    "expected_keywords": [
+      "live repository timeline",
+      "repository history"
+    ],
+    "answer": "I'm uncertain about the specific purpose of adding the live repository timeline. While I can tell you that it's likely related to displaying a visual representation of the repository's history, I don't have enough information to provide a more detailed explanation. It's possible that it's intended to help developers understand the",
+    "latency_seconds": 6.65,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 0.5,
+    "error": null
+  },
+  {
+    "id": "Q16",
+    "category": "History",
+    "question": "What change was introduced by the commit that added expandable evidence details?",
+    "expected_keywords": [
+      "expandable evidence details"
+    ],
+    "answer": "I'm uncertain about the specific change introduced by the commit that added expandable evidence details. However, I can tell you that the commit likely introduced a new feature or functionality related to evidence management, which may have improved the overall user experience or streamlined the process of adding and managing evidence. Without more context",
+    "latency_seconds": 6.48,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 1.0,
+    "error": null
+  },
+  {
+    "id": "Q17",
+    "category": "History",
+    "question": "What change was introduced by the commit that polished AI answer presentation?",
+    "expected_keywords": [
+      "Polish AI answer presentation"
+    ],
+    "answer": "I'm uncertain about the specific change introduced by the commit that polished AI answer presentation. Can you provide more context or information about the commit, such as the commit hash or a brief description of the changes made?",
+    "latency_seconds": 5.08,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 0.0,
+    "error": null
+  },
+  {
+    "id": "Q18",
+    "category": "Repository Intelligence",
+    "question": "What information does the repository history dashboard display about commits?",
+    "expected_keywords": [
+      "commit message",
+      "author",
+      "date",
+      "SHA"
+    ],
+    "answer": "The repository history dashboard typically displays a list of commits, including the commit hash, date, author, and a brief description of the commit. It may also show the commit's parent commits, the number of changes made in the commit, and the type of changes (e.g., added, modified,",
+    "latency_seconds": 5.83,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 0.5,
+    "error": null
+  },
+  {
+    "id": "Q19",
+    "category": "RAG",
+    "question": "Why does the Repository History Assistant retrieve evidence before generating an answer?",
+    "expected_keywords": [
+      "evidence",
+      "grounded",
+      "retrieval",
+      "repository context"
+    ],
+    "answer": "I'm uncertain about the specific reason why the Repository History Assistant retrieves evidence before generating an answer. However, I can provide some general insights. The Repository History Assistant likely retrieves evidence to provide a more accurate and comprehensive answer by considering the context and previous questions asked by the user. This helps to avoid repetition",
+    "latency_seconds": 6.09,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 0.25,
+    "error": null
+  },
+  {
+    "id": "Q20",
+    "category": "Failure Analysis",
+    "question": "What happens when the local LLM exceeds the configured response timeout?",
+    "expected_keywords": [
+      "fallback",
+      "evidence-based",
+      "timeout"
+    ],
+    "answer": "When the local LLM (Large Language Model) exceeds the configured response timeout, it will likely pause or wait for a specified amount of time before attempting to generate a response. This pause can be used to prevent overwhelming the system with too many requests, allowing the model to recover and continue processing requests.",
+    "latency_seconds": 6.08,
+    "success": true,
+    "timed_out": false,
+    "keyword_coverage": 0.333,
+    "error": null
+  }
+]

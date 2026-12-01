@@ -1,0 +1,59 @@
+# Live server: adds Caddy (HTTPS) and an in-stack Ollama for embeddings.
+# Only Caddy publishes ports. Generation uses the hosted LLM configured in .env.
+#   podman compose -f compose.yaml -f compose.prod.yaml up -d
+services:
+  api:
+    image: ${API_IMAGE:?set API_IMAGE=ghcr.io/<owner>/repository-history-assistant:<sha>}
+    environment:
+      APP_ENV: production
+      AUTH_REQUIRED: "true"
+      OLLAMA_BASE_URL: http://ollama:11434
+    depends_on:
+      ollama:
+        condition: service_started
+    networks: [backend, edge]
+
+  ollama:
+    image: docker.io/ollama/ollama:0.6.2
+    environment:
+      OLLAMA_KEEP_ALIVE: 24h
+    volumes:
+      - ollama_models:/root/.ollama
+    networks: [backend]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+
+  ollama-pull:
+    image: docker.io/ollama/ollama:0.6.2
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "nomic-embed-text"]
+    depends_on: [ollama]
+    networks: [backend]
+    restart: "no"
+
+  caddy:
+    image: docker.io/library/caddy:2.9.1-alpine
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro,Z
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [api]
+    networks: [edge]
+    restart: unless-stopped
+
+networks:
+  edge: {}
+
+volumes:
+  ollama_models: {}
+  caddy_data: {}
+  caddy_config: {}

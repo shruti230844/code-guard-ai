@@ -1,0 +1,45 @@
+name: AI issue to draft PR (Sweep-equivalent)
+
+# Sweep.dev's GitHub bot (issue → PR) is discontinued; see docs/SWEEP_EVALUATION.md.
+# This workflow reproduces that automation with a currently supported AI coding agent
+# (Claude Code GitHub Action). Safety rules:
+#   * runs ONLY when a maintainer adds the label "ai-fix" to an issue
+#   * the agent may only push to a new branch; it opens a DRAFT pull request
+#   * CI runs on the PR, and a human must review and merge. Nothing is auto-merged.
+# Secret required: ANTHROPIC_API_KEY.
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+
+jobs:
+  fix:
+    if: >-
+      github.event.label.name == 'ai-fix' &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
+      - name: AI coding agent proposes a fix
+        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Resolve GitHub issue #${{ github.event.issue.number }} in ${{ github.repository }}.
+            Title: ${{ github.event.issue.title }}
+            1. Read AGENTS.md and the relevant code. Keep the change minimal.
+            2. Add or update pytest tests that prove the fix. Run `python -m pytest -q` and `ruff check .`.
+            3. Create branch ai-fix/issue-${{ github.event.issue.number }}, commit, push, and open a
+               DRAFT pull request that says "Closes #${{ github.event.issue.number }}" and explains the
+               change, the tests run, and any risks. Never push to main. Never merge.
+          claude_args: --max-turns 30

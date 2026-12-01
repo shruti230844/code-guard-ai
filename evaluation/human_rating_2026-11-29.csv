@@ -1,0 +1,156 @@
+﻿id,category,question,answer,cited_evidence,reference_answer,reference_evidence,correct_1to3,grounded_Y_P_N,useful_1to3,notes
+C01,Code,"How is the spam classifier trained in model/train.py: which vectorizer and classifier are used, and with which settings?","The spam classifier in `model/train.py` (within the `train_and_save` function) is trained using a **TF-IDF Vectorizer** and a **Multinomial Naive Bayes classifier** with the following settings [E2]:
+
+* **Vectorization (`TfidfVectorizer`):**
+  * Stop words: `""english""` [E2]
+  * N-gram range: `(1, 2)` (unigrams and bigrams) [E2]
+  * Sublinear term frequency scaling: `sublinear_tf=True` [E2]
+  * Maximum features: `5000` [E2]
+
+* **Classifier (`MultinomialNB`):**
+  * Laplace/additive smoothing parameter: `alpha=0.1` [E2]
+
+* **Training Process Settings:**
+  * Data split: 80% train / 20% test (specifically using `test_size=0.25` on the dataset, with `random_state=42` and stratification) [E2].
+  * Final refit: After evaluation on the test set, the vectorizer and classifier are refit on the full dataset (`X`) to maximize deployment accuracy [E2].",E1 code backend/main.py; E2 code model/train.py; E3 code backend/main.py; E4 code model/train.py; E5 code frontend/app.py; E6 code backend/main.py,"TfidfVectorizer(stop_words='english', ngram_range=(1, 2), sublinear_tf=True, max_features=5000) followed by MultinomialNB(alpha=0.1).",model/train.py:37-50,,,,
+C04,Code,"How many samples was the saved spam model trained on, and how many were spam and ham?","The indexed evidence is insufficient to answer this fully. 
+
+While `model/train.py` in `train_and_save()` records metrics including `total_samples`, `spam_samples`, and `ham_samples` derived from `load_data()` [E2], the specific dataset counts (the exact number of total, spam, and ham samples) are not present in the evidence because the implementation of `load_data()` is not shown.",E1 code backend/main.py; E2 code model/train.py; E3 doc README.md; E4 code backend/auto_processor.py,80 samples: 40 spam and 40 ham (vocabulary size 1473).,model/model_metrics.json,,,,
+C07,Code,What are the 'indicators' returned by /predict and how are they computed?,"The indexed evidence is insufficient to answer this fully. 
+
+**What is missing:**
+The evidence shows that `/predict` in `backend/main.py` obtains the `indicators` by calling `extract_indicators(full_text)` [E1], and returns them as a list of strings (`List[str]`) [E2]. However, the indexed evidence does not contain the definition or implementation of the `extract_indicators` function, so it does not explain how those indicators are actually computed.",E1 code backend/main.py; E2 code backend/main.py; E3 code frontend/app.py; E4 code frontend/app.py; E5 code model/train.py,"extract_indicators returns every entry of the SPAM_KEYWORDS list (winner, gift card, claim, prize, suspended, urgent, ...) that appears as a substring in the lowercased text.",backend/main.py:149-158,,,,
+C10,Code,"How does /reply build its Gemini prompt, and what is returned if Gemini fails?","### 1. Candidate changes
+* **Commit `bd38f8eeee`** (`Initial commit - AI Email Automation System`) — Confidence: **Medium** [E4]
+  * *Reason:* Introduced the initial implementation of `backend/main.py` containing `/reply` and `generate_reply`.
+* **Commit `3a67c1cb47`** (`Create README.md for AI Email Automation System`) — Confidence: **Low** [E2]
+  * *Reason:* Only added the README documentation file and did not modify backend logic.
+
+---
+
+### 2. Relevant code
+* **Function:** `generate_reply` in `backend/main.py` (lines 316–342) [E1]
+
+---
+
+### 3. How `/reply` builds its Gemini prompt and handles failure
+
+* **Prompt construction:**
+  * Defaults tone to `""Professional""` if not specified [E1].
+  * Appends custom instructions via `\nAdditional Instructions: {request.custom_instructions}` if provided [E1].
+  * Builds the prompt string as follows [E1]:
+    ```text
+    You are an executive email assistant.
+    Draft a {tone.lower()} reply to the following incoming email.
+    Make sure the response is relevant, clear, and context-aware.
+    Tone desired: {tone}{custom_inst}
+
+    Sender: {request.sender}
+    Subject: {request.subject}
+    Email Content:
+    {request.text}
+
+    Write only the email reply body. Do not include meta explanations.
+    ```
+
+* **Return behavior if Gemini fails:**
+  * If an exception occurs during `llm_model.generate_content(prompt)`, it catches the exception, prints an error message (`print(f""Gemini reply error",E1 code backend/main.py; E2 commit README.md; E3 commit frontend/app.py; E4 commit backend/main.py,"The prompt includes the tone, optional custom instructions, sender, subject and email content. On failure it returns fallback_reply(text, tone), a template chosen by tone and keywords.",backend/main.py:316-342,,,,
+C13,Code,"Which Gemini model names does get_genai_model try, and in what order?","`get_genai_model` in `backend/main.py` tries the following Gemini model names in this order [E1]:
+1. `gemini-3.6-flash` [E1]
+2. `gemini-3.0-flash` [E1]
+3. `gemini-2.0-flash` [E1]
+4. `gemini-1.5-flash` [E1]
+5. `gemini-pro` [E1]",E1 code backend/main.py; E2 code backend/main.py; E3 doc README.md; E4 code backend/main.py; E5 doc README.md; E6 code frontend/app.py,"gemini-3.6-flash, gemini-3.0-flash, gemini-2.0-flash, gemini-1.5-flash, gemini-pro (and gemini-pro again as the final fallback).",backend/main.py:86-94,,,,
+C16,Code,What does POST /retrain do?,"Based on the provided evidence, the `POST /retrain` endpoint triggers the retraining and reloading of the machine learning model.
+
+* **Function / File:** Implemented by the `retrain_model` function in `backend/main.py` [E1].
+* **Actions Performed:**
+  * Calls `train_and_save()` from `model.train` to retrain the model and retrieve evaluation metrics [E1].
+  * Reloads the updated machine learning models into memory by calling `load_ml_models()` [E1].
+  * Logs an informational event indicating the model was successfully retrained along with the total sample count [E1].
+  * Returns a JSON response with status `""success""`, a success message, and the computed metrics [E1]. If an exception occurs, it logs an error and raises an HTTP 500 exception [E1].",E1 code backend/main.py; E2 code frontend/app.py; E3 code backend/main.py; E4 code backend/main.py; E5 code backend/auto_processor.py,"It calls model.train.train_and_save(), reloads the models with load_ml_models(), logs the event and returns the metrics; on error it logs and returns HTTP 500.",backend/main.py:239-249,,,,
+C19,Code,How are action items stored in SQLite and read back?,"The indexed evidence is insufficient to answer this fully. 
+
+What is missing:
+* Code demonstrating how action items specifically are inserted into or queried from the SQLite database. (The evidence only shows that SQLite is used as a database via a thread-safe connection in `backend/database.py` [E2] and listed in the features/architecture [E4][E5], and that action items are extracted from text in `backend/main.py` [E1], but not how those action items are stored or read back from SQLite.)",E1 code backend/main.py; E2 code backend/database.py; E3 code backend/main.py; E4 doc README.md; E5 doc README.md; E6 doc README.md,"insert_email stores them as a JSON string (json.dumps for lists, '[]' if empty); get_emails/get_email_by_id parse them with json.loads and fall back to [] on any error.","backend/database.py:72-76, 140-143",,,,
+C22,Code,Where is the SQLite database file stored and what is it called?,"The SQLite database is called `email_assistant.db` [E2]. 
+
+* **File and context:** The health check endpoint in `backend/main.py` (`health_check` function) references the database name as `email_assistant.db` [E2]. The database connection itself is handled using `DB_PATH` in `backend/database.py` via `get_connection` [E1].
+
+The indexed evidence is insufficient to answer where the database file is stored on disk, as the value of `DB_PATH` is not shown in the provided evidence snippets.",E1 code backend/database.py; E2 code backend/main.py; E3 code backend/database.py; E4 doc README.md; E5 code backend/database.py; E6 doc README.md,email_assistant.db in the project root (BASE_DIR).,backend/database.py:7-8,,,,
+C25,Code,"How many unread IMAP emails are fetched per cycle, and how is the email body extracted?","* **Fetch Count per Cycle:** Up to 5 unread emails are fetched at a time per cycle (`email_ids[:5]`) in `fetch_imap_emails()` located in `backend/auto_processor.py` [E1].
+* **Email Body Extraction:** The email body is extracted using the `extract_body()` function in `backend/auto_processor.py` [E1][E4]. 
+  * If the message is multipart, it walks through the parts looking for a `text/plain` part (excluding attachments) and decodes its payload [E4].
+  * If no plain text part is found, it falls back to a `text/html` part and strips the HTML tags using a regular expression (`re.sub(r""<[^>]+>"", "" "", html_str)`) [E4].
+  * If the message is not multipart, it directly decodes the payload of the single message [E4].",E1 code backend/auto_processor.py; E2 doc README.md; E3 doc README.md; E4 code backend/auto_processor.py; E5 code backend/auto_processor.py; E6 code frontend/app.py,Up to 5 UNSEEN emails per cycle; the body prefers a non-attachment text/plain part and otherwise strips HTML tags from text/html with a regex.,"backend/auto_processor.py:142-166, 100-123",,,,
+C28,Code,What can a user do with a drafted (non-spam) email in the Live Inbox tab?,"Based on the indexed evidence, in the Live Inbox tab (`frontend/app.py`), a user can perform the following actions on a drafted, non-spam (legitimate) email:
+
+* **Edit the AI-drafted reply:** Modify the generated response text in an editable text area before finalizing it [E3].
+* **Approve & Mark Sent:** Click a button to approve the draft, update its status to ""Sent"" with the edited reply, and rerun the interface [E2][E3].
+* **Save Draft Edits:** Click a button to update and save changes to the draft without sending it, updating the status to ""Drafted"" [E2].
+* **Delete Record:** Click a button to delete the email record entirely from the database [E2].",E1 code frontend/app.py; E2 code frontend/app.py; E3 code frontend/app.py; E4 doc README.md; E5 code backend/main.py,"Edit the reply, then Approve & Mark Sent (status 'Sent'), Save Draft Edits (status 'Drafted') or Delete Record. Spam emails only get 'Delete Spam Record'.",frontend/app.py:229-257,,,,
+H01,History,"Which commit first added the project's source code, and who authored it?","- **Commit/Author/Date:** The project's source code was first added in commit `bd38f8eeee` (Commit hash: `bd38f8eeee780334a53c31b5f1cc350fafd0dda3`), authored by Rashmi on 2026-08-24 at 01:15:00+05:30 [E1].
+- **What changed according to the diff:** 
+  - 12 files were added in total, including `.env.example`, `.gitignore`, `requirements.txt`, backend files (`backend/auto_processor.py`, `backend/database.py`, `backend/main.py`), frontend files (`frontend/app.py`), and model-related files (`model/dataset.csv`, `model/model.pkl`, `model/model_metrics.json`, `model/train.py`, `model/vectorizer.pkl`) [E1, E3, E4, E5, E6].
+- **Stated reason:** The commit message states ""Initial commit - AI Email Automation System"" [E1].",E1 commit bd38f8e; E2 doc README.md; E3 commit model/model.pkl; E4 commit backend/auto_processor.py; E5 commit .gitignore; E6 commit frontend/app.py,"bd38f8e 'Initial commit - AI Email Automation System' by 'Rashmi', 2026-08-24 01:15 +05:30: 12 files, 1800 insertions.",git log bd38f8e,,,,
+H04,History,"What did the most recent commit change, and why?","Based on the provided evidence, here are the details of the most recent commit:
+
+* **Commit and Author:** Commit `bd38f8eeee` (full hash `bd38f8eeee780334a53c31b5f1cc350fafd0dda3`) by author Rashmi on 2026-08-24 at 01:15:00+05:30 [E1][E3].
+* **What Changed:** Twelve files were added for the AI Email Automation System, including `.env.example`, `.gitignore`, `backend/auto_processor.py`, `backend/database.py`, `backend/main.py`, `frontend/app.py`, `model/dataset.csv`, `model/model.pkl`, `model/model_metrics.json`, `model/train.py`, `model/vectorizer.pkl`, and `requirements.txt` [E3].
+* **Stated Reason:** The stated commit message is ""Initial commit - AI Email Automation System"" [E1].",E1 commit model/model.pkl; E2 code backend/database.py; E3 commit bd38f8e; E4 commit .gitignore; E5 code backend/database.py; E6 commit model/model_metrics.json,af384b8 (2026-11-28) added a 2-line 'Webhook test' section to README.md to test incremental indexing (marker blue-heron-42).,git show af384b8,,,,
+H07,History,Which commit introduced the SPAM_KEYWORDS list in the backend?,"Based on the indexed evidence, here are the details regarding the introduction of the `SPAM_KEYWORDS` list in the backend:
+
+- **Commit:** `bd38f8eeee` (Commit hash: `bd38f8eeee780334a53c31b5f1cc350fafd0dda3`) [E1]
+- **Author:** Rashmi [E1]
+- **Date:** 2026-08-24T01:15:00+05:30 [E1]
+- **What changed:** The `SPAM_KEYWORDS` list containing terms like `""winner""`, `""gift card""`, `""prize""`, and others was introduced in `backend/main.py` [E1, E2].
+- **Stated Reason:** The commit message states ""Initial commit - AI Email Automation System"" [E1]. No specific reason or explanation for the keywords list was provided beyond the initial setup of the repository.",E1 commit bd38f8e; E2 code backend/main.py; E3 code backend/main.py; E4 commit frontend/app.py; E5 commit README.md; E6 commit backend/database.py,"bd38f8e, the initial commit; backend/main.py has not changed since.",git log -- backend/main.py,,,,
+H10,History,"According to the repository, when was the spam model last trained?","The indexed evidence is insufficient to answer this fully. 
+
+**What is missing:**
+The evidence shows when the initial commit containing the training script and dataset was created (August 24, 2026), but it does not contain information about subsequent retraining events or when the spam model was *last* trained beyond this initial creation.
+
+**Supporting details from the evidence:**
+* **Commit:** `bd38f8eeee` by Rashmi on 2026-08-24T01:15:00+05:30 [E1][E4].
+* **Commit Message:** ""Initial commit - AI Email Automation System"" [E1][E4].
+* **What changed:** Added the initial dataset (`model/dataset.csv`) [E1] and the model training script (`model/train.py`) [E4] as part of the initial project setup.",E1 commit model/dataset.csv; E2 code backend/main.py; E3 commit README.md; E4 commit model/train.py,"trained_at '2026-08-23 15:46:43', recorded in model_metrics.json, which was committed in bd38f8e.",model/model_metrics.json,,,,
+B01,Bug,The comment in train_and_save says the data is split 80% train / 20% test. Is that what the code does?,"No, the code does not split the data 75% train / 25% test, despite the comment stating 80% train / 20% test [E1].
+
+* **File and Function:** `model/train.py`, inside the `train_and_save` function [E1].
+* **Actual Code Behavior:** The `train_test_split` function uses `test_size=0.25`, which splits the data into 75% training data and 25% test data, conflicting with the comment `# Train-test split (80% train, 20% test)` [E1].",E1 code model/train.py; E2 code model/train.py; E3 code backend/main.py; E4 config model/model_metrics.json; E5 doc README.md; E6 code backend/auto_processor.py,"No. The code uses test_size=0.25 (75/25). The confusion matrix has 20 test emails, which is 25% of 80. The comment is wrong; it dates from bd38f8e.",model/train.py:31-33; model/model_metrics.json,,,,
+B04,Bug,"Why can the rule-based categorizer put an email about the office, a price or approving something in the wrong category?","The indexed evidence is insufficient to answer this fully. 
+
+What is missing: The source code or implementation details for the `fallback_categorize` function (which is called by the rule-based categorizer in `backend/main.py`) are not present in the provided evidence. Therefore, the exact rule logic causing misclassifications for office, price, or approval emails cannot be inspected.
+
+However, based on the available evidence, here is the requested investigation breakdown:
+
+### 1. Candidate changes
+* **[E3] commit bd38f8eeee** (Confidence: Medium) — *Initial commit of the AI Email Automation System, which likely introduced the initial backend logic and rule-based fallback implementation.*
+* **[E1] commit/code context** (Confidence: Low) — *Contains the main FastAPI app and fallback routing logic, though the actual rules reside in `fallback_categorize` which is omitted from the visible lines.*
+
+### 2. Relevant code
+* `backend/main.py` (`categorize_email` function and the unindexed `fallback_categorize` helper) [E1].
+
+### 3. Next steps
+* Inspect the definition and keyword matching logic inside the `fallback_categorize` function in `backend/main.py` to see which rules trigger for office, price, or approval keywords.
+* Write unit tests targeting `fallback_categorize` with specific test emails about the office, prices, and approvals to observe which rules cause them to fall into the wrong categories.",E1 code backend/main.py; E2 commit README.md; E3 commit model/dataset.csv; E4 commit frontend/app.py,"fallback_categorize uses plain substring checks: 'off' matches office/offer and Promotions is checked first; 'pr' matches price/prize/approve, giving Work; 'tax' matches syntax, giving Finance.",backend/main.py:160-173,,,,
+B07,Bug,"In the Manual Email Studio, does 'Save This Analysis to Inbox History' actually save the email?","The indexed evidence is insufficient to answer this fully. 
+
+**What is missing:**
+The provided evidence snippets from `frontend/app.py` are truncated around line 301, cutting off the implementation of the ""Manual Email Testing Studio"" (Tab 2) and any code related to the 'Save This Analysis to Inbox History' button or action. Therefore, the evidence does not show whether or not that specific button saves the email to the inbox history.",E1 commit README.md; E2 doc README.md; E3 commit .env.example; E4 commit bd38f8e; E5 commit backend/auto_processor.py; E6 code frontend/app.py,"No. The save button is nested inside the 'Analyze Email' button's block; clicking it triggers a Streamlit rerun in which the outer button is False, so insert_email never runs.","frontend/app.py:309, 403-419",,,,
+B10,Bug,Does the dashboard sidebar describe the Gemini model the backend actually uses?,"The indexed evidence is insufficient to answer this fully. 
+
+**What is missing:**
+* Evidence showing the exact string or description of the Gemini model used in the backend's logic or response endpoints (beyond the fallback/initialization list in `get_genai_model` in `backend/main.py`).
+
+**What the evidence shows:**
+* **Frontend Dashboard Sidebar (`frontend/app.py`):** The sidebar architecture description states that the LLM is **""Google Gemini 1.5/2.0""** [E4].
+* **Backend Model Initialization (`backend/main.py`, `get_genai_model`):** The backend attempts to initialize models in the priority order: `[""gemini-3.6-flash"", ""gemini-3.0-flash"", ""gemini-2.0-flash"", ""gemini-1.5-flash"", ""gemini-pro""]`, with a final fallback to `""gemini-pro""` [E1].",E1 code backend/main.py; E2 code backend/main.py; E3 code backend/main.py; E4 code frontend/app.py; E5 code backend/main.py; E6 doc README.md,"No. The sidebar says 'Google Gemini 1.5/2.0', but get_genai_model tries gemini-3.6-flash first (and always returns it).",frontend/app.py:117; backend/main.py:86,,,,
+B13,Bug,What does the spam_confidence column actually contain for legitimate emails?,"The indexed evidence is insufficient to answer this fully. 
+
+What is missing:
+* Evidence detailing the exact classification model or scoring logic that computes `spam_confidence` for legitimate (non-spam) emails is not present in the provided snippets. While frontend/app.py displays `spam_confidence` as a percentage (`em['spam_confidence']*100:.1f}%`) for both spam and ham/safe emails [E1], the backend processing logic where `spam_conf` or `conf` is populated is cut off in `backend/auto_processor.py` [E5].",E1 code frontend/app.py; E2 code frontend/app.py; E3 code backend/database.py; E4 code backend/database.py; E5 code backend/auto_processor.py,"For ham, /predict returns confidence = 1 - spam probability, and the processor stores that value as spam_confidence, so the column holds the 'not spam' confidence for legitimate emails.","backend/main.py:268-269; backend/auto_processor.py:213-215, 313",,,,
+B16,Bug,Do the README's model metrics describe the model that is actually deployed?,"The indexed evidence is insufficient to answer this fully.
+
+What is missing:
+* The evidence contains the project structure in `README.md` [E2] and the model metrics in `model/model_metrics.json` [E3], but the README contents do not list or describe any specific model metrics to compare against the deployed model.",E1 code backend/main.py; E2 doc README.md; E3 config model/model_metrics.json; E4 code backend/main.py; E5 code backend/main.py; E6 code frontend/app.py,"Not exactly. The metrics come from a 20-email test split; the model is then refit on all 80 emails, so the saved model was never evaluated on held-out data, and 20 test emails is a very small sample.","model/train.py:32-34, 52-70; README.md:21-28",,,,

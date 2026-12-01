@@ -1,0 +1,463 @@
+{
+  "created_at": "20261128T204544Z",
+  "machine": "Windows 11 Home, Intel i5-1135G7 (4C/8T), 7.7 GB RAM, NVIDIA MX350 2 GB; local .venv, Python 3.12.16; Ollama 0.40.19",
+  "excluded_files": [
+    "eval_v2_20261128T191840Z.json",
+    "eval_v2_20261128T191926Z.json",
+    "eval_v2_20261128T191955Z.json",
+    "latency_20261128T192129Z.json"
+  ],
+  "excluded_reason": "Gemini free-tier per-minute limit (HTTP 429) before --delay existed",
+  "sources": {
+    "v1_windows": [
+      "v1_rag_run1_20261128T185947Z_metrics.json",
+      "v1_rag_run2_20261128T190546Z_metrics.json",
+      "v1_rag_run3_20261128T191155Z_metrics.json"
+    ],
+    "no_rag_windows": [
+      "no_rag_run1_20261128T190340Z_metrics.json",
+      "no_rag_run2_20261128T190938Z_metrics.json",
+      "no_rag_run3_20261128T191517Z_metrics.json"
+    ],
+    "v1_windows_results": [
+      "v1_rag_run1_20261128T185947Z_results.json",
+      "v1_rag_run2_20261128T190546Z_results.json",
+      "v1_rag_run3_20261128T191155Z_results.json"
+    ],
+    "no_rag_windows_results": [
+      "no_rag_run1_20261128T190340Z_results.json",
+      "no_rag_run2_20261128T190938Z_results.json",
+      "no_rag_run3_20261128T191517Z_results.json"
+    ],
+    "v2_gemini_eval": [
+      "eval_v2_20261128T192651Z.json",
+      "eval_v2_20261128T192918Z.json",
+      "eval_v2_20261128T193140Z.json"
+    ],
+    "v2_ollama_eval": [
+      "eval_v2_20261128T195205Z.json",
+      "eval_v2_20261128T200434Z.json",
+      "eval_v2_20261128T201607Z.json"
+    ],
+    "v2_gemini_latency": "latency_20261128T193928Z.json",
+    "v2_ollama_latency": "latency_20261128T204424Z.json"
+  },
+  "v1_windows": {
+    "average_latency_seconds": {
+      "mean": 10.63,
+      "min": 9.58,
+      "max": 11.33,
+      "runs": 3
+    },
+    "median_latency_seconds": {
+      "mean": 9.69,
+      "min": 9.04,
+      "max": 10.05,
+      "runs": 3
+    },
+    "maximum_latency_seconds": {
+      "mean": 26.93,
+      "min": 19.75,
+      "max": 38.33,
+      "runs": 3
+    },
+    "expected_source_hit_rate_percent": {
+      "mean": 90.0,
+      "min": 90.0,
+      "max": 90.0,
+      "runs": 3
+    },
+    "success_rate_percent": {
+      "mean": 100.0,
+      "min": 100.0,
+      "max": 100.0,
+      "runs": 3
+    },
+    "fallback_answer_rate_percent": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "runs": 3
+    },
+    "pooled_latency_ms": {
+      "count": 60,
+      "p50": 9635.0,
+      "p95": 15158.0,
+      "p99": null,
+      "mean": 10631.47
+    }
+  },
+  "no_rag_windows": {
+    "average_latency_seconds": {
+      "mean": 6.42,
+      "min": 6.18,
+      "max": 6.81,
+      "runs": 3
+    },
+    "maximum_latency_seconds": {
+      "mean": 7.88,
+      "min": 7.24,
+      "max": 9.07,
+      "runs": 3
+    },
+    "average_keyword_coverage_percent": {
+      "mean": 24.16,
+      "min": 22.71,
+      "max": 26.05,
+      "runs": 3
+    },
+    "success_rate_percent": {
+      "mean": 100.0,
+      "min": 100.0,
+      "max": 100.0,
+      "runs": 3
+    },
+    "timeout_rate_percent": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "runs": 3
+    },
+    "pooled_latency_ms": {
+      "count": 60,
+      "p50": 6380.0,
+      "p95": 7560.0,
+      "p99": null,
+      "mean": 6420.33
+    }
+  },
+  "v2_gemini_eval": {
+    "success_rate_percent": {
+      "mean": 100.0,
+      "min": 100.0,
+      "max": 100.0,
+      "runs": 3
+    },
+    "expected_source_hit_rate_percent": {
+      "mean": 85.0,
+      "min": 85.0,
+      "max": 85.0,
+      "runs": 3
+    },
+    "citation_validity_rate_percent": {
+      "mean": 100.0,
+      "min": 100.0,
+      "max": 100.0,
+      "runs": 3
+    },
+    "insufficient_evidence_rate_percent": {
+      "mean": 35.0,
+      "min": 35.0,
+      "max": 35.0,
+      "runs": 3
+    },
+    "average_keyword_coverage_percent": {
+      "mean": 68.56,
+      "min": 63.75,
+      "max": 72.92,
+      "runs": 3
+    },
+    "delay_seconds": [
+      6.0
+    ],
+    "Q01-Q14": {
+      "answers": 42,
+      "expected_source_hit_percent": 100.0,
+      "citation_valid_percent": 100.0,
+      "insufficient_percent": 7.14,
+      "keyword_coverage_mean_percent": 81.67
+    },
+    "Q15-Q20": {
+      "answers": 18,
+      "expected_source_hit_percent": 50.0,
+      "citation_valid_percent": 100.0,
+      "insufficient_percent": 100.0,
+      "keyword_coverage_mean_percent": 37.96
+    }
+  },
+  "v2_ollama_eval": {
+    "success_rate_percent": {
+      "mean": 100.0,
+      "min": 100.0,
+      "max": 100.0,
+      "runs": 3
+    },
+    "expected_source_hit_rate_percent": {
+      "mean": 85.0,
+      "min": 85.0,
+      "max": 85.0,
+      "runs": 3
+    },
+    "citation_validity_rate_percent": {
+      "mean": 80.0,
+      "min": 75.0,
+      "max": 85.0,
+      "runs": 3
+    },
+    "insufficient_evidence_rate_percent": {
+      "mean": 28.33,
+      "min": 25.0,
+      "max": 30.0,
+      "runs": 3
+    },
+    "average_keyword_coverage_percent": {
+      "mean": 54.14,
+      "min": 50.67,
+      "max": 59.7,
+      "runs": 3
+    },
+    "delay_seconds": [
+      0.0
+    ],
+    "Q01-Q14": {
+      "answers": 42,
+      "expected_source_hit_percent": 100.0,
+      "citation_valid_percent": 73.81,
+      "insufficient_percent": 33.33,
+      "keyword_coverage_mean_percent": 64.84
+    },
+    "Q15-Q20": {
+      "answers": 18,
+      "expected_source_hit_percent": 50.0,
+      "citation_valid_percent": 94.44,
+      "insufficient_percent": 16.67,
+      "keyword_coverage_mean_percent": 29.17
+    }
+  },
+  "v2_gemini_latency": {
+    "label": "gemini-3.5-flash-lite",
+    "runs": 3,
+    "errors": 0,
+    "delay_seconds": 6.0,
+    "uncached": {
+      "client_total_ms": {
+        "count": 60,
+        "p50": 1410.05,
+        "p95": 2870.21,
+        "mean": 1709.73
+      },
+      "client_ttft_ms": {
+        "count": 60,
+        "p50": 1161.69,
+        "p95": 2410.63,
+        "mean": 1444.18
+      },
+      "total_ms": {
+        "count": 60,
+        "p50": 1302.14,
+        "p95": 2818.49,
+        "mean": 1599.84
+      },
+      "ttft_ms": {
+        "count": 60,
+        "p50": 1140.49,
+        "p95": 2404.21,
+        "mean": 1422.71
+      },
+      "retrieve_code_ms": {
+        "count": 60,
+        "p50": 6.04,
+        "p95": 9.0,
+        "mean": 6.56
+      },
+      "retrieve_history_ms": {
+        "count": 15,
+        "p50": 10.78,
+        "p95": 146.14,
+        "mean": 27.8
+      },
+      "retrieve_pr_issue_ms": {
+        "count": 15,
+        "p50": 9.25,
+        "p95": 16.97,
+        "mean": 9.71
+      },
+      "rank_ms": {
+        "count": 60,
+        "p50": 0.26,
+        "p95": 0.47,
+        "mean": 0.29
+      },
+      "generate_ms": {
+        "count": 60,
+        "p50": 1261.35,
+        "p95": 2792.31,
+        "mean": 1570.01
+      }
+    },
+    "cached": {
+      "client_total_ms": {
+        "count": 20,
+        "p50": 26.62,
+        "p95": 28.18,
+        "mean": 25.34
+      },
+      "client_ttft_ms": {
+        "count": 20,
+        "p50": 5.3,
+        "p95": 6.05,
+        "mean": 5.82
+      },
+      "total_ms": {
+        "count": 20,
+        "p50": 1.9,
+        "p95": 2.33,
+        "mean": 2.65
+      },
+      "ttft_ms": {
+        "count": 20,
+        "p50": 0.3,
+        "p95": 0.43,
+        "mean": 0.32
+      },
+      "retrieve_code_ms": {
+        "count": 20,
+        "p50": 6.8,
+        "p95": 9.77,
+        "mean": 7.03
+      },
+      "retrieve_history_ms": {
+        "count": 5,
+        "p50": 13.35,
+        "p95": 146.14,
+        "mean": 60.11
+      },
+      "retrieve_pr_issue_ms": {
+        "count": 5,
+        "p50": 10.26,
+        "p95": 11.45,
+        "mean": 10.04
+      },
+      "rank_ms": {
+        "count": 20,
+        "p50": 0.31,
+        "p95": 0.48,
+        "mean": 0.34
+      },
+      "generate_ms": {
+        "count": 20,
+        "p50": 1176.41,
+        "p95": 1534.31,
+        "mean": 1263.8
+      }
+    }
+  },
+  "v2_ollama_latency": {
+    "label": "ollama-llama3.2-1b",
+    "runs": 3,
+    "errors": 0,
+    "delay_seconds": 0.0,
+    "uncached": {
+      "client_total_ms": {
+        "count": 60,
+        "p50": 32160.4,
+        "p95": 40975.52,
+        "mean": 27690.61
+      },
+      "client_ttft_ms": {
+        "count": 60,
+        "p50": 747.69,
+        "p95": 1428.15,
+        "mean": 842.21
+      },
+      "total_ms": {
+        "count": 60,
+        "p50": 31930.1,
+        "p95": 40579.7,
+        "mean": 27431.77
+      },
+      "ttft_ms": {
+        "count": 60,
+        "p50": 734.95,
+        "p95": 1413.76,
+        "mean": 836.53
+      },
+      "retrieve_code_ms": {
+        "count": 60,
+        "p50": 8.3,
+        "p95": 58.53,
+        "mean": 24.67
+      },
+      "retrieve_history_ms": {
+        "count": 15,
+        "p50": 24.59,
+        "p95": 368.28,
+        "mean": 81.15
+      },
+      "retrieve_pr_issue_ms": {
+        "count": 15,
+        "p50": 17.2,
+        "p95": 345.46,
+        "mean": 47.02
+      },
+      "rank_ms": {
+        "count": 60,
+        "p50": 0.36,
+        "p95": 1.34,
+        "mean": 0.5
+      },
+      "generate_ms": {
+        "count": 60,
+        "p50": 31883.81,
+        "p95": 40521.14,
+        "mean": 27373.96
+      }
+    },
+    "cached": {
+      "client_total_ms": {
+        "count": 20,
+        "p50": 28.45,
+        "p95": 46.78,
+        "mean": 30.91
+      },
+      "client_ttft_ms": {
+        "count": 20,
+        "p50": 4.66,
+        "p95": 6.46,
+        "mean": 5.02
+      },
+      "total_ms": {
+        "count": 20,
+        "p50": 1.81,
+        "p95": 2.86,
+        "mean": 1.94
+      },
+      "ttft_ms": {
+        "count": 20,
+        "p50": 0.31,
+        "p95": 0.5,
+        "mean": 0.33
+      },
+      "retrieve_code_ms": {
+        "count": 20,
+        "p50": 8.57,
+        "p95": 58.53,
+        "mean": 33.03
+      },
+      "retrieve_history_ms": {
+        "count": 5,
+        "p50": 31.81,
+        "p95": 368.28,
+        "mean": 137.21
+      },
+      "retrieve_pr_issue_ms": {
+        "count": 5,
+        "p50": 17.2,
+        "p95": 345.46,
+        "mean": 88.17
+      },
+      "rank_ms": {
+        "count": 20,
+        "p50": 0.33,
+        "p95": 0.92,
+        "mean": 0.45
+      },
+      "generate_ms": {
+        "count": 20,
+        "p50": 31883.81,
+        "p95": 38439.67,
+        "mean": 26962.26
+      }
+    }
+  }
+}

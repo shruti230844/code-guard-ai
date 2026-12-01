@@ -1,0 +1,2521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Repository History Assistant</title>
+
+    <style>
+        :root {
+            --bg: #07111f;
+            --panel: rgba(15, 27, 45, 0.88);
+            --panel-2: #101d31;
+            --text: #f8fafc;
+            --muted: #9fb0c7;
+            --border: rgba(148, 163, 184, 0.14);
+            --blue: #4f8cff;
+            --cyan: #22d3ee;
+            --purple: #8b5cf6;
+            --green: #34d399;
+            --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family:
+                Inter, ui-sans-serif, system-ui, -apple-system,
+                BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 10% 10%, rgba(79, 140, 255, 0.18), transparent 28%),
+                radial-gradient(circle at 90% 10%, rgba(139, 92, 246, 0.16), transparent 28%),
+                linear-gradient(135deg, #06101d 0%, #091625 48%, #07111f 100%);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background:
+                linear-gradient(
+                    rgba(255,255,255,0.018) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.018) 1px,
+                    transparent 1px
+                );
+            background-size: 32px 32px;
+            mask-image: linear-gradient(to bottom, black, transparent 85%);
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        header {
+            padding: 32px 0 18px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 34px;
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(15, 27, 45, 0.95),
+                    rgba(11, 24, 43, 0.82)
+                );
+            box-shadow: var(--shadow);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            right: -90px;
+            top: -100px;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle,
+                rgba(79, 140, 255, 0.28),
+                transparent 68%
+            );
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            font-size: 23px;
+            background:
+                linear-gradient(135deg, var(--blue), var(--purple));
+            box-shadow: 0 12px 28px rgba(79, 140, 255, 0.3);
+        }
+
+        .eyebrow {
+            color: #8fb4ff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            max-width: 800px;
+            margin: 22px 0 10px;
+            position: relative;
+            z-index: 1;
+            font-size: clamp(32px, 5vw, 58px);
+            line-height: 1.02;
+            letter-spacing: -0.04em;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                90deg,
+                #ffffff,
+                #9fc1ff,
+                #b89aff
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            max-width: 800px;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.75;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: rgba(255,255,255,0.035);
+            color: #d7e2f1;
+            font-size: 12px;
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+            margin: 22px 0;
+        }
+
+        .status-card {
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: var(--panel);
+            box-shadow: var(--shadow);
+        }
+
+        .status-label {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .status-value {
+            margin-top: 8px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            margin-right: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 12px rgba(52, 211, 153, 0.7);
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel {
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            background: var(--panel);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(18px);
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 8px;
+        }
+
+        .panel-title h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .panel-subtitle {
+            margin: 0 0 18px;
+            color: var(--muted);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            resize: vertical;
+            padding: 18px;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 16px;
+            outline: none;
+            color: #f8fafc;
+            background: rgba(2, 8, 23, 0.72);
+            font: inherit;
+            line-height: 1.6;
+            transition: 0.2s ease;
+        }
+
+        textarea:focus {
+            border-color: rgba(79, 140, 255, 0.7);
+            box-shadow:
+                0 0 0 4px rgba(79, 140, 255, 0.08),
+                0 0 30px rgba(79, 140, 255, 0.07);
+        }
+
+        .action-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            padding: 13px 18px;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            background:
+                linear-gradient(135deg, #3b82f6, #7c3aed);
+            box-shadow: 0 12px 30px rgba(79, 140, 255, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 34px rgba(79, 140, 255, 0.32);
+        }
+
+        button:disabled {
+            cursor: wait;
+            opacity: 0.65;
+            transform: none;
+        }
+
+        .status {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .loading {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .spinner {
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-top-color: #8fb4ff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .answer-panel {
+            margin-top: 20px;
+        }
+
+        .answer-box {
+            min-height: 150px;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(79, 140, 255, 0.06),
+                    rgba(139, 92, 246, 0.06)
+                );
+            color: #e7eef8;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .evidence-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .evidence-card {
+            position: relative;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: rgba(8, 18, 33, 0.82);
+            overflow: hidden;
+        }
+
+        .evidence-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(
+                180deg,
+                var(--cyan),
+                var(--purple)
+            );
+        }
+
+        .evidence-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .evidence-id {
+            color: #9fc1ff;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+        }
+
+        .source-chip {
+            padding: 5px 9px;
+            border-radius: 999px;
+            background: rgba(79, 140, 255, 0.1);
+            color: #a8c3ff;
+            font-size: 11px;
+            border: 1px solid rgba(79, 140, 255, 0.18);
+        }
+
+        .evidence-title {
+            margin: 11px 0 14px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .meta-item {
+            padding: 10px;
+            border-radius: 11px;
+            background: rgba(255,255,255,0.025);
+        }
+
+        .meta-key {
+            color: #75869d;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .meta-value {
+            margin-top: 4px;
+            color: #dce7f5;
+            font-size: 12px;
+            word-break: break-word;
+        }
+
+        .evidence-text {
+            margin: 14px 0 0;
+            color: #aebdd0;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .empty-state {
+            padding: 28px;
+            text-align: center;
+            color: var(--muted);
+            border: 1px dashed rgba(148, 163, 184, 0.18);
+            border-radius: 16px;
+        }
+
+        footer {
+            padding: 30px 0 50px;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 950px) {
+            .status-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .container {
+                width: min(100% - 20px, 1180px);
+            }
+
+            .hero {
+                padding: 24px;
+            }
+
+            .status-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .meta-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-row {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+
+/* Evidence traceability upgrade */
+#evidence {
+    display: grid;
+    gap: 16px;
+}
+
+#evidence > article,
+#evidence > div {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 18px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.055),
+            rgba(255,255,255,0.018)
+        );
+    box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#evidence > article:hover,
+#evidence > div:hover {
+    transform: translateY(-2px);
+    border-color: rgba(127, 92, 255, 0.4);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.24);
+}
+
+#evidence .evidence-title {
+    font-size: 15px;
+    font-weight: 750;
+    line-height: 1.45;
+    margin-bottom: 14px;
+}
+
+#evidence .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+#evidence .meta-grid > div {
+    min-width: 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(15,23,42,0.42);
+    border: 1px solid rgba(148,163,184,0.10);
+}
+
+#evidence .meta-grid > div strong,
+#evidence .meta-grid > div b {
+    color: #aebfff;
+}
+
+#evidence a {
+    color: #9eaefc;
+    text-decoration: none;
+    font-weight: 650;
+}
+
+#evidence a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    #evidence .meta-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* AI answer presentation */
+.answer-panel {
+    position: relative;
+    overflow: hidden;
+}
+
+.answer-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        #7c5cff,
+        #22d3ee,
+        #34d399
+    );
+}
+
+.answer-panel .panel-title {
+    align-items: center;
+}
+
+.answer-panel .source-chip {
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    background: rgba(52, 211, 153, 0.10);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    color: #6ee7b7;
+}
+
+.answer-box {
+    position: relative;
+    min-height: 150px;
+    padding: 22px 24px;
+    border-radius: 18px;
+    border: 1px solid rgba(124, 92, 255, 0.20);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(124, 92, 255, 0.09),
+            rgba(34, 211, 238, 0.035)
+        );
+    color: #edf2ff;
+    font-size: 15px;
+    line-height: 1.8;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.035),
+        0 18px 45px rgba(0,0,0,0.16);
+}
+
+.answer-box::before {
+    content: "AI INSIGHT";
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.10em;
+    color: #c4b5fd;
+    background: rgba(124, 92, 255, 0.10);
+    border: 1px solid rgba(124, 92, 255, 0.22);
+}
+
+.answer-box:empty::before {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .answer-box {
+        padding: 18px;
+        font-size: 14px;
+    }
+}
+
+
+/* Compact expandable evidence */
+.evidence-details {
+    margin-top: 14px;
+    border-top: 1px solid rgba(148,163,184,0.10);
+    padding-top: 12px;
+}
+
+.evidence-details summary {
+    cursor: pointer;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(124,92,255,0.08);
+    border: 1px solid rgba(124,92,255,0.20);
+    color: #b9a8ff;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.evidence-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.evidence-details summary::before {
+    content: "＋";
+}
+
+.evidence-details[open] summary::before {
+    content: "−";
+}
+
+.evidence-full {
+    margin-top: 12px;
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(2,6,23,0.35);
+    border: 1px solid rgba(148,163,184,0.08);
+    color: #aeb8cf;
+    font-size: 11px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+</style>
+
+<style>
+.workspace > .evidence-panel {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.evidence-panel .evidence-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.evidence-panel .evidence-card {
+    min-width: 0;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+/* Compact expandable evidence cards */
+.evidence-panel .evidence-card {
+    height: auto;
+    align-self: start;
+}
+
+.evidence-card .evidence-top {
+    cursor: pointer;
+}
+
+.evidence-card .meta-grid,
+.evidence-card .evidence-details,
+.evidence-card .evidence-text {
+    display: none;
+}
+
+.evidence-card.evidence-expanded .meta-grid {
+    display: grid;
+}
+
+.evidence-card.evidence-expanded .evidence-details {
+    display: block;
+}
+
+.evidence-card.evidence-expanded .evidence-text {
+    display: block;
+}
+
+.evidence-card .evidence-top::after {
+    content: "＋";
+    margin-left: auto;
+    color: #9fb0c7;
+    font-size: 16px;
+}
+
+.evidence-card.evidence-expanded .evidence-top::after {
+    content: "−";
+}
+
+
+.evidence-panel .meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 850px) {
+    .evidence-panel .evidence-list {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+
+<style>
+#experimental-evaluation {
+    margin: 40px 0;
+}
+
+.evaluation-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.evaluation-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 6px;
+}
+
+.evaluation-badge {
+    padding: 7px 11px;
+    border-radius: 999px;
+    background: rgba(52,211,153,0.10);
+    color: #8ff0c3;
+    border: 1px solid rgba(52,211,153,0.20);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.evaluation-cards {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.evaluation-card {
+    padding: 18px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.025);
+}
+
+.evaluation-card-label {
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+}
+
+.evaluation-card-value {
+    margin-top: 8px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.evaluation-card-detail {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.evaluation-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 18px;
+}
+
+.evaluation-table-panel,
+.evaluation-finding-panel {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: rgba(8,18,33,0.72);
+}
+
+.evaluation-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.evaluation-table th,
+.evaluation-table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    text-align: left;
+    font-size: 13px;
+}
+
+.evaluation-table th {
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.evaluation-table td:nth-child(2),
+.evaluation-table td:nth-child(3) {
+    font-weight: 700;
+}
+
+.evaluation-rag {
+    color: #7c5cff;
+}
+
+.evaluation-baseline {
+    color: #61dafb;
+}
+
+.evaluation-finding-title {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.evaluation-finding {
+    color: #d7e2f1;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.evaluation-note {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(79,140,255,0.07);
+    border: 1px solid rgba(79,140,255,0.15);
+    color: #b9cdf1;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+@media (max-width: 1050px) {
+    .evaluation-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .evaluation-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .evaluation-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <section class="hero">
+
+            <div class="brand-row">
+                <div class="brand-icon">⌘</div>
+
+                <div>
+                    <div class="eyebrow">
+                        AI Developer Intelligence
+                    </div>
+                    <div style="color:#dce7f5;font-weight:700;">
+                        Repository History Assistant
+                    </div>
+                </div>
+            </div>
+
+            <h1>
+                Understand <span class="gradient-text">why your code changed.</span>
+            </h1>
+
+            <p>
+                Ask questions about source code and development history.
+                Retrieve semantic evidence from commits, code and repository
+                knowledge, then generate grounded answers with traceable evidence.
+            </p>
+
+            <div class="hero-badges">
+                <span class="badge">RAG Architecture</span>
+                <span class="badge">Semantic Retrieval</span>
+                <span class="badge">Git Intelligence</span>
+                <span class="badge">Evidence Grounded</span>
+                <span class="badge">Local LLM</span>
+            </div>
+
+        </section>
+    </header>
+
+    <section class="status-grid">
+
+    <div class="status-card">
+        <div class="status-label">Repository</div>
+        <div class="status-value">AI-Email-Automation-System</div>
+    </div>
+
+    <div class="status-card">
+        <div class="status-label">Branch</div>
+        <div class="status-value">main</div>
+    </div>
+
+    <div class="status-card">
+        <div class="status-label">Knowledge Base</div>
+        <div class="status-value">
+            <span class="status-dot"></span>
+            53 chunks
+        </div>
+    </div>
+
+    <div class="status-card">
+        <div class="status-label">Vector Store</div>
+        <div class="status-value">ChromaDB</div>
+    </div>
+
+    <div class="status-card">
+        <div class="status-label">Embedding Model</div>
+        <div class="status-value">nomic-embed-text</div>
+    </div>
+
+    <div class="status-card">
+        <div class="status-label">Local LLM</div>
+        <div class="status-value">Llama 3.2 1B</div>
+    </div>
+
+    <div class="status-card">
+        <div class="status-label">Semantic Retrieval</div>
+        <div class="status-value">Top-K 2</div>
+    </div>
+
+    <div class="status-card">
+        <div class="status-label">Measured Response</div>
+        <div class="status-value">~32 sec</div>
+    </div>
+
+</section>
+
+    <section class="workspace">
+
+        <div>
+
+            <div class="panel">
+
+                <div class="panel-title">
+                    <h2>Ask your repository</h2>
+                    <span class="source-chip">RAG SEARCH</span>
+                </div>
+
+                <p class="panel-subtitle">
+                    Ask about code changes, commits, implementation history,
+                    files or repository decisions.
+                </p>
+
+                <textarea
+    id="question"
+    placeholder="Ask about code changes, commits, bugs, implementation history, or repository decisions..."
+    style="
+        min-height:150px;
+        resize:vertical;
+        font-size:16px;
+        line-height:1.6;
+        padding:18px;
+        border-radius:16px;
+    "
+></textarea>
+
+<div
+    style="
+        display:flex;
+        flex-wrap:wrap;
+        gap:8px;
+        margin:14px 0 18px;
+    "
+>
+    <span
+        style="
+            width:100%;
+            color:var(--muted);
+            font-size:12px;
+            font-weight:600;
+            text-transform:uppercase;
+            letter-spacing:0.08em;
+        "
+    >
+        Try an example
+    </span>
+
+    <button
+        type="button"
+        onclick="document.getElementById('question').value='What evidence explains why the Python code intelligence parser was added?'; document.getElementById('question').focus();"
+        style="
+            width:auto;
+            padding:9px 13px;
+            border-radius:999px;
+            font-size:12px;
+            background:rgba(127,92,255,0.10);
+            border:1px solid rgba(127,92,255,0.28);
+            color:var(--text);
+        "
+    >
+        Why was this parser added?
+    </button>
+
+    <button
+        type="button"
+        onclick="document.getElementById('question').value='What changed in the repository recently?'; document.getElementById('question').focus();"
+        style="
+            width:auto;
+            padding:9px 13px;
+            border-radius:999px;
+            font-size:12px;
+            background:rgba(34,211,238,0.08);
+            border:1px solid rgba(34,211,238,0.24);
+            color:var(--text);
+        "
+    >
+        What changed recently?
+    </button>
+
+    <button
+        type="button"
+        onclick="document.getElementById('question').value='Which commit introduced the Python code parser?'; document.getElementById('question').focus();"
+        style="
+            width:auto;
+            padding:9px 13px;
+            border-radius:999px;
+            font-size:12px;
+            background:rgba(52,211,153,0.08);
+            border:1px solid rgba(52,211,153,0.24);
+            color:var(--text);
+        "
+    >
+        Find the introducing commit
+    </button>
+
+    <button
+        type="button"
+        onclick="document.getElementById('question').value='What evidence is available about the history of this repository?'; document.getElementById('question').focus();"
+        style="
+            width:auto;
+            padding:9px 13px;
+            border-radius:999px;
+            font-size:12px;
+            background:rgba(251,191,36,0.08);
+            border:1px solid rgba(251,191,36,0.22);
+            color:var(--text);
+        "
+    >
+        Explore repository history
+    </button>
+</div>
+
+<div
+    style="
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:10px;
+        margin-bottom:18px;
+    "
+>
+    <div
+        style="
+            padding:13px;
+            border-radius:14px;
+            background:rgba(255,255,255,0.025);
+            border:1px solid var(--border);
+            text-align:center;
+        "
+    >
+        <div style="font-size:11px;color:var(--muted);">01</div>
+        <div style="margin-top:4px;font-weight:700;">Retrieve</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:3px;">
+            Semantic evidence
+        </div>
+    </div>
+
+    <div
+        style="
+            padding:13px;
+            border-radius:14px;
+            background:rgba(255,255,255,0.025);
+            border:1px solid var(--border);
+            text-align:center;
+        "
+    >
+        <div style="font-size:11px;color:var(--muted);">02</div>
+        <div style="margin-top:4px;font-weight:700;">Analyze</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:3px;">
+            Local AI reasoning
+        </div>
+    </div>
+
+    <div
+        style="
+            padding:13px;
+            border-radius:14px;
+            background:rgba(255,255,255,0.025);
+            border:1px solid var(--border);
+            text-align:center;
+        "
+    >
+        <div style="font-size:11px;color:var(--muted);">03</div>
+        <div style="margin-top:4px;font-weight:700;">Evidence</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:3px;">
+            Traceable sources
+        </div>
+    </div>
+</div>
+
+<div class="action-row">
+    <div id="status" class="status">
+        Ready to analyze repository evidence.
+    </div>
+
+    <button
+        id="askButton"
+        onclick="askQuestion()"
+    >
+        Ask Repository →
+    </button>
+</div>
+</div>
+
+<div class="panel answer-panel">
+
+                <div class="panel-title">
+                    <h2>AI-generated answer</h2>
+                    <span class="source-chip">GROUNDED</span>
+                </div>
+
+                <div
+                    id="answer"
+                    class="answer-box"
+                >
+                    Your evidence-based answer will appear here.
+                </div>
+
+            </div>
+
+        </div>
+
+        <aside class="panel evidence-panel">
+
+            <div class="panel-title">
+                <h2>Supporting evidence</h2>
+                <span
+                    id="evidenceCount"
+                    class="source-chip"
+                >
+                    0 SOURCES
+                </span>
+            </div>
+
+            <p class="panel-subtitle">
+                Trace every answer back to retrieved repository evidence.
+            </p>
+
+            <div
+                id="evidence"
+                class="evidence-list"
+            >
+                <div class="empty-state">
+                    No evidence retrieved yet.
+                    <br><br>
+                    Ask a repository question to begin.
+                </div>
+            </div>
+
+        </aside>
+
+    </section>
+
+    <footer>
+        RAG-Based Repository History Assistant ·
+        Evidence-Driven AI System for Understanding Code and Development History
+    </footer>
+
+</div>
+
+<script>
+
+async function askQuestion() {
+
+    const questionInput =
+        document.getElementById("question");
+
+    const askButton =
+        document.getElementById("askButton");
+
+    const status =
+        document.getElementById("status");
+
+    const answer =
+        document.getElementById("answer");
+
+    const evidence =
+        document.getElementById("evidence");
+
+    const evidenceCount =
+        document.getElementById("evidenceCount");
+
+    const question =
+        questionInput.value.trim();
+
+    if (!question) {
+
+        status.textContent =
+            "Please enter a repository question.";
+
+        return;
+    }
+
+    askButton.disabled = true;
+
+    status.innerHTML = `
+        <span class="loading">
+            <span class="spinner"></span>
+            Searching evidence and generating answer...
+        </span>
+    `;
+
+    answer.textContent =
+        "Analyzing repository history...";
+
+    evidence.innerHTML = `
+        <div class="empty-state">
+            Retrieving the most relevant repository evidence...
+        </div>
+    `;
+
+    evidenceCount.textContent =
+        "SEARCHING";
+
+    try {
+
+        const response = await fetch(
+            "/api/query",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    question: question
+                })
+            }
+        );
+
+        if (!response.ok) {
+
+            throw new Error(
+                `Request failed with status ${response.status}`
+            );
+        }
+
+        const data =
+            await response.json();
+
+        answer.textContent =
+            data.answer || "No answer returned.";
+
+        const items =
+            data.evidence || [];
+
+        evidenceCount.textContent =
+            `${items.length} SOURCES`;
+
+        if (!items.length) {
+
+            evidence.innerHTML = `
+                <div class="empty-state">
+                    No supporting evidence was returned.
+                </div>
+            `;
+
+        } else {
+
+            evidence.innerHTML = "";
+
+            items.forEach(item => {
+
+                const card =
+                    document.createElement("div");
+
+                card.className =
+                    "evidence-card";
+
+                card.addEventListener("click", event => {
+                    if (event.target.closest("a, summary, details")) {
+                        return;
+                    }
+                    card.classList.toggle("evidence-expanded");
+                });
+
+                const message =
+                    item.message || "Repository evidence";
+
+                card.innerHTML = `
+
+                    <div class="evidence-top">
+
+                        <span class="evidence-id">
+                            ${escapeHtml(item.id || "E")}
+                        </span>
+
+                        <span class="source-chip">
+                            ${escapeHtml(
+                                item.source_type || "unknown"
+                            )}
+                        </span>
+
+                    </div>
+
+                    <div class="evidence-title">
+                        ${escapeHtml(message)}
+                    </div>
+
+                    <div class="meta-grid">
+
+                        ${metaItem(
+                            "Repository",
+                            item.repository
+                        )}
+
+                        ${metaItem(
+                            "File",
+                            item.file_path
+                        )}
+
+                        ${metaItem(
+                            "Commit",
+                            item.commit_sha
+                        )}
+
+                        ${metaItem(
+                            "Author",
+                            item.author
+                        )}
+
+                        ${metaItem(
+                            "Date",
+                            item.date
+                        )}
+
+                        ${metaItem(
+                            "Similarity",
+                            formatDistance(item.distance)
+                        )}
+
+                    </div>
+
+                    <details class="evidence-details">
+    <summary>View retrieved evidence</summary>
+    <div class="evidence-full">
+        ${escapeHtml(item.text || "")}
+    </div>
+</details>
+
+                    ${
+                        item.github_url
+                            ? `
+                            <p class="evidence-text">
+                                <a
+                                    href="${escapeAttribute(
+                                        item.github_url
+                                    )}"
+                                    target="_blank"
+                                    style="color:#8fb4ff;"
+                                >
+                                    View source on GitHub →
+                                </a>
+                            </p>
+                            `
+                            : ""
+                    }
+
+                `;
+
+                evidence.appendChild(card);
+
+            });
+
+        }
+
+        status.textContent =
+            "Query completed successfully.";
+
+    } catch (error) {
+
+        answer.textContent =
+            "Unable to process the repository question.";
+
+        evidence.innerHTML = `
+            <div class="empty-state">
+                ${escapeHtml(error.message)}
+            </div>
+        `;
+
+        evidenceCount.textContent =
+            "ERROR";
+
+        status.textContent =
+            "Something went wrong while querying the repository.";
+    }
+
+    finally {
+
+        askButton.disabled = false;
+    }
+}
+
+
+function metaItem(label, value) {
+
+    return `
+        <div class="meta-item">
+
+            <div class="meta-key">
+                ${escapeHtml(label)}
+            </div>
+
+            <div class="meta-value">
+                ${escapeHtml(
+                    value || "-"
+                )}
+            </div>
+
+        </div>
+    `;
+}
+
+
+function formatDistance(value) {
+
+    if (
+        value === undefined ||
+        value === null ||
+        value === ""
+    ) {
+        return "-";
+    }
+
+    return Number(value).toFixed(4);
+}
+
+
+function escapeHtml(value) {
+
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
+
+function escapeAttribute(value) {
+
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+}
+
+</script>
+
+
+
+<section id="live-analytics" style="margin:40px 0;">
+  <h2>Live Repository Analytics</h2>
+
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0;">
+    <div class="analytics-card">
+      <div class="analytics-label">Queries This Session</div>
+      <div id="query-count" class="analytics-value">0</div>
+    </div>
+    <div class="analytics-card">
+      <div class="analytics-label">Average Latency</div>
+      <div id="avg-latency" class="analytics-value">0.00s</div>
+    </div>
+    <div class="analytics-card">
+      <div class="analytics-label">Evidence Retrieved</div>
+      <div id="evidence-total" class="analytics-value">0</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;">
+    <div class="analytics-panel">
+      <div class="analytics-title">Repository Commit Activity</div>
+      <canvas id="commit-chart" height="240"></canvas>
+    </div>
+
+    <div class="analytics-panel">
+      <div class="analytics-title">Query Response Latency</div>
+      <canvas id="latency-chart" height="240"></canvas>
+    </div>
+
+    <div class="analytics-panel">
+      <div class="analytics-title">Retrieval Relevance</div>
+      <canvas id="relevance-chart" height="240"></canvas>
+    </div>
+
+    <div class="analytics-panel">
+      <div class="analytics-title">Latest Retrieved Evidence</div>
+      <div id="latest-evidence-chart" style="min-height:240px;"></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="experimental-evaluation" class="panel">
+
+    <div class="evaluation-header">
+
+        <div>
+            <div class="panel-title">
+                <h2>Experimental Evaluation — Baseline vs RAG</h2>
+            </div>
+
+            <div class="evaluation-subtitle">
+                Quantitative evaluation using the same 20 repository questions
+                and controlled Llama 3.2 1B generation settings.
+            </div>
+        </div>
+
+        <span class="evaluation-badge">
+            20 QUESTIONS
+        </span>
+
+    </div>
+
+    <div id="evaluation-cards" class="evaluation-cards">
+
+        <div class="evaluation-card">
+            <div class="evaluation-card-label">Success Rate</div>
+            <div id="eval-success" class="evaluation-card-value">—</div>
+            <div class="evaluation-card-detail">Baseline → RAG</div>
+        </div>
+
+        <div class="evaluation-card">
+            <div class="evaluation-card-label">Average Latency</div>
+            <div id="eval-latency" class="evaluation-card-value">—</div>
+            <div class="evaluation-card-detail">Baseline → RAG</div>
+        </div>
+
+        <div class="evaluation-card">
+            <div class="evaluation-card-label">Keyword Coverage</div>
+            <div id="eval-keywords" class="evaluation-card-value">—</div>
+            <div class="evaluation-card-detail">Baseline → RAG</div>
+        </div>
+
+        <div class="evaluation-card">
+            <div class="evaluation-card-label">Source Hit Rate</div>
+            <div id="eval-source-hit" class="evaluation-card-value">—</div>
+            <div class="evaluation-card-detail">RAG expected-source hit</div>
+        </div>
+
+        <div class="evaluation-card">
+            <div class="evaluation-card-label">Evidence / Question</div>
+            <div id="eval-evidence" class="evaluation-card-value">—</div>
+            <div class="evaluation-card-detail">Top-K retrieved evidence</div>
+        </div>
+
+    </div>
+
+    <div class="evaluation-grid">
+
+        <div class="evaluation-table-panel">
+
+            <div class="panel-title">
+                <h3>Measured Comparison</h3>
+            </div>
+
+            <table class="evaluation-table">
+
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Baseline</th>
+                        <th>RAG</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Success Rate</td>
+                        <td id="eval-table-success-base" class="evaluation-baseline">—</td>
+                        <td id="eval-table-success-rag" class="evaluation-rag">—</td>
+                    </tr>
+
+                    <tr>
+                        <td>Average Latency</td>
+                        <td id="eval-table-latency-base" class="evaluation-baseline">—</td>
+                        <td id="eval-table-latency-rag" class="evaluation-rag">—</td>
+                    </tr>
+
+                    <tr>
+                        <td>Keyword Coverage</td>
+                        <td id="eval-table-keyword-base" class="evaluation-baseline">—</td>
+                        <td id="eval-table-keyword-rag" class="evaluation-rag">—</td>
+                    </tr>
+
+                    <tr>
+                        <td>Expected-Source Hit Rate</td>
+                        <td>—</td>
+                        <td id="eval-table-source-rag" class="evaluation-rag">—</td>
+                    </tr>
+
+                    <tr>
+                        <td>Evidence Retrieved / Question</td>
+                        <td>0</td>
+                        <td id="eval-table-evidence-rag" class="evaluation-rag">—</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="evaluation-finding-panel">
+
+            <div class="evaluation-finding-title">
+                Main Experimental Finding
+            </div>
+
+            <div id="evaluation-finding" class="evaluation-finding">
+                Loading evaluation results...
+            </div>
+
+            <div class="evaluation-note">
+                Keyword coverage is a lexical metric. It should not be
+                interpreted as a complete measure of answer quality or
+                repository grounding.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="repository-timeline" style="margin:40px 0;">
+  <div class="panel">
+    <div class="panel-title">
+      <h2>Repository Timeline</h2>
+      <span class="source-chip">LIVE GIT HISTORY</span>
+    </div>
+
+    <p class="panel-subtitle">
+      Recent repository changes retrieved directly from the Git history.
+    </p>
+
+    <div id="timeline-status">Loading repository history...</div>
+    <div id="timeline-list"></div>
+  </div>
+</section>
+
+<script>
+async function loadRepositoryTimeline() {
+  const status = document.getElementById("timeline-status");
+  const list = document.getElementById("timeline-list");
+
+  try {
+    const response = await fetch("/api/history");
+
+    if (!response.ok) {
+      throw new Error("History API request failed");
+    }
+
+    const data = await response.json();
+
+    status.innerHTML =
+      "<strong>Repository:</strong> " + data.repository +
+      " &nbsp; | &nbsp; <strong>Branch:</strong> " + data.branch;
+
+    list.innerHTML = "";
+
+    data.commits.slice(0, 8).forEach((commit) => {
+      const card = document.createElement("div");
+
+      card.style.cssText =
+        "margin-top:16px;padding:18px;border:1px solid rgba(255,255,255,.10);" +
+        "border-radius:14px;background:rgba(255,255,255,.03);";
+
+      card.innerHTML = `
+        <div style="font-size:18px;font-weight:600;margin-bottom:10px;">
+          ${commit.message || "No commit message"}
+        </div>
+
+        <div style="font-size:13px;line-height:1.8;opacity:.8;">
+          <strong>Author:</strong> ${commit.author || "-"}<br>
+          <strong>Date:</strong> ${commit.date || "-"}<br>
+          <strong>SHA:</strong> ${commit.short_sha || commit.sha || "-"}
+        </div>
+      `;
+
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    status.textContent = "Unable to load repository history.";
+    console.error(error);
+  }
+}
+
+loadRepositoryTimeline();
+</script>
+
+
+<style>
+.analytics-card,.analytics-panel{
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:18px;
+  padding:18px;
+  background:rgba(255,255,255,.03);
+  box-sizing:border-box;
+}
+.analytics-label,.analytics-title{font-weight:600}
+.analytics-label{font-size:13px;opacity:.72;margin-bottom:8px}
+.analytics-title{margin-bottom:14px;font-size:15px}
+.analytics-value{font-size:28px;font-weight:700}
+#latest-evidence-chart{display:flex;flex-direction:column;gap:10px}
+.evidence-bar-row{
+  display:grid;
+  grid-template-columns:45px 1fr 55px;
+  gap:10px;
+  align-items:center;
+  font-size:12px;
+}
+.evidence-bar-track{
+  height:10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  overflow:hidden;
+}
+.evidence-bar-fill{
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#61dafb,#7c5cff);
+}
+@media(max-width:900px){
+  #live-analytics > div:nth-of-type(2){grid-template-columns:1fr !important}
+}
+</style>
+
+
+<script>
+(function(){
+  const queryLatencies = [];
+  const relevanceHistory = [];
+  const evidenceCounts = [];
+  let commits = [];
+
+  const qCount = document.getElementById("query-count");
+  const avgLatency = document.getElementById("avg-latency");
+  const evidenceTotal = document.getElementById("evidence-total");
+
+  function canvasSetup(id){
+    const c = document.getElementById(id);
+    if(!c) return null;
+
+    const ratio = window.devicePixelRatio || 1;
+    const w = c.clientWidth || 500;
+    const h = c.clientHeight || 240;
+
+    c.width = w * ratio;
+    c.height = h * ratio;
+
+    const ctx = c.getContext("2d");
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    ctx.clearRect(0,0,w,h);
+
+    return {ctx,w,h};
+  }
+
+  function drawBarChart(id, items, suffix, color, xLabel, yLabel){
+    const s = canvasSetup(id);
+    if(!s) return;
+
+    const {ctx,w,h} = s;
+
+    if(!items.length){
+      ctx.fillStyle = "#ffffff";
+      ctx.globalAlpha = .55;
+      ctx.font = "13px sans-serif";
+      ctx.fillText("Waiting for live data...",20,35);
+      ctx.globalAlpha = 1;
+      return;
+    }
+
+    const padLeft = 78;
+    const padRight = 25;
+    const padTop = 25;
+    const padBottom = 65;
+
+    const chartWidth = w - padLeft - padRight;
+    const chartHeight = h - padTop - padBottom;
+
+    let maxValue = Math.max(...items.map(x => x.value), 1);
+
+    if(suffix === "%"){
+      maxValue = 100;
+    } else {
+      maxValue = Math.ceil(maxValue / 5) * 5;
+      if(maxValue < 10) maxValue = 10;
+    }
+
+    // Background grid
+    ctx.strokeStyle = "rgba(255,255,255,.12)";
+    ctx.fillStyle = "rgba(255,255,255,.65)";
+    ctx.lineWidth = 1;
+    ctx.font = "10px sans-serif";
+
+    for(let i = 0; i <= 5; i++){
+
+      const y =
+        padTop +
+        chartHeight -
+        (chartHeight * i / 5);
+
+      const value =
+        maxValue * i / 5;
+
+      ctx.beginPath();
+      ctx.moveTo(padLeft, y);
+      ctx.lineTo(w - padRight, y);
+      ctx.stroke();
+
+      const tick =
+        suffix === "%"
+          ? `${Math.round(value)}%`
+          : `${value.toFixed(0)}s`;
+
+      ctx.fillText(
+        tick,
+        8,
+        y + 3
+      );
+    }
+
+    // X and Y axes
+    ctx.strokeStyle = "rgba(255,255,255,.55)";
+    ctx.lineWidth = 1.5;
+
+    ctx.beginPath();
+    ctx.moveTo(padLeft, padTop);
+    ctx.lineTo(padLeft, h - padBottom);
+    ctx.lineTo(w - padRight, h - padBottom);
+    ctx.stroke();
+
+    const visible = items.slice(-8);
+    const gap = 14;
+
+    const barWidth = Math.max(
+      24,
+      (chartWidth - gap * (visible.length - 1)) /
+      visible.length
+    );
+
+    // Bars + X tick labels
+    visible.forEach((item, index) => {
+
+      const x =
+        padLeft +
+        index * (barWidth + gap);
+
+      const barHeight =
+        (item.value / maxValue) *
+        chartHeight;
+
+      const y =
+        padTop +
+        chartHeight -
+        barHeight;
+
+      ctx.fillStyle = color;
+
+      ctx.fillRect(
+        x,
+        y,
+        barWidth,
+        barHeight
+      );
+
+      // Value above bar
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "11px sans-serif";
+
+      const valueText =
+        suffix === "%"
+          ? `${item.value.toFixed(1)}%`
+          : `${item.value.toFixed(1)}s`;
+
+      ctx.fillText(
+        valueText,
+        x + barWidth / 2 - 12,
+        Math.max(14, y - 7)
+      );
+
+      // X-axis tick label
+      ctx.font = "11px sans-serif";
+      ctx.globalAlpha = .85;
+
+      ctx.fillText(
+        item.label,
+        x + barWidth / 2 - 8,
+        h - padBottom + 18
+      );
+
+      ctx.globalAlpha = 1;
+    });
+
+    // X-axis label
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "12px sans-serif";
+    ctx.globalAlpha = .85;
+
+    ctx.fillText(
+      xLabel,
+      padLeft + chartWidth / 2 - 45,
+      h - 10
+    );
+
+    // Y-axis label
+    ctx.save();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.globalAlpha = .85;
+    ctx.font = "12px sans-serif";
+    ctx.textAlign = "center";
+
+    ctx.translate(
+      18,
+      padTop + chartHeight / 2
+    );
+
+    ctx.rotate(-Math.PI / 2);
+
+    ctx.fillText(
+      yLabel,
+      0,
+      0
+    );
+
+    ctx.restore();
+
+    ctx.textAlign = "start";
+    ctx.globalAlpha = 1;
+  }
+
+  function drawCommitChart(){
+    const s = canvasSetup("commit-chart");
+    if(!s) return;
+
+    const {ctx,w,h} = s;
+
+    const counts = {};
+
+    commits.slice(0,8).reverse().forEach(commit => {
+      const date =
+        (commit.date || "").slice(0,10) ||
+        "Unknown";
+
+      counts[date] =
+        (counts[date] || 0) + 1;
+    });
+
+    const labels = Object.keys(counts);
+    const values = Object.values(counts);
+
+    if(!values.length){
+      ctx.fillStyle = "#ffffff";
+      ctx.globalAlpha = .55;
+      ctx.font = "13px sans-serif";
+      ctx.fillText(
+        "No commit history available.",
+        20,
+        35
+      );
+      ctx.globalAlpha = 1;
+      return;
+    }
+
+    const pad = 30;
+    const gap = 12;
+    const barWidth = Math.max(
+      22,
+      (w - pad*2 - gap*(values.length-1)) /
+      values.length
+    );
+
+    const max = Math.max(...values,1);
+    const chartHeight = h - 60;
+
+    values.forEach((value,index) => {
+
+      const x =
+        pad +
+        index*(barWidth+gap);
+
+      const barHeight =
+        (value/max)*chartHeight;
+
+      const y =
+        h-32-barHeight;
+
+      ctx.fillStyle = "#61dafb";
+
+      ctx.fillRect(
+        x,
+        y,
+        barWidth,
+        barHeight
+      );
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "11px sans-serif";
+
+      ctx.fillText(
+        String(value),
+        x + barWidth/2 - 3,
+        y - 6
+      );
+
+      ctx.save();
+
+      ctx.translate(
+        x + barWidth/2,
+        h - 10
+      );
+
+      ctx.rotate(-.45);
+
+      ctx.fillText(
+        labels[index].slice(5),
+        -12,
+        0
+      );
+
+      ctx.restore();
+    });
+  }
+
+  function renderEvidence(evidence){
+    const box =
+      document.getElementById(
+        "latest-evidence-chart"
+      );
+
+    if(!box) return;
+
+    box.innerHTML = "";
+
+    if(!evidence.length){
+      box.innerHTML =
+        '<div style="opacity:.55;font-size:13px;">Waiting for a repository query...</div>';
+
+      return;
+    }
+
+    evidence.slice(0,5).forEach((item,index) => {
+
+      const relevance =
+        Math.max(
+          0,
+          Math.min(
+            1,
+            1 - Number(item.distance || 0)
+          )
+        );
+
+      const row =
+        document.createElement("div");
+
+      row.className =
+        "evidence-bar-row";
+
+      row.innerHTML =
+        `<span>E${index+1}</span>` +
+        `<div class="evidence-bar-track">` +
+        `<div class="evidence-bar-fill" style="width:${(relevance*100).toFixed(1)}%"></div>` +
+        `</div>` +
+        `<span>${(relevance*100).toFixed(1)}%</span>`;
+
+      box.appendChild(row);
+    });
+  }
+
+  function updateStats(evidence){
+
+    qCount.textContent =
+      queryLatencies.length;
+
+    if(queryLatencies.length){
+
+      const average =
+        queryLatencies.reduce(
+          (a,b) => a+b,
+          0
+        ) / queryLatencies.length;
+
+      avgLatency.textContent =
+        average.toFixed(2) + "s";
+    }
+
+    evidenceTotal.textContent =
+      evidenceCounts.reduce(
+        (a,b) => a+b,
+        0
+      );
+
+    if(evidence.length){
+
+      const averageRelevance =
+        evidence
+          .map(item =>
+            Math.max(
+              0,
+              Math.min(
+                1,
+                1 - Number(item.distance || 0)
+              )
+            )
+          )
+          .reduce((a,b)=>a+b,0)
+          / evidence.length;
+
+      relevanceHistory.push(
+        averageRelevance * 100
+      );
+
+      if(relevanceHistory.length > 10){
+        relevanceHistory.shift();
+      }
+    }
+
+    drawBarChart(
+      "latency-chart",
+      queryLatencies.map((value,index)=>({
+        label:`Q${index+1}`,
+        value
+      })),
+      "s",
+      "#61dafb",
+      "Query Number",
+      "Latency (s)"
+    );
+
+    drawBarChart(
+      "relevance-chart",
+      relevanceHistory.map((value,index)=>({
+        label:`Q${index+1}`,
+        value
+      })),
+      "%",
+      "#7c5cff",
+      "Query Number",
+      "Relevance (%)"
+    );
+
+    renderEvidence(evidence);
+  }
+
+  async function loadCommits(){
+
+    try{
+
+      const response =
+        await fetch("/api/history");
+
+      const data =
+        await response.json();
+
+      commits =
+        data.commits || [];
+
+      drawCommitChart();
+
+    }catch(error){
+
+      console.error(
+        "Commit graph error:",
+        error
+      );
+    }
+  }
+
+  const originalFetch =
+    window.fetch;
+
+  window.fetch =
+    async function(...args){
+
+      const startedAt =
+        performance.now();
+
+      const response =
+        await originalFetch(...args);
+
+      try{
+
+        const url =
+          typeof args[0] === "string"
+            ? args[0]
+            : args[0].url;
+
+        if(
+          url &&
+          url.includes("/api/query")
+        ){
+
+          const cloned =
+            response.clone();
+
+          cloned.json().then(data => {
+
+            const elapsed =
+              (performance.now() -
+               startedAt) / 1000;
+
+            const latency =
+              typeof data.latency_seconds === "number" &&
+              data.latency_seconds > 0
+                ? data.latency_seconds
+                : elapsed;
+
+            queryLatencies.push(
+              latency
+            );
+
+            evidenceCounts.push(
+              (data.evidence || []).length
+            );
+
+            if(
+              queryLatencies.length > 10
+            ){
+              queryLatencies.shift();
+            }
+
+            if(
+              evidenceCounts.length > 10
+            ){
+              evidenceCounts.shift();
+            }
+
+            updateStats(
+              data.evidence || []
+            );
+
+          }).catch(()=>{});
+        }
+
+      }catch(error){
+
+        console.error(
+          "Analytics hook error:",
+          error
+        );
+      }
+
+      return response;
+    };
+
+  window.addEventListener(
+    "resize",
+    () => {
+
+      drawCommitChart();
+
+      drawBarChart(
+        "latency-chart",
+        queryLatencies.map(
+          (value,index)=>({
+            label:`Q${index+1}`,
+            value
+          })
+        ),
+        "s",
+        "#61dafb",
+        "Query Number",
+        "Latency (s)"
+      );
+
+      drawBarChart(
+        "relevance-chart",
+        relevanceHistory.map(
+          (value,index)=>({
+            label:`Q${index+1}`,
+            value
+          })
+        ),
+        "%",
+        "#7c5cff",
+        "Query Number",
+        "Relevance (%)"
+      );
+    }
+  );
+
+  loadCommits();
+  renderEvidence([]);
+})();
+</script>
+
+
+<script>
+async function loadExperimentalEvaluation() {
+
+    try {
+
+        const response = await fetch("/api/evaluation");
+
+        if (!response.ok) {
+            throw new Error("Evaluation API request failed");
+        }
+
+        const data = await response.json();
+
+        const baseline = data.baseline || {};
+        const rag = data.rag || {};
+        const comparison = data.comparison || {};
+
+        const successBase =
+            comparison.success_rate_percent?.baseline ??
+            baseline.success_rate_percent ??
+            0;
+
+        const successRag =
+            comparison.success_rate_percent?.rag ??
+            rag.success_rate_percent ??
+            0;
+
+        const latencyBase =
+            comparison.average_latency_seconds?.baseline ??
+            baseline.average_latency_seconds ??
+            0;
+
+        const latencyRag =
+            comparison.average_latency_seconds?.rag ??
+            rag.average_latency_seconds ??
+            0;
+
+        const keywordBase =
+            comparison.keyword_coverage_percent?.baseline ??
+            baseline.average_keyword_coverage_percent ??
+            0;
+
+        const keywordRag =
+            comparison.keyword_coverage_percent?.rag ??
+            0;
+
+        const sourceHit =
+            comparison.rag_expected_source_hit_rate_percent ??
+            rag.expected_source_hit_rate_percent ??
+            0;
+
+        const evidence =
+            comparison.rag_average_retrieved_evidence ??
+            rag.average_retrieved_evidence ??
+            0;
+
+        document.getElementById("eval-success").textContent =
+            `${successBase}% → ${successRag}%`;
+
+        document.getElementById("eval-latency").textContent =
+            `${latencyBase}s → ${latencyRag}s`;
+
+        document.getElementById("eval-keywords").textContent =
+            `${keywordBase}% → ${keywordRag}%`;
+
+        document.getElementById("eval-source-hit").textContent =
+            `${sourceHit}%`;
+
+        document.getElementById("eval-evidence").textContent =
+            `${evidence}`;
+
+        document.getElementById("eval-table-success-base").textContent =
+            `${successBase}%`;
+
+        document.getElementById("eval-table-success-rag").textContent =
+            `${successRag}%`;
+
+        document.getElementById("eval-table-latency-base").textContent =
+            `${latencyBase}s`;
+
+        document.getElementById("eval-table-latency-rag").textContent =
+            `${latencyRag}s`;
+
+        document.getElementById("eval-table-keyword-base").textContent =
+            `${keywordBase}%`;
+
+        document.getElementById("eval-table-keyword-rag").textContent =
+            `${keywordRag}%`;
+
+        document.getElementById("eval-table-source-rag").textContent =
+            `${sourceHit}%`;
+
+        document.getElementById("eval-table-evidence-rag").textContent =
+            `${evidence}`;
+
+        document.getElementById("evaluation-finding").innerHTML = `
+            The RAG system achieved
+            <strong>${successRag}%</strong> success across the
+            evaluation questions and retrieved the expected repository
+            source for <strong>${sourceHit}%</strong> of the questions.
+            <br><br>
+            The main trade-off is latency: average response time
+            increased from <strong>${latencyBase}s</strong> for the
+            baseline to <strong>${latencyRag}s</strong> for RAG.
+            <br><br>
+            This indicates stronger repository evidence retrieval and
+            traceability, but higher processing cost on the current
+            local hardware.
+        `;
+
+    } catch (error) {
+
+        console.error(
+            "Evaluation dashboard error:",
+            error
+        );
+
+        document.getElementById(
+            "evaluation-finding"
+        ).textContent =
+            "Unable to load stored evaluation metrics.";
+    }
+}
+
+loadExperimentalEvaluation();
+</script>
+
+</body>
+</html>

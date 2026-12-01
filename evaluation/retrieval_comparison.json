@@ -1,0 +1,1271 @@
+{
+  "experiment": "Semantic-only vs hybrid retrieval",
+  "top_k": 5,
+  "question_count": 20,
+  "semantic": {
+    "metrics": {
+      "total_questions": 20,
+      "successful_questions": 20,
+      "errors": 0,
+      "expected_source_hit_rate_percent": 90.0,
+      "average_keyword_coverage_percent": 98.75,
+      "average_latency_seconds": 0.1834,
+      "average_retrieved_evidence": 5
+    },
+    "questions": [
+      {
+        "id": "Q01",
+        "category": "Technology",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 1.2546,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": ".gitignore",
+            "source_type": "github_file"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q02",
+        "category": "Machine Learning",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.188,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q03",
+        "category": "AI Integration",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.2197,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q04",
+        "category": "Database",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1611,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": ".gitignore",
+            "source_type": "github_file"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q05",
+        "category": "Frontend",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.195,
+        "sources": [
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": ".gitignore",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q06",
+        "category": "Architecture",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1226,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q07",
+        "category": "Project Structure",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1756,
+        "sources": [
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": ".gitignore",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q08",
+        "category": "Model Evaluation",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1327,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q09",
+        "category": "Email Integration",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1191,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q10",
+        "category": "Backend",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1115,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q11",
+        "category": "Features",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.087,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q12",
+        "category": "Automation",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.0963,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": ".gitignore",
+            "source_type": "github_file"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q13",
+        "category": "Configuration",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.0856,
+        "sources": [
+          {
+            "file_path": ".gitignore",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "code"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q14",
+        "category": "Setup",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1468,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q15",
+        "category": "History",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1125,
+        "sources": [
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q16",
+        "category": "History",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1035,
+        "sources": [
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q17",
+        "category": "History",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.0929,
+        "sources": [
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q18",
+        "category": "Repository Intelligence",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1018,
+        "sources": [
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q19",
+        "category": "RAG",
+        "expected_source_hit": false,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 75.0,
+        "latency_seconds": 0.076,
+        "sources": [
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "code"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q20",
+        "category": "Failure Analysis",
+        "expected_source_hit": false,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.0859,
+        "sources": [
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          }
+        ],
+        "error": null
+      }
+    ]
+  },
+  "hybrid": {
+    "metrics": {
+      "total_questions": 20,
+      "successful_questions": 20,
+      "errors": 0,
+      "expected_source_hit_rate_percent": 90.0,
+      "average_keyword_coverage_percent": 97.5,
+      "average_latency_seconds": 0.1541,
+      "average_retrieved_evidence": 5
+    },
+    "questions": [
+      {
+        "id": "Q01",
+        "category": "Technology",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.467,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q02",
+        "category": "Machine Learning",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1323,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q03",
+        "category": "AI Integration",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1473,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q04",
+        "category": "Database",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1398,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": ".gitignore",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q05",
+        "category": "Frontend",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1208,
+        "sources": [
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": ".gitignore",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q06",
+        "category": "Architecture",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1474,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q07",
+        "category": "Project Structure",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1335,
+        "sources": [
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": ".gitignore",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q08",
+        "category": "Model Evaluation",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1202,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q09",
+        "category": "Email Integration",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1392,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q10",
+        "category": "Backend",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1287,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q11",
+        "category": "Features",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1057,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q12",
+        "category": "Automation",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1226,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": ".gitignore",
+            "source_type": "github_file"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q13",
+        "category": "Configuration",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.226,
+        "sources": [
+          {
+            "file_path": ".gitignore",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          },
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q14",
+        "category": "Setup",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1271,
+        "sources": [
+          {
+            "file_path": "README.md",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_repository"
+          },
+          {
+            "file_path": "requirements.txt",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": ".env.example",
+            "source_type": "github_file"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q15",
+        "category": "History",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1412,
+        "sources": [
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q16",
+        "category": "History",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1474,
+        "sources": [
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q17",
+        "category": "History",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1499,
+        "sources": [
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "github_commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q18",
+        "category": "Repository Intelligence",
+        "expected_source_hit": true,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 75.0,
+        "latency_seconds": 0.1229,
+        "sources": [
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q19",
+        "category": "RAG",
+        "expected_source_hit": false,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 75.0,
+        "latency_seconds": 0.1451,
+        "sources": [
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          }
+        ],
+        "error": null
+      },
+      {
+        "id": "Q20",
+        "category": "Failure Analysis",
+        "expected_source_hit": false,
+        "retrieved_count": 5,
+        "keyword_coverage_percent": 100.0,
+        "latency_seconds": 0.1177,
+        "sources": [
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          },
+          {
+            "file_path": "",
+            "source_type": "commit"
+          }
+        ],
+        "error": null
+      }
+    ]
+  }
+}

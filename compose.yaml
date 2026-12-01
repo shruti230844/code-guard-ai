@@ -1,0 +1,72 @@
+# Base stack: api + chromadb + redis. Use with compose.dev.yaml (Windows/local) or compose.prod.yaml (server).
+#   podman compose -f compose.yaml -f compose.dev.yaml up -d --build
+name: rha
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: ${API_IMAGE:-localhost/repository-history-assistant:local}
+    env_file: .env
+    environment:
+      CHROMA_MODE: http
+      CHROMA_HOST: chromadb
+      CHROMA_PORT: "8000"
+      REDIS_URL: redis://redis:6379/0
+      DATA_DIR: /app/data
+      REPO_CLONE_DIR: /app/data/repos
+    volumes:
+      - app_data:/app/data
+    depends_on:
+      chromadb:
+        condition: service_started
+      redis:
+        condition: service_healthy
+    networks: [backend]
+    restart: unless-stopped
+    stop_grace_period: 25s
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 1536M
+
+  chromadb:
+    image: docker.io/chromadb/chroma:1.5.9
+    environment:
+      IS_PERSISTENT: "TRUE"
+      ANONYMIZED_TELEMETRY: "FALSE"
+    volumes:
+      - chroma_data:/data
+    networks: [backend]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  redis:
+    image: docker.io/library/redis:7.4.2-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks: [backend]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 384M
+
+networks:
+  backend: {}
+
+volumes:
+  app_data: {}
+  chroma_data: {}
+  redis_data: {}

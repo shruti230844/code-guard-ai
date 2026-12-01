@@ -1,0 +1,17 @@
+.venv/
+**/__pycache__/
+*.pyc
+.git/
+.github/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+.env
+.env.*
+!.env.example
+data/
+android/
+docs/
+deploy/backups/
+*.log

@@ -1,0 +1,31 @@
+{
+  "test": "productivity pilot (objective 7): assistant vs GitHub search only",
+  "date": "2026-11-30",
+  "participant": "the author (n = 1); self-timed with a stopwatch; self-marked against evaluation/questions_v2_review.md",
+  "repository": "Rmehta26/AI-Email-Automation-System",
+  "tool": "live site https://repo-history-assistant.indiasouthcentral.cloudapp.azure.com (Gemini)",
+  "manual": "github.com only (code search, file browsing, commits), no AI tools",
+  "protocol": "evaluation/productivity_pilot.md",
+  "tasks": [
+    {"n": 1, "id": "C06", "method": "tool", "minutes": 2.0, "correct": "N", "note": "the tool produced an irrelevant answer"},
+    {"n": 2, "id": "C18", "method": "manual", "minutes": 2.5, "correct": "Y"},
+    {"n": 3, "id": "C23", "method": "tool", "minutes": 1.0, "correct": "Y"},
+    {"n": 4, "id": "C12", "method": "manual", "minutes": 3.0, "correct": "N", "note": "the manual answer did not answer the question asked"},
+    {"n": 5, "id": "B02", "method": "tool", "minutes": 1.0, "correct": "Y"},
+    {"n": 6, "id": "H04", "method": "manual", "minutes": 2.0, "correct": "Y"}
+  ],
+  "summary": {
+    "tool": {"tasks": 3, "mean_minutes": 1.33, "correct": "2 of 3"},
+    "manual": {"tasks": 3, "mean_minutes": 2.5, "correct": "2 of 3"},
+    "time_saved_percent": 46.7,
+    "computation": "1 - (4.0/3) / (7.5/3) = 1 - 1.333/2.5 = 0.467"
+  },
+  "finding": "preliminary: tool tasks took about 47% less time with the same number of correct answers (2 of 3 each)",
+  "limits": [
+    "one participant who built the repository and the questions",
+    "six tasks, and each method answered different tasks",
+    "self-timed and self-marked",
+    "the participant's written answers are not included in this file"
+  ],
+  "raw_answers": "not yet provided - paste the six written answers into evaluation/productivity_pilot.md"
+}

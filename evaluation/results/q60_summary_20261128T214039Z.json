@@ -1,0 +1,65 @@
+{
+  "created_at": "20261128T214039Z",
+  "model": "generativelanguage.googleapis.com/gemini-3.5-flash-lite",
+  "question_set": "v2 (evaluation/questions_v2.json, 60 author-verified questions)",
+  "machine": "Windows 11 Home laptop, local .venv; Gemini via Google's OpenAI-compatible endpoint",
+  "settings": "fallback off, --delay 6, --retries 2, --abort-on-rate-limit; all 3 runs complete",
+  "sources": [
+    "eval_v2_20261128T212400Z.json",
+    "eval_v2_20261128T213143Z.json",
+    "eval_v2_20261128T213913Z.json"
+  ],
+  "retries_used": 0,
+  "answers": 180,
+  "by_category": {
+    "Code": {
+      "answers": 99,
+      "expected_source_hit_percent": 96.97,
+      "citation_valid_percent": 98.99,
+      "insufficient_percent": 19.19,
+      "keyword_coverage_mean_percent": 87.21
+    },
+    "History": {
+      "answers": 33,
+      "expected_source_hit_percent": 90.91,
+      "citation_valid_percent": 100.0,
+      "insufficient_percent": 54.55,
+      "keyword_coverage_mean_percent": 59.09
+    },
+    "Bug": {
+      "answers": 48,
+      "expected_source_hit_percent": 93.75,
+      "citation_valid_percent": 100.0,
+      "insufficient_percent": 62.5,
+      "keyword_coverage_mean_percent": 62.5
+    }
+  },
+  "insufficient_all_3_runs": [
+    "B04",
+    "B05",
+    "B07",
+    "B10",
+    "B11",
+    "B12",
+    "B13",
+    "B15",
+    "B16",
+    "C04",
+    "C07",
+    "C17",
+    "C19",
+    "C30",
+    "H03",
+    "H05",
+    "H06",
+    "H08",
+    "H09",
+    "H10"
+  ],
+  "insufficient_1_or_2_runs": [
+    "B06",
+    "B08",
+    "C08",
+    "C22"
+  ]
+}

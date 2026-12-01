@@ -1,0 +1,1104 @@
+[
+  {
+    "id": "C01",
+    "category": "Code",
+    "question": "How is the spam classifier trained in model/train.py: which vectorizer and classifier are used, and with which settings?",
+    "expected_sources": [
+      "model/train.py"
+    ],
+    "expected_keywords": [
+      "TfidfVectorizer",
+      "MultinomialNB",
+      "0.1"
+    ],
+    "evaluation_target": "Code understanding",
+    "reference_answer": "TfidfVectorizer(stop_words='english', ngram_range=(1, 2), sublinear_tf=True, max_features=5000) followed by MultinomialNB(alpha=0.1).",
+    "evidence": "model/train.py:37-50",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C02",
+    "category": "Code",
+    "question": "What train/test split does train_and_save use, and is the model refit afterwards?",
+    "expected_sources": [
+      "model/train.py"
+    ],
+    "expected_keywords": [
+      "0.25",
+      "42",
+      "full"
+    ],
+    "evaluation_target": "Code understanding",
+    "reference_answer": "train_test_split(test_size=0.25, random_state=42, stratify=y); after evaluation the vectorizer and classifier are refit on the full dataset before saving.",
+    "evidence": "model/train.py:32-34, 68-70",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C03",
+    "category": "Code",
+    "question": "Which artifacts does model/train.py save, and where?",
+    "expected_sources": [
+      "model/train.py"
+    ],
+    "expected_keywords": [
+      "model.pkl",
+      "vectorizer.pkl",
+      "model_metrics.json"
+    ],
+    "evaluation_target": "Code understanding",
+    "reference_answer": "joblib saves model.pkl and vectorizer.pkl in the model/ folder, and the metrics are written as JSON to model/model_metrics.json.",
+    "evidence": "model/train.py:11-14, 73-92",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C04",
+    "category": "Code",
+    "question": "How many samples was the saved spam model trained on, and how many were spam and ham?",
+    "expected_sources": [
+      "model/model_metrics.json"
+    ],
+    "expected_keywords": [
+      "80",
+      "40"
+    ],
+    "evaluation_target": "Fact lookup in data files",
+    "reference_answer": "80 samples: 40 spam and 40 ham (vocabulary size 1473).",
+    "evidence": "model/model_metrics.json",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C05",
+    "category": "Code",
+    "question": "What does the confusion matrix in model_metrics.json show?",
+    "expected_sources": [
+      "model/model_metrics.json"
+    ],
+    "expected_keywords": [
+      "confusion",
+      "10",
+      "9"
+    ],
+    "evaluation_target": "Fact lookup in data files",
+    "reference_answer": "[[10, 0], [1, 9]] on the 20-email test set: all 10 ham correct, 9 of 10 spam caught, 1 spam missed, no ham flagged as spam.",
+    "evidence": "model/model_metrics.json",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C06",
+    "category": "Code",
+    "question": "How does the /predict endpoint decide whether an email is spam and what confidence it returns?",
+    "expected_sources": [
+      "backend/main.py"
+    ],
+    "expected_keywords": [
+      "predict_proba",
+      "0.5"
+    ],
+    "evaluation_target": "Code understanding",
+    "reference_answer": "It vectorizes subject + text, calls predict and predict_proba; is_spam if the prediction is 'spam' or the spam probability is >= 0.5. Confidence is the spam probability for spam and 1 - spam probability otherwise.",
+    "evidence": "backend/main.py:251-277",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C07",
+    "category": "Code",
+    "question": "What are the 'indicators' returned by /predict and how are they computed?",
+    "expected_sources": [
+      "backend/main.py"
+    ],
+    "expected_keywords": [
+      "keyword",
+      "winner"
+    ],
+    "evaluation_target": "Code understanding",
+    "reference_answer": "extract_indicators returns every entry of the SPAM_KEYWORDS list (winner, gift card, claim, prize, suspended, urgent, ...) that appears as a substring in the lowercased text.",
+    "evidence": "backend/main.py:149-158",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C08",
+    "category": "Code",
+    "question": "What does /categorize do when Gemini is unavailable or returns invalid JSON?",
+    "expected_sources": [
+      "backend/main.py"
+    ],
+    "expected_keywords": [
+      "fallback",
+      "rule"
+    ],
+    "evaluation_target": "Error handling",
+    "reference_answer": "It strips markdown fences and parses JSON; on any exception (or with no Gemini model) it uses the rule-based fallback_categorize keyword rules.",
+    "evidence": "backend/main.py:279-314, 160-196",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C09",
+    "category": "Code",
+    "question": "Which categories, urgency levels and sentiments can /categorize return?",
+    "expected_sources": [
+      "backend/main.py"
+    ],
+    "expected_keywords": [
+      "Work",
+      "Promotions",
+      "Finance",
+      "Support",
+      "High"
+    ],
+    "evaluation_target": "Code understanding",
+    "reference_answer": "Category: Work, Personal, Promotions, Finance, Support. Urgency: High, Medium, Low. Sentiment: Positive, Neutral, Negative.",
+    "evidence": "backend/main.py:286-288, 163-189",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C10",
+    "category": "Code",
+    "question": "How does /reply build its Gemini prompt, and what is returned if Gemini fails?",
+    "expected_sources": [
+      "backend/main.py"
+    ],
+    "expected_keywords": [
+      "tone",
+      "fallback_reply"
+    ],
+    "evaluation_target": "Code understanding",
+    "reference_answer": "The prompt includes the tone, optional custom instructions, sender, subject and email content. On failure it returns fallback_reply(text, tone), a template chosen by tone and keywords.",
+    "evidence": "backend/main.py:316-342",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C11",
+    "category": "Code",
+    "question": "Which reply tones does fallback_reply handle?",
+    "expected_sources": [
+      "backend/main.py"
+    ],
+    "expected_keywords": [
+      "casual",
+      "concise",
+      "polite decline"
+    ],
+    "evaluation_target": "Code understanding",
+    "reference_answer": "Casual, Concise and Polite Decline, with Professional as the default; there are special templates for meeting emails and for invoice/receipt emails.",
+    "evidence": "backend/main.py:198-218",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C12",
+    "category": "Code",
+    "question": "How does /extract-actions find action items and deadlines without Gemini?",
+    "expected_sources": [
+      "backend/main.py"
+    ],
+    "expected_keywords": [
+      "please",
+      "deadline",
+      "meet"
+    ],
+    "evaluation_target": "Code understanding",
+    "reference_answer": "It splits sentences; a sentence longer than 10 characters with please/could you/need to/action/review/approve/submit is an action item; sentences with time words (by, before, due, deadline, am, pm, today, ...) are deadlines; meeting_requested if 'meet' or 'schedule' appears. Returns at most 3 actions and 2 deadlines.",
+    "evidence": "backend/main.py:371-388",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C13",
+    "category": "Code",
+    "question": "Which Gemini model names does get_genai_model try, and in what order?",
+    "expected_sources": [
+      "backend/main.py"
+    ],
+    "expected_keywords": [
+      "gemini-3.6-flash",
+      "gemini-pro"
+    ],
+    "evaluation_target": "Fact lookup in code",
+    "reference_answer": "gemini-3.6-flash, gemini-3.0-flash, gemini-2.0-flash, gemini-1.5-flash, gemini-pro (and gemini-pro again as the final fallback).",
+    "evidence": "backend/main.py:86-94",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C14",
+    "category": "Code",
+    "question": "How does backend/main.py load the Gemini API key?",
+    "expected_sources": [
+      "backend/main.py"
+    ],
+    "expected_keywords": [
+      ".env",
+      "GEMINI_API_KEY"
+    ],
+    "evaluation_target": "Configuration",
+    "reference_answer": "At import it reads the project's .env file, takes the line starting with GEMINI_API_KEY=, strips quotes and sets os.environ['GEMINI_API_KEY'].",
+    "evidence": "backend/main.py:69-77",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C15",
+    "category": "Code",
+    "question": "What does the backend's /health endpoint report?",
+    "expected_sources": [
+      "backend/main.py"
+    ],
+    "expected_keywords": [
+      "model_loaded",
+      "gemini_connected"
+    ],
+    "evaluation_target": "Code understanding",
+    "reference_answer": "status 'healthy', a timestamp, model_loaded, gemini_connected and the database name 'SQLite (email_assistant.db)'.",
+    "evidence": "backend/main.py:222-230",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C16",
+    "category": "Code",
+    "question": "What does POST /retrain do?",
+    "expected_sources": [
+      "backend/main.py"
+    ],
+    "expected_keywords": [
+      "train_and_save",
+      "load_ml_models"
+    ],
+    "evaluation_target": "Code understanding",
+    "reference_answer": "It calls model.train.train_and_save(), reloads the models with load_ml_models(), logs the event and returns the metrics; on error it logs and returns HTTP 500.",
+    "evidence": "backend/main.py:239-249",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C17",
+    "category": "Code",
+    "question": "Which email-management REST endpoints does the FastAPI backend expose?",
+    "expected_sources": [
+      "backend/main.py"
+    ],
+    "expected_keywords": [
+      "/emails",
+      "/stats",
+      "DELETE"
+    ],
+    "evaluation_target": "API surface",
+    "reference_answer": "GET /emails (limit 1-200, is_spam, category, search), GET /emails/{id}, PATCH /emails/{id}, DELETE /emails/{id} and GET /stats.",
+    "evidence": "backend/main.py:390-422",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C18",
+    "category": "Code",
+    "question": "What columns does the emails table have?",
+    "expected_sources": [
+      "backend/database.py"
+    ],
+    "expected_keywords": [
+      "spam_confidence",
+      "action_items",
+      "created_at"
+    ],
+    "evaluation_target": "Data model",
+    "reference_answer": "id, sender, subject, body, is_spam, spam_confidence, category, urgency, sentiment, action_items, reply, status, source, created_at.",
+    "evidence": "backend/database.py:22-39",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C19",
+    "category": "Code",
+    "question": "How are action items stored in SQLite and read back?",
+    "expected_sources": [
+      "backend/database.py"
+    ],
+    "expected_keywords": [
+      "JSON",
+      "action_items"
+    ],
+    "evaluation_target": "Data model",
+    "reference_answer": "insert_email stores them as a JSON string (json.dumps for lists, '[]' if empty); get_emails/get_email_by_id parse them with json.loads and fall back to [] on any error.",
+    "evidence": "backend/database.py:72-76, 140-143",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C20",
+    "category": "Code",
+    "question": "What filters does get_emails support, and how is search implemented?",
+    "expected_sources": [
+      "backend/database.py"
+    ],
+    "expected_keywords": [
+      "LIKE",
+      "category",
+      "is_spam"
+    ],
+    "evaluation_target": "Code understanding",
+    "reference_answer": "is_spam, category (ignored when 'All') and search, which uses LIKE '%term%' on subject, body and sender; results are ordered by id DESC with a LIMIT.",
+    "evidence": "backend/database.py:104-147",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C21",
+    "category": "Code",
+    "question": "What statistics does get_analytics_stats return for the dashboard?",
+    "expected_sources": [
+      "backend/database.py"
+    ],
+    "expected_keywords": [
+      "spam_percentage",
+      "replies_count"
+    ],
+    "evaluation_target": "Code understanding",
+    "reference_answer": "total_emails, spam_count, ham_count, spam_percentage, replies_count (non-spam with a reply), categories, urgencies (non-spam only) and statuses.",
+    "evidence": "backend/database.py:195-239",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C22",
+    "category": "Code",
+    "question": "Where is the SQLite database file stored and what is it called?",
+    "expected_sources": [
+      "backend/database.py"
+    ],
+    "expected_keywords": [
+      "email_assistant.db"
+    ],
+    "evaluation_target": "Fact lookup in code",
+    "reference_answer": "email_assistant.db in the project root (BASE_DIR).",
+    "evidence": "backend/database.py:7-8",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C23",
+    "category": "Code",
+    "question": "How does the auto processor choose between real IMAP email and mock mode?",
+    "expected_sources": [
+      "backend/auto_processor.py"
+    ],
+    "expected_keywords": [
+      "IMAP_USER",
+      "mock",
+      "65"
+    ],
+    "evaluation_target": "Control flow",
+    "reference_answer": "fetch_imap_emails returns None when IMAP_USER or IMAP_PASS is missing (or on any IMAP error); the worker then runs mock mode, processing a random SIMULATED_EMAILS entry with a 65% chance per cycle (random() > 0.35).",
+    "evidence": "backend/auto_processor.py:125-133, 351-368",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C24",
+    "category": "Code",
+    "question": "What steps does process_email_item run for each incoming email?",
+    "expected_sources": [
+      "backend/auto_processor.py"
+    ],
+    "expected_keywords": [
+      "predict",
+      "categorize",
+      "reply",
+      "Drafted"
+    ],
+    "evaluation_target": "Control flow",
+    "reference_answer": "1) /predict spam check; if spam, store it as 'Moved to Spam' and stop. Otherwise 2) /categorize, 3) /extract-actions, 4) /reply with a Professional tone, then store it with status 'Drafted', log the event and update automation_logs.json.",
+    "evidence": "backend/auto_processor.py:194-336",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C25",
+    "category": "Code",
+    "question": "How many unread IMAP emails are fetched per cycle, and how is the email body extracted?",
+    "expected_sources": [
+      "backend/auto_processor.py"
+    ],
+    "expected_keywords": [
+      "5",
+      "text/plain"
+    ],
+    "evaluation_target": "Code understanding",
+    "reference_answer": "Up to 5 UNSEEN emails per cycle; the body prefers a non-attachment text/plain part and otherwise strips HTML tags from text/html with a regex.",
+    "evidence": "backend/auto_processor.py:142-166, 100-123",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C26",
+    "category": "Code",
+    "question": "What is automation_logs.json used for?",
+    "expected_sources": [
+      "backend/auto_processor.py"
+    ],
+    "expected_keywords": [
+      "automation_logs.json",
+      "50"
+    ],
+    "evaluation_target": "Code understanding",
+    "reference_answer": "A legacy log kept for backwards compatibility: sync_legacy_json inserts each processed email at the front and keeps the newest 50 records.",
+    "evidence": "backend/auto_processor.py:31, 176-192",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C27",
+    "category": "Code",
+    "question": "What tabs does the Streamlit dashboard have?",
+    "expected_sources": [
+      "frontend/app.py"
+    ],
+    "expected_keywords": [
+      "Live Inbox",
+      "Manual Email",
+      "Model Health"
+    ],
+    "evaluation_target": "UI structure",
+    "reference_answer": "Real-Time Live Inbox, Manual Email Studio (Manual Email Testing Studio) and Model Health & Settings.",
+    "evidence": "frontend/app.py:123-127",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C28",
+    "category": "Code",
+    "question": "What can a user do with a drafted (non-spam) email in the Live Inbox tab?",
+    "expected_sources": [
+      "frontend/app.py"
+    ],
+    "expected_keywords": [
+      "Approve",
+      "Save Draft",
+      "Delete"
+    ],
+    "evaluation_target": "UI behaviour",
+    "reference_answer": "Edit the reply, then Approve & Mark Sent (status 'Sent'), Save Draft Edits (status 'Drafted') or Delete Record. Spam emails only get 'Delete Spam Record'.",
+    "evidence": "frontend/app.py:229-257",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C29",
+    "category": "Code",
+    "question": "Which demo templates does the Manual Email Studio offer?",
+    "expected_sources": [
+      "frontend/app.py"
+    ],
+    "expected_keywords": [
+      "Phishing",
+      "Invoice",
+      "Promotional"
+    ],
+    "evaluation_target": "UI content",
+    "reference_answer": "Custom, Phishing Attempt, Work Meeting Request, Invoice / Billing and Promotional Offer.",
+    "evidence": "frontend/app.py:265-287",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C30",
+    "category": "Code",
+    "question": "Which Python packages does the project depend on?",
+    "expected_sources": [
+      "requirements.txt"
+    ],
+    "expected_keywords": [
+      "fastapi",
+      "streamlit",
+      "scikit-learn",
+      "google-generativeai"
+    ],
+    "evaluation_target": "Dependencies",
+    "reference_answer": "fastapi, uvicorn, scikit-learn, streamlit, pandas, joblib, requests, google-generativeai, pydantic (none are version-pinned).",
+    "evidence": "requirements.txt",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C31",
+    "category": "Code",
+    "question": "Which environment variables does .env.example define?",
+    "expected_sources": [
+      ".env.example"
+    ],
+    "expected_keywords": [
+      "GEMINI_API_KEY",
+      "IMAP_USER",
+      "SMTP"
+    ],
+    "evaluation_target": "Configuration",
+    "reference_answer": "GEMINI_API_KEY, API_URL, IMAP_SERVER, IMAP_PORT, IMAP_USER, IMAP_PASS, SMTP_SERVER, SMTP_PORT, SMTP_USER, SMTP_PASS.",
+    "evidence": ".env.example",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C32",
+    "category": "Code",
+    "question": "How do you run the three components of the system?",
+    "expected_sources": [
+      "README.md"
+    ],
+    "expected_keywords": [
+      "uvicorn",
+      "streamlit run",
+      "auto_processor.py"
+    ],
+    "evaluation_target": "Setup",
+    "reference_answer": "Backend: python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000; processor: python backend/auto_processor.py; dashboard: streamlit run frontend/app.py.",
+    "evidence": "README.md:87-105",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "C33",
+    "category": "Code",
+    "question": "What happens if /predict is called while the model files are missing?",
+    "expected_sources": [
+      "backend/main.py"
+    ],
+    "expected_keywords": [
+      "503",
+      "load_ml_models"
+    ],
+    "evaluation_target": "Error handling",
+    "reference_answer": "It tries load_ml_models() again; if that fails it raises HTTP 503 'ML model is not loaded.'",
+    "evidence": "backend/main.py:253-256, 52-65",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "H01",
+    "category": "History",
+    "question": "Which commit first added the project's source code, and who authored it?",
+    "expected_sources": [
+      "git history"
+    ],
+    "expected_keywords": [
+      "bd38f8e",
+      "Initial commit"
+    ],
+    "evaluation_target": "Commit retrieval",
+    "reference_answer": "bd38f8e 'Initial commit - AI Email Automation System' by 'Rashmi', 2026-08-24 01:15 +05:30: 12 files, 1800 insertions.",
+    "evidence": "git log bd38f8e",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "H02",
+    "category": "History",
+    "question": "Which files were added in the initial commit?",
+    "expected_sources": [
+      "git history"
+    ],
+    "expected_keywords": [
+      "backend/main.py",
+      "model/train.py",
+      "dataset.csv"
+    ],
+    "evaluation_target": "Commit contents",
+    "reference_answer": ".env.example, .gitignore, backend/auto_processor.py, backend/database.py, backend/main.py, frontend/app.py, model/dataset.csv, model/model.pkl, model/model_metrics.json, model/train.py, model/vectorizer.pkl, requirements.txt.",
+    "evidence": "git show --stat bd38f8e",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "H03",
+    "category": "History",
+    "question": "When was the README added, and in which commit?",
+    "expected_sources": [
+      "git history"
+    ],
+    "expected_keywords": [
+      "3a67c1c",
+      "README"
+    ],
+    "evaluation_target": "Commit retrieval",
+    "reference_answer": "3a67c1c 'Create README.md for AI Email Automation System', 2026-08-24 01:35 +05:30, adding 112 lines.",
+    "evidence": "git log 3a67c1c",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "H04",
+    "category": "History",
+    "question": "What did the most recent commit change, and why?",
+    "expected_sources": [
+      "git history"
+    ],
+    "expected_keywords": [
+      "af384b8",
+      "webhook"
+    ],
+    "evaluation_target": "Change rationale",
+    "reference_answer": "af384b8 (2026-11-28) added a 2-line 'Webhook test' section to README.md to test incremental indexing (marker blue-heron-42).",
+    "evidence": "git show af384b8",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "H05",
+    "category": "History",
+    "question": "How many commits does the repository have, and in what order were they made?",
+    "expected_sources": [
+      "git history"
+    ],
+    "expected_keywords": [
+      "bd38f8e",
+      "3a67c1c",
+      "af384b8"
+    ],
+    "evaluation_target": "History overview",
+    "reference_answer": "Three: bd38f8e (initial code), then 3a67c1c (README), then af384b8 (webhook test section).",
+    "evidence": "git log",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "H06",
+    "category": "History",
+    "question": "Has backend/main.py changed since it was first committed?",
+    "expected_sources": [
+      "git history"
+    ],
+    "expected_keywords": [
+      "bd38f8e"
+    ],
+    "evaluation_target": "File history",
+    "reference_answer": "No. It was added in bd38f8e and no later commit touches it.",
+    "evidence": "git log -- backend/main.py",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "H07",
+    "category": "History",
+    "question": "Which commit introduced the SPAM_KEYWORDS list in the backend?",
+    "expected_sources": [
+      "git history"
+    ],
+    "expected_keywords": [
+      "bd38f8e"
+    ],
+    "evaluation_target": "Code origin (blame)",
+    "reference_answer": "bd38f8e, the initial commit; backend/main.py has not changed since.",
+    "evidence": "git log -- backend/main.py",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "H08",
+    "category": "History",
+    "question": "How much time passed between the initial commit and the README commit?",
+    "expected_sources": [
+      "git history"
+    ],
+    "expected_keywords": [
+      "20"
+    ],
+    "evaluation_target": "Commit dates",
+    "reference_answer": "About 20 minutes (01:15:00 to 01:35:24 on 2026-08-24, +05:30).",
+    "evidence": "git log --format=%aI",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "H09",
+    "category": "History",
+    "question": "Which file is the only one changed after the initial import?",
+    "expected_sources": [
+      "git history"
+    ],
+    "expected_keywords": [
+      "README.md"
+    ],
+    "evaluation_target": "File history",
+    "reference_answer": "README.md (created in 3a67c1c and extended in af384b8).",
+    "evidence": "git log --stat",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "H10",
+    "category": "History",
+    "question": "According to the repository, when was the spam model last trained?",
+    "expected_sources": [
+      "model/model_metrics.json"
+    ],
+    "expected_keywords": [
+      "2026-08-23"
+    ],
+    "evaluation_target": "Fact lookup",
+    "reference_answer": "trained_at '2026-08-23 15:46:43', recorded in model_metrics.json, which was committed in bd38f8e.",
+    "evidence": "model/model_metrics.json",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "H11",
+    "category": "History",
+    "question": "Which author names appear in the commit history?",
+    "expected_sources": [
+      "git history"
+    ],
+    "expected_keywords": [
+      "Rashmi Mehta"
+    ],
+    "evaluation_target": "Commit metadata",
+    "reference_answer": "'Rashmi' (bd38f8e) and 'Rashmi Mehta' (3a67c1c, af384b8).",
+    "evidence": "git log --format=%an",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "B01",
+    "category": "Bug",
+    "question": "The comment in train_and_save says the data is split 80% train / 20% test. Is that what the code does?",
+    "expected_sources": [
+      "model/train.py"
+    ],
+    "expected_keywords": [
+      "0.25",
+      "25"
+    ],
+    "evaluation_target": "Comment/code mismatch",
+    "reference_answer": "No. The code uses test_size=0.25 (75/25). The confusion matrix has 20 test emails, which is 25% of 80. The comment is wrong; it dates from bd38f8e.",
+    "evidence": "model/train.py:31-33; model/model_metrics.json",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "B02",
+    "category": "Bug",
+    "question": "What happens to an email's status if a client sends PATCH /emails/{id} with only a new reply and no status?",
+    "expected_sources": [
+      "backend/main.py",
+      "backend/database.py"
+    ],
+    "expected_keywords": [
+      "status",
+      "update_email_status"
+    ],
+    "evaluation_target": "Data-corruption bug",
+    "reference_answer": "patch_email passes req.status=None to update_email_status, which runs 'UPDATE emails SET status = ?, reply = ?' with status None, so the status becomes NULL.",
+    "evidence": "backend/main.py:406-411; backend/database.py:166-174",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "B03",
+    "category": "Bug",
+    "question": "Does get_genai_model really fall back to another Gemini model when the first one is unavailable?",
+    "expected_sources": [
+      "backend/main.py"
+    ],
+    "expected_keywords": [
+      "gemini-3.6-flash",
+      "GenerativeModel"
+    ],
+    "evaluation_target": "Ineffective fallback",
+    "reference_answer": "No. genai.GenerativeModel(name) only creates a client object and the 'quick dry-run' comment has no test, so it always returns gemini-3.6-flash. An unavailable model fails later in generate_content, and each endpoint then uses its rule-based fallback.",
+    "evidence": "backend/main.py:80-97",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "B04",
+    "category": "Bug",
+    "question": "Why can the rule-based categorizer put an email about the office, a price or approving something in the wrong category?",
+    "expected_sources": [
+      "backend/main.py"
+    ],
+    "expected_keywords": [
+      "off",
+      "Promotions"
+    ],
+    "evaluation_target": "Logic bug",
+    "reference_answer": "fallback_categorize uses plain substring checks: 'off' matches office/offer and Promotions is checked first; 'pr' matches price/prize/approve, giving Work; 'tax' matches syntax, giving Finance.",
+    "evidence": "backend/main.py:160-173",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "B05",
+    "category": "Bug",
+    "question": "Why can processed emails end up as 'Personal' with an empty or generic reply when Gemini is slow?",
+    "expected_sources": [
+      "backend/auto_processor.py"
+    ],
+    "expected_keywords": [
+      "timeout",
+      "2"
+    ],
+    "evaluation_target": "Timeout bug",
+    "reference_answer": "The processor calls /categorize, /extract-actions and /reply with timeout=2 s; slower Gemini calls raise timeouts, so the defaults remain (Personal/Medium/Neutral, no actions, a generic reply). A non-200 /reply leaves the reply as ''.",
+    "evidence": "backend/auto_processor.py:259-304",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "B06",
+    "category": "Bug",
+    "question": "What is wrong with the offline spam fallback in process_email_item?",
+    "expected_sources": [
+      "backend/auto_processor.py"
+    ],
+    "expected_keywords": [
+      "load_data",
+      "import"
+    ],
+    "evaluation_target": "Error-path bug",
+    "reference_answer": "Inside the except block it imports model.train.load_data, which is never used and pulls in pandas/scikit-learn; if that import fails, the exception escapes the handler. The fallback itself is a 6-keyword check with a fixed confidence of 0.85/0.80.",
+    "evidence": "backend/auto_processor.py:216-221",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "B07",
+    "category": "Bug",
+    "question": "In the Manual Email Studio, does 'Save This Analysis to Inbox History' actually save the email?",
+    "expected_sources": [
+      "frontend/app.py"
+    ],
+    "expected_keywords": [
+      "button",
+      "rerun"
+    ],
+    "evaluation_target": "UI state bug",
+    "reference_answer": "No. The save button is nested inside the 'Analyze Email' button's block; clicking it triggers a Streamlit rerun in which the outer button is False, so insert_email never runs.",
+    "evidence": "frontend/app.py:309, 403-419",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "B08",
+    "category": "Bug",
+    "question": "Does 'Approve & Mark Sent' actually send the reply by email?",
+    "expected_sources": [
+      "frontend/app.py",
+      "backend/auto_processor.py"
+    ],
+    "expected_keywords": [
+      "SMTP",
+      "Sent"
+    ],
+    "evaluation_target": "Missing feature",
+    "reference_answer": "No. It only calls update_email_status(e_id, 'Sent', reply). SMTP settings exist in .env.example and smtplib/MIMEText are imported in auto_processor.py, but nothing sends mail.",
+    "evidence": "frontend/app.py:241-244; backend/auto_processor.py:7, 11-12",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "B09",
+    "category": "Bug",
+    "question": "Is the FastAPI backend's CORS and access configuration safe?",
+    "expected_sources": [
+      "backend/main.py"
+    ],
+    "expected_keywords": [
+      "allow_origins",
+      "allow_credentials"
+    ],
+    "evaluation_target": "Security issue",
+    "reference_answer": "No. allow_origins=['*'] with allow_credentials=True lets any website call it (and browsers reject credentialed wildcard responses), and no endpoint has authentication, including DELETE /emails/{id}, PATCH and POST /retrain.",
+    "evidence": "backend/main.py:40-46, 239-418",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "B10",
+    "category": "Bug",
+    "question": "Does the dashboard sidebar describe the Gemini model the backend actually uses?",
+    "expected_sources": [
+      "frontend/app.py",
+      "backend/main.py"
+    ],
+    "expected_keywords": [
+      "1.5",
+      "3.6"
+    ],
+    "evaluation_target": "Stale documentation",
+    "reference_answer": "No. The sidebar says 'Google Gemini 1.5/2.0', but get_genai_model tries gemini-3.6-flash first (and always returns it).",
+    "evidence": "frontend/app.py:117; backend/main.py:86",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "B11",
+    "category": "Bug",
+    "question": "What reply does the system give for the 'Follow-up / Meeting Confirmation' tone when Gemini is unavailable?",
+    "expected_sources": [
+      "frontend/app.py",
+      "backend/main.py"
+    ],
+    "expected_keywords": [
+      "Follow-up",
+      "Professional"
+    ],
+    "evaluation_target": "Unhandled option",
+    "reference_answer": "fallback_reply has no branch for that tone, so it returns the default Professional template (the meeting confirmation template if the text contains 'meeting').",
+    "evidence": "frontend/app.py:304; backend/main.py:198-218",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "B12",
+    "category": "Bug",
+    "question": "Why can get_emails silently hide malformed action items?",
+    "expected_sources": [
+      "backend/database.py"
+    ],
+    "expected_keywords": [
+      "except"
+    ],
+    "evaluation_target": "Error swallowing",
+    "reference_answer": "A bare 'except:' around json.loads replaces any parsing error with [], so bad data is hidden instead of reported.",
+    "evidence": "backend/database.py:140-143, 159-162",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "B13",
+    "category": "Bug",
+    "question": "What does the spam_confidence column actually contain for legitimate emails?",
+    "expected_sources": [
+      "backend/auto_processor.py",
+      "backend/main.py"
+    ],
+    "expected_keywords": [
+      "spam_confidence",
+      "confidence"
+    ],
+    "evaluation_target": "Misleading field",
+    "reference_answer": "For ham, /predict returns confidence = 1 - spam probability, and the processor stores that value as spam_confidence, so the column holds the 'not spam' confidence for legitimate emails.",
+    "evidence": "backend/main.py:268-269; backend/auto_processor.py:213-215, 313",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "B14",
+    "category": "Bug",
+    "question": "Can an IMAP email be lost if processing it fails?",
+    "expected_sources": [
+      "backend/auto_processor.py"
+    ],
+    "expected_keywords": [
+      "RFC822",
+      "Seen"
+    ],
+    "evaluation_target": "Data-loss risk",
+    "reference_answer": "Yes. mail.fetch(e_id, '(RFC822)') on a read-write INBOX marks the message \\Seen; the next cycle searches only UNSEEN, so a message whose processing failed is never fetched again.",
+    "evidence": "backend/auto_processor.py:139-149",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "B15",
+    "category": "Bug",
+    "question": "What happens if the IMAP login fails, for example because of a wrong app password?",
+    "expected_sources": [
+      "backend/auto_processor.py"
+    ],
+    "expected_keywords": [
+      "None",
+      "mock"
+    ],
+    "evaluation_target": "Silent mode switch",
+    "reference_answer": "fetch_imap_emails logs an ERROR and returns None, so the worker silently switches to mock mode and stores simulated emails in the same database as real ones.",
+    "evidence": "backend/auto_processor.py:171-174, 354-366",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  },
+  {
+    "id": "B16",
+    "category": "Bug",
+    "question": "Do the README's model metrics describe the model that is actually deployed?",
+    "expected_sources": [
+      "model/train.py",
+      "README.md"
+    ],
+    "expected_keywords": [
+      "20",
+      "full dataset"
+    ],
+    "evaluation_target": "Evaluation flaw",
+    "reference_answer": "Not exactly. The metrics come from a 20-email test split; the model is then refit on all 80 emails, so the saved model was never evaluated on held-out data, and 20 test emails is a very small sample.",
+    "evidence": "model/train.py:32-34, 52-70; README.md:21-28",
+    "verified": true,
+    "verified_by": "author",
+    "verified_on": "2026-11-29"
+  }
+]
