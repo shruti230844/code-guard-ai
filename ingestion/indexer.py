@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from backend.config import Settings
+from backend.redact import git_auth_args, redact
 from database.db import Database, utcnow
 from ingestion.chunkers import Chunk, chunk_file, commit_chunks, should_index
 from rag.store import sanitize_metadata
@@ -38,9 +39,8 @@ class GitRepo:
         self.token = token
 
     def git(self, *args: str, check: bool = True) -> str:
-        auth = ["-c", f"http.extraheader=AUTHORIZATION: bearer {self.token}"] if self.token else []
         result = subprocess.run(
-            ["git", *auth, "-C", str(self.path), *args],
+            ["git", *git_auth_args(self.token), "-C", str(self.path), *args],
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -48,7 +48,7 @@ class GitRepo:
             check=False,
         )
         if check and result.returncode != 0:
-            raise RuntimeError(f"git {' '.join(args)} failed: {result.stderr.strip()[:500]}")
+            raise RuntimeError(redact(f"git {' '.join(args)} failed: {result.stderr.strip()[:500]}"))
         return result.stdout
 
     def head(self) -> str:
@@ -143,8 +143,17 @@ class KnowledgeIndexer:
         if not (path / ".git").exists():
             path.parent.mkdir(parents=True, exist_ok=True)
             url = f"https://github.com/{self.repository}.git"
-            auth = ["-c", f"http.extraheader=AUTHORIZATION: bearer {self.settings.github_token}"] if self.settings.github_token else []
-            subprocess.run(["git", *auth, "clone", "--branch", branch, url, str(path)], check=True, capture_output=True)
+            result = subprocess.run(
+                ["git", *git_auth_args(self.settings.github_token), "clone", "--branch", branch, url, str(path)],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                check=False,
+            )
+            if result.returncode != 0:
+                # never include the command line: it carries the token
+                raise RuntimeError(redact(f"git clone of {self.repository} ({branch}) failed: {result.stderr.strip()[:500]}"))
         else:
             self.repo.git("fetch", "--prune", "origin", branch)
             self.repo.git("checkout", "-q", "-B", branch, f"origin/{branch}")

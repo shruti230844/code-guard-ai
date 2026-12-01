@@ -7,6 +7,7 @@ import time
 from collections.abc import Callable
 from typing import Any
 
+from backend.redact import redact
 from database.db import get_db
 
 logger = logging.getLogger(__name__)
@@ -54,8 +55,9 @@ def run_job(job_id: int, kind: str, params: dict[str, Any] | None = None, retrie
             logger.info("Job %s (%s) succeeded: %s", job_id, kind, stats)
             return
         except Exception as error:
-            logger.exception("Job %s (%s) attempt %s failed", job_id, kind, attempt + 1)
+            message = redact(str(error))
+            logger.error("Job %s (%s) attempt %s failed: %s: %s", job_id, kind, attempt + 1, type(error).__name__, message)
             if attempt < retries:
                 time.sleep(2 ** (attempt + 1))
                 continue
-            db.update_job(job_id, "failed", error=str(error)[:1000])
+            db.update_job(job_id, "failed", error=message[:1000])
