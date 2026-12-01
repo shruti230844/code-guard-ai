@@ -88,6 +88,9 @@ def test_analyze_commit_deletion_range_and_working_tree(project):
     assert funcs == {"register": "deleted"}
     broken = [r for r in deleted["result"]["impact"]["affected"] if r["relation"] == "calls-deleted"]
     assert [r["qualname"] for r in broken] == ["setup"] and deleted["result"]["impact"]["summary"]["broken"] == 1
+    assert deleted["risk_level"] == "high" and deleted["result"]["risk"]["factors"][0]["key"] == "breaking"
+    assert broken[0]["risk"] == "high"
+    assert one["risk_level"] in ("low", "medium") and 0.3 <= one["result"]["risk"]["confidence"] <= 0.95
 
     span = client.post("/analyze", json={"repository": name, "base": c1, "head": c3, "depth": 2}).json()
     assert {f["qualname"] for f in span["result"]["changes"]["functions"]} == {"helper", "register"}

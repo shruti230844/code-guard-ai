@@ -22,6 +22,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from analyzer import js_ts
 from ingestion.chunkers import MAX_FILE_BYTES, SKIP_DIRS
 
 PY_EXT = {".py"}
@@ -57,6 +58,9 @@ class FunctionInfo:
     class_name: str | None = None
     is_test: bool = False
     cell: int | None = None  # notebooks: 1-based index of the cell (counting all cells) the definition starts in
+    api: str | None = None  # HTTP endpoint this function serves, e.g. "GET /users/{id}" (FastAPI/Flask/Express)
+    signature: str | None = None  # parameter list (and return annotation), for display
+    params: str | None = None  # parameter names, kinds and defaults WITHOUT type annotations: the call interface
 
     def public(self) -> dict[str, Any]:
         return asdict(self)
@@ -73,7 +77,18 @@ class Edge:
 class CallGraph:
     functions: dict[str, FunctionInfo] = field(default_factory=dict)
     calls: dict[str, dict[str, Edge]] = field(default_factory=lambda: defaultdict(dict))  # caller -> callee -> edge
+    imports: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))  # file -> files it imports
     skipped_files: list[str] = field(default_factory=list)
+    parser: dict[str, str] = field(default_factory=dict)  # language -> "ast" | "tree-sitter" | "patterns"
+
+    def importers_of(self, files: set[str]) -> dict[str, set[str]]:
+        """{importing file: the given files it imports} (direct imports only)."""
+        out: dict[str, set[str]] = defaultdict(set)
+        for src, targets in self.imports.items():
+            hit = targets & files
+            if hit and src not in files:
+                out[src] |= hit
+        return out
 
     def add_edge(self, caller: str, callee: str, confidence: str, kind: str) -> None:
         if caller == callee or callee not in self.functions:
@@ -172,6 +187,7 @@ class _PyModule:
         self.defs: dict[str, tuple[ast.AST, FunctionInfo]] = {}  # qualname -> (node, info)
         self.classes: dict[str, ast.ClassDef] = {}
         self.imports: dict[str, tuple[str, str | None]] = {}  # alias -> (module, symbol or None)
+        self.imported_modules: set[str] = set()  # every dotted module name this file imports
 
     def package(self, level: int) -> str:
         parts = self.name.split(".") if self.name else []
@@ -193,7 +209,8 @@ def _py_defs(rel: str, tree: ast.Module) -> _PyModule:
                 start = min([child.lineno, *(d.lineno for d in child.decorator_list)])
                 kind = "method" if class_name else "function"
                 is_test = (test_file or rel.endswith(".ipynb")) and (child.name.startswith("test") or bool(class_name and class_name.split(".")[-1].startswith("Test")))
-                info = FunctionInfo(f"{rel}::{qual}", child.name, qual, rel, start, child.end_lineno or child.lineno, kind, "python", class_name, is_test)
+                info = FunctionInfo(f"{rel}::{qual}", child.name, qual, rel, start, child.end_lineno or child.lineno, kind, "python", class_name, is_test,
+                                    api=_py_route(child.decorator_list), signature=_py_signature(child), params=_py_params(child))
                 mod.defs[qual] = (child, info)
                 collect(child, qual + ".", None)
             elif isinstance(child, ast.ClassDef):
@@ -210,6 +227,7 @@ def _py_defs(rel: str, tree: ast.Module) -> _PyModule:
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for a in node.names:
+                mod.imported_modules.add(a.name)
                 if a.asname:
                     mod.imports[a.asname] = (a.name, None)
                 else:  # `import a.b` binds `a`
@@ -220,10 +238,55 @@ def _py_defs(rel: str, tree: ast.Module) -> _PyModule:
             if node.level:
                 pkg = mod.package(node.level)
                 base = f"{pkg}.{base}".strip(".") if base else pkg
+            mod.imported_modules.add(base)
             for a in node.names:
                 if a.name != "*":
                     mod.imports[a.asname or a.name] = (base, a.name)
+                    mod.imported_modules.add(f"{base}.{a.name}".strip("."))  # may be a submodule
     return mod
+
+
+def _py_signature(node: ast.FunctionDef | ast.AsyncFunctionDef) -> str:
+    try:
+        text = f"({ast.unparse(node.args)})"
+        return f"{text} -> {ast.unparse(node.returns)}" if node.returns is not None else text
+    except Exception:  # very unusual syntax: no signature rather than no analysis
+        return ""
+
+
+def _py_params(node: ast.FunctionDef | ast.AsyncFunctionDef) -> str:
+    """How the function can be called: names, positional/keyword kinds and defaults; annotations ignored."""
+    import copy
+
+    try:
+        args = copy.deepcopy(node.args)
+        for a in [*args.posonlyargs, *args.args, *args.kwonlyargs, args.vararg, args.kwarg]:
+            if a is not None:
+                a.annotation = None
+        return ast.unparse(args)
+    except Exception:
+        return ""
+
+
+_HTTP_VERBS = {"get", "post", "put", "patch", "delete", "head", "options", "websocket"}
+
+
+def _py_route(decorators: list[ast.expr]) -> str | None:
+    """`@app.get("/x")`, `@router.post("/x")`, `@app.route("/x", methods=["POST"])` -> "GET /x" (FastAPI, Flask, ...)."""
+    for d in decorators:
+        if not (isinstance(d, ast.Call) and isinstance(d.func, ast.Attribute) and d.args):
+            continue
+        first = d.args[0]
+        if not (isinstance(first, ast.Constant) and isinstance(first.value, str)):
+            continue
+        attr = d.func.attr.lower()
+        if attr in _HTTP_VERBS:
+            return f"{attr.upper()} {first.value}"
+        if attr in ("route", "api_route"):
+            methods = next((k.value for k in d.keywords if k.arg == "methods"), None)
+            names = [e.value.upper() for e in getattr(methods, "elts", []) if isinstance(e, ast.Constant) and isinstance(e.value, str)]
+            return f"{'|'.join(names) or 'GET'} {first.value}"
+    return None
 
 
 def _own_nodes(node: ast.AST):
@@ -376,7 +439,16 @@ class _PyResolver:
             return [(c, POSSIBLE) for c in candidates]
         return []
 
+    def file_imports(self, mod: _PyModule) -> set[str]:
+        out = set()
+        for name in mod.imported_modules:
+            target = self.module(name) if name else None
+            if target is not None and target.rel != mod.rel:
+                out.add(target.rel)
+        return out
+
     def analyse(self, mod: _PyModule) -> None:
+        self.graph.imports[mod.rel] |= self.file_imports(mod)
         for _qual, (node, info) in mod.defs.items():
             scope = info.qualname if info.kind != "module" else ""
             called: set[int] = set()
@@ -592,7 +664,8 @@ def build_call_graph(root: Path, sources: dict[str, str] | None = None) -> CallG
             except OSError:
                 graph.skipped_files.append(rel)
     py_modules: dict[str, _PyModule] = {}
-    js: dict[str, tuple[list[tuple[FunctionInfo, int, int]], str, str]] = {}
+    js: dict[str, tuple[list[tuple[FunctionInfo, int, int]], str, str]] = {}  # pattern fallback
+    ts_files: dict[str, js_ts.JsFile] = {}
     for rel, text in texts.items():
         suffix = PurePosixPath(rel).suffix.lower()
         if suffix in PY_EXT | NB_EXT:
@@ -611,6 +684,15 @@ def build_call_graph(root: Path, sources: dict[str, str] | None = None) -> CallG
                     info.cell = cell_of[min(info.start_line, len(cell_of)) - 1]
                     info.language = "notebook"
                 graph.functions[info.id] = info
+        elif suffix in JS_EXT and js_ts.AVAILABLE:
+            try:
+                jf = js_ts.parse_js(rel, text, _js_info_factory(rel))
+            except Exception:  # a grammar problem in one file must not break the whole analysis
+                graph.skipped_files.append(rel)
+                continue
+            ts_files[rel] = jf
+            for info in jf.defs:
+                graph.functions[info.id] = info
         elif suffix in JS_EXT:
             defs, clean = _js_defs(rel, text)
             js[rel] = (defs, clean, text)
@@ -619,8 +701,26 @@ def build_call_graph(root: Path, sources: dict[str, str] | None = None) -> CallG
     resolver = _PyResolver(py_modules, graph)
     for mod in py_modules.values():
         resolver.analyse(mod)
-    _analyse_js(graph, js)
+    if ts_files:
+        js_ts.link_js(graph, ts_files, tuple(sorted(JS_EXT)), _GENERIC, CERTAIN, POSSIBLE)
+        graph.parser["javascript/typescript"] = "tree-sitter"
+    if js:
+        _analyse_js(graph, js)
+        graph.parser["javascript/typescript"] = "patterns"
+    if py_modules:
+        graph.parser["python"] = "ast"
     return graph
+
+
+def _js_info_factory(rel: str):
+    language = "typescript" if rel.endswith((".ts", ".tsx")) else "javascript"
+    test_file = _is_test_path(rel)
+
+    def make(name: str, qual: str, start: int, end: int, kind: str, cls: str | None, api: str | None) -> FunctionInfo:
+        is_test = test_file and kind != "module"
+        return FunctionInfo(f"{rel}::{qual}", name, qual, rel, start, end, kind, language, cls, is_test, api=api)
+
+    return make
 
 
 def file_functions(rel: str, text: str) -> list[FunctionInfo]:

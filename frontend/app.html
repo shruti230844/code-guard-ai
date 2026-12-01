@@ -437,6 +437,21 @@
   .kv dt { color: var(--muted); } .kv dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
   .hi-row { cursor: pointer; } .hi-row:hover td { background: var(--surface-2); }
   .aff.broken .q { color: var(--bad); }
+  .risk-top { display: flex; gap: 16px; align-items: center; }
+  .risk-badge { width: 92px; height: 92px; border-radius: 16px; display: grid; place-content: center; text-align: center; background: color-mix(in srgb, var(--tone) 14%, transparent); color: var(--tone); flex: none; }
+  .risk-badge b { font-size: 24px; text-transform: capitalize; letter-spacing: -.02em; } .risk-badge .tiny { text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+  .risk-bar { height: 10px; border-radius: 6px; background: var(--track); overflow: hidden; }
+  .risk-bar span { display: block; height: 100%; background: var(--tone); border-radius: 6px; }
+  .rf-list { margin-top: 14px; display: grid; gap: 6px; }
+  .rf { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--sunken); }
+  .rf summary { cursor: pointer; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; list-style: none; }
+  .rf summary::-webkit-details-marker { display: none; }
+  .rf-pts { font: 700 12px/1 var(--mono); color: var(--tone); min-width: 38px; }
+  .rf-d { flex-basis: 100%; padding-left: 48px; }
+  .rf-ev { margin: 8px 0 2px 48px; padding: 0 0 0 16px; font-size: 12px; color: var(--muted); }
+  .rdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: var(--ok); }
+  .rdot.medium { background: var(--warn); } .rdot.high { background: var(--bad); }
+  @media (max-width: 760px) { .risk-top { flex-direction: column; align-items: stretch; } .risk-badge { width: 100%; height: 64px; } .rf-d, .rf-ev { padding-left: 0; margin-left: 0; } }
 
   /* impact */
   .imp-pick { display: grid; gap: 2px; margin-top: 10px; max-height: 300px; overflow-y: auto; }
@@ -1659,6 +1674,7 @@ function renderAnalysis(rec) {
     : `<div class="empty">${icon("check")}<div class="small">Nothing else in the repository calls the changed code.</div></div>`;
   const files = ch.files.map(f => `<tr><td><span class="st ${esc(f.status)}">${esc(f.status)}</span></td><td class="mono" style="font-size:12.5px;overflow-wrap:anywhere">${esc(f.path)}${f.old_path !== f.path ? `<div class="tiny muted">from ${esc(f.old_path)}</div>` : ""}</td><td class="num"><span class="plus">+${f.added_lines}</span> <span class="minus">−${f.removed_lines}</span></td><td class="num">${f.code ? f.functions : '<span class="faint">–</span>'}</td></tr>`).join("");
   const tests = imp.affected.filter(a => a.is_test);
+  if (r.risk) html += riskPanel(r.risk);
   html += `<div class="grid g-main"><div style="display:grid;gap:16px;align-content:start">
       <div class="panel"><div class="panel-title"><span class="ico">${icon("code")}</span>Changed functions</div>${funcs}</div>
       <div class="panel"><div class="panel-title"><span class="ico">${icon("impact")}</span>Affected functions<span class="sub">callers first, then their callers</span></div>${aff}
@@ -1666,9 +1682,23 @@ function renderAnalysis(rec) {
     <div style="display:grid;gap:16px;align-content:start">
       <div class="panel"><div class="panel-title"><span class="ico">${icon("file")}</span>Changed files<span class="sub">${plural(ch.files.length, "file")}</span></div><div class="table-wrap"><table class="t"><thead><tr><th>Status</th><th>File</th><th class="num">Lines</th><th class="num">Fns</th></tr></thead><tbody>${files}</tbody></table></div></div>
       <div class="panel"><div class="panel-title"><span class="ico">${icon("check")}</span>Tests to re-run</div>${tests.length ? tests.map(t => `<div class="small mono" style="padding:3px 0;overflow-wrap:anywhere">${esc(t.qualname)} <span class="tiny muted">${esc(t.file)}</span></div>`).join("") : '<div class="small muted">No test reaches the changed code. Consider adding one.</div>'}</div>
+      ${(imp.apis || []).length ? `<div class="panel"><div class="panel-title"><span class="ico">${icon("cloud")}</span>API endpoints</div>${imp.apis.map(a => `<div class="small" style="padding:3px 0"><span class="chip ${a.how === "changed" ? "warn" : ""} mono">${esc(a.api)}</span> <span class="mono">${esc(a.function)}</span> <span class="tiny muted">${esc(a.how)}</span></div>`).join("")}</div>` : ""}
+      ${(imp.importers || []).length ? `<div class="panel"><div class="panel-title"><span class="ico">${icon("branch")}</span>Imports the changed files<span class="sub">module-level dependency only</span></div>${imp.importers.map(i => `<div class="small" style="padding:3px 0"><span class="mono">${esc(i.file)}</span>${i.is_test ? ' <span class="chip ok">test</span>' : ""}<div class="tiny muted">imports ${i.imports.map(esc).join(", ")}</div></div>`).join("")}</div>` : ""}
       <div class="source-note">${icon("info")}<span>Static analysis of the code at the newer version: ${r.graph_stats.functions} functions, ${r.graph_stats.links} call links. "By name only" links are inferred, not verified. Detect ${fmtMs(r.timings.detect_ms)} · graph ${fmtMs(r.timings.graph_ms)} · impact ${fmtMs(r.timings.impact_ms)}.</span></div>
     </div></div>`;
   $("#anResult").innerHTML = html;
+}
+function riskPanel(risk) {
+  const tone = risk.level === "high" ? "--bad" : risk.level === "medium" ? "--warn" : "--ok";
+  const factors = risk.factors.length ? risk.factors.map(f => `<details class="rf"><summary><span class="rf-pts">+${f.points}</span><b>${esc(f.title)}</b><span class="chip ${f.basis === "verified" ? "ok" : "warn"}" title="${f.basis === "verified" ? "Based on the diff and call links resolved from the code" : "Based on links matched by name, test reachability or heuristics"}">${esc(f.basis)}</span><span class="small muted rf-d">${esc(f.detail)}</span></summary>
+      <ul class="rf-ev">${f.evidence.map(e => `<li class="mono">${esc(e)}</li>`).join("")}</ul></details>`).join("")
+    : '<div class="small muted">No risk factors: nothing else depends on the changed code.</div>';
+  return `<div class="panel risk-panel" style="margin-bottom:16px;--tone:var(${tone})"><div class="risk-top">
+      <div class="risk-badge"><div class="tiny">Risk</div><b>${esc(risk.level)}</b></div>
+      <div style="flex:1;min-width:0"><div class="risk-bar"><span style="width:${risk.score}%"></span></div>
+        <div class="row small" style="margin-top:6px"><b>${risk.score}/100</b><span class="muted">· confidence ${Math.round(risk.confidence * 100)}%</span><span class="spacer"></span><span class="muted">${esc(risk.summary)}</span></div>
+        ${(risk.notes || []).map(n => `<div class="tiny muted">${esc(n)}</div>`).join("")}</div></div>
+    <div class="rf-list">${factors}</div></div>`;
 }
 $("#anResult").addEventListener("click", e => {
   const t = e.target.closest("[data-trace],[data-trace-fn]");
@@ -1794,7 +1824,7 @@ $("#impDiffGo").addEventListener("click", runDiffImpact);
 const fnLink = f => f.url ? `<a class="btn ghost" href="${esc(f.url)}" target="_blank" rel="noopener" title="Open on GitHub">${icon("ext", 'style="width:13px;height:13px"')}</a>` : "";
 function affRow(r) {
   const how = { reference: "uses it as a value (callback, registry, decorator)", member: "is a method of", "calls-deleted": "still calls the deleted" }[r.relation] || "calls";
-  return `<div class="aff${r.relation === "calls-deleted" ? " broken" : ""}">${kindIco(r)}<div style="min-width:0"><div class="q">${esc(qn(r))}${r.is_test ? ' <span class="chip ok" style="vertical-align:1px">test</span>' : ""}</div>
+  return `<div class="aff${r.relation === "calls-deleted" ? " broken" : ""}">${kindIco(r)}<div style="min-width:0"><div class="q">${r.risk ? `<span class="rdot ${esc(r.risk)}" title="${esc(r.risk)} risk"></span>` : ""}${esc(qn(r))}${r.is_test ? ' <span class="chip ok" style="vertical-align:1px">test</span>' : ""}${r.api ? ` <span class="chip mono" style="vertical-align:1px">${esc(r.api)}</span>` : ""}</div>
     <div class="w">${where(r)} · ${how} <code>${esc(r.via_name === "<module>" ? "top-level code" : r.via_name)}</code></div></div>
     <div class="acts">${r.confidence === "possible" ? '<span class="chip warn" title="Matched by name only: the object it is called on could be of another type">possible</span>' : ""}<button class="btn ghost" data-trace="${esc(r.id)}" title="Show what this one affects">${icon("impact", 'style="width:13px;height:13px"')}</button>${fnLink(r)}</div></div>`;
 }

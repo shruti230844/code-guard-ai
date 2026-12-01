@@ -126,8 +126,16 @@ def detect_changes(access: RepoAccess, base: str | None, head: str | None) -> di
                 info = {**info, "new": [(1, max(1, len(new_text.splitlines())))], "old": []}
             elif status == "deleted":
                 info = {**info, "old": [(1, max(1, len(old_text.splitlines())))], "new": []}
+            old_defs = {f.qualname: f for f in file_functions(old_path, old_text)} if old_text and not path.endswith(".ipynb") else {}
             for f, fstatus in _function_changes(path, old_path, old_text, new_text, info):
-                functions.append({**f.public(), "id": f"{path}::{f.qualname}", "file": path, "status": fstatus})
+                row = {**f.public(), "id": f"{path}::{f.qualname}", "file": path, "status": fstatus}
+                before = old_defs.get(f.qualname)
+                if fstatus == "modified" and before is not None and before.signature != f.signature:
+                    row["signature_before"] = before.signature
+                    # only a change in how it can be called counts; annotation-only edits do not
+                    row["signature_changed"] = before.params != f.params
+                    row["annotations_only"] = before.params == f.params
+                functions.append(row)
                 entry["functions"] += 1
         files.append(entry)
     files.sort(key=lambda f: (not f["code"], f["path"]))

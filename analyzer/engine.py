@@ -10,6 +10,7 @@ from typing import Any
 from analyzer.callgraph import CERTAIN, CallGraph, build_call_graph, impact
 from analyzer.changes import detect_changes
 from analyzer.repo import WORKING, RepoAccess
+from analyzer.risk import assess, component_risk
 
 _graphs: dict[tuple[str, str], CallGraph] = {}
 _lock = threading.Lock()
@@ -75,14 +76,55 @@ def analyze_change(access: RepoAccess, base: str | None, head: str | None, depth
         else:
             report["affected"].insert(0, row)
     _recount(report)
+    report["importers"] = _importers(head_graph, changes, report)
+    report["apis"] = _apis(head_graph, changes, report)
+    for row in report["affected"]:
+        info = head_graph.functions.get(row["id"])
+        row["api"] = info.api if info is not None else None
+        row["risk"] = component_risk(row)
     timings["impact_ms"] = (time.perf_counter() - t2) * 1000
+    callers = head_graph.callers_of()
+    risk = assess(changes, report, {f["id"]: len(callers.get(f["id"], {})) for f in changes["functions"]})
     timings["total_ms"] = (time.perf_counter() - t0) * 1000
     return {
         "changes": changes,
         "impact": report,
+        "risk": risk,
         "graph_stats": _graph_stats(head_graph),
         "timings": {k: round(v, 1) for k, v in timings.items()},
     }
+
+
+def _importers(graph: CallGraph, changes: dict[str, Any], report: dict[str, Any]) -> list[dict[str, Any]]:
+    """Files that import a changed code file but have no affected function (module-level dependency only).
+
+    A change to constants, types or module state can affect them without any function call between them.
+    """
+    changed_files = {f["path"] for f in changes["files"] if f["code"] and f["status"] != "deleted"}
+    reached = {r["file"] for r in report["affected"]}
+    rows = []
+    for src, targets in sorted(graph.importers_of(changed_files).items()):
+        if src not in reached:
+            rows.append({"file": src, "imports": sorted(targets), "is_test": _is_test_file(graph, src)})
+    return rows
+
+
+def _is_test_file(graph: CallGraph, file: str) -> bool:
+    return any(f.is_test for f in graph.functions.values() if f.file == file) or "test" in file.lower().split("/")[-1]
+
+
+def _apis(graph: CallGraph, changes: dict[str, Any], report: dict[str, Any]) -> list[dict[str, Any]]:
+    """HTTP endpoints whose handler changed or is affected."""
+    out = []
+    for f in changes["functions"]:
+        info = graph.functions.get(f["id"])
+        if info is not None and info.api:
+            out.append({"api": info.api, "function": info.qualname, "file": info.file, "how": "changed"})
+    for r in report["affected"]:
+        info = graph.functions.get(r["id"])
+        if info is not None and info.api:
+            out.append({"api": info.api, "function": info.qualname, "file": info.file, "how": f"affected (depth {r['depth']})"})
+    return out
 
 
 def _recount(report: dict[str, Any]) -> None:
@@ -108,6 +150,9 @@ def _graph_stats(graph: CallGraph) -> dict[str, Any]:
         "tests": sum(1 for f in defs if f.is_test),
         "links": sum(len(v) for v in graph.calls.values()),
         "files": len({f.file for f in graph.functions.values()}),
+        "imports": sum(len(v) for v in graph.imports.values()),
+        "apis": sum(1 for f in defs if f.api),
+        "parsers": dict(graph.parser),
         "skipped_files": graph.skipped_files[:20],
     }
 
