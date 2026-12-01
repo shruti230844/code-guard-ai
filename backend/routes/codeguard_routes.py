@@ -267,6 +267,68 @@ def run_analysis_tests(
     return result
 
 
+@router.post("/analysis/{analysis_id}/explain")
+def explain_analysis(
+    analysis_id: str,
+    refresh: bool = Query(False, description="generate again even if an explanation exists"),
+    settings: Settings = Depends(get_settings),
+    _user: str | None = Depends(current_user),
+):
+    """Plain-language impact report from the LLM, grounded in the analysis facts and retrieved repository context."""
+    from llm.explain import explain
+
+    db = get_db()
+    record = db.get_analysis(analysis_id)
+    if record is None:
+        raise HTTPException(404, f"No analysis {analysis_id}")
+    if record["result"].get("explanation") and not refresh:
+        return record["result"]["explanation"]
+    target = repositories.find_target(record["repository"], settings)
+    access = None
+    if target is not None:
+        try:
+            access = RepoAccess(repositories.repo_path(target, settings))
+        except RepoError:
+            access = None
+    collection = None if target is None or target.primary else target.collection
+    try:
+        result = explain(record, access, collection)
+    except Exception as error:  # provider down, quota, timeout: report it, keep the analysis
+        from backend.redact import redact
+
+        logger.warning("Explanation failed: %s", redact(str(error)))
+        raise HTTPException(503, f"The language model could not be reached ({type(error).__name__}). "
+                                 "Check the LLM settings, or try again.") from None
+    record["result"]["explanation"] = result
+    db.update_analysis_result(analysis_id, record["result"])
+    return result
+
+
+@router.get("/analysis/{analysis_id}/report.json")
+def report_json(analysis_id: str, _user: str | None = Depends(current_user)):
+    from fastapi.responses import JSONResponse
+
+    from reports.export import to_json
+
+    record = get_db().get_analysis(analysis_id)
+    if record is None:
+        raise HTTPException(404, f"No analysis {analysis_id}")
+    return JSONResponse(to_json(record), headers={"Content-Disposition": f'attachment; filename="codeguard-{analysis_id}.json"'})
+
+
+@router.get("/analysis/{analysis_id}/report.pdf")
+def report_pdf(analysis_id: str, _user: str | None = Depends(current_user)):
+    from fastapi.responses import Response
+
+    from reports.export import to_pdf
+
+    record = get_db().get_analysis(analysis_id)
+    if record is None:
+        raise HTTPException(404, f"No analysis {analysis_id}")
+    return Response(to_pdf(record), media_type="application/pdf",
+                    headers={"Content-Disposition": f'attachment; filename="codeguard-{analysis_id}.pdf"'})
+
+
 @router.get("/analyses")
 def list_analyses(
     repository: str | None = Query(None, max_length=200),

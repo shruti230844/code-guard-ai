@@ -15,6 +15,9 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
+COPY analyzer ./analyzer
+COPY llm ./llm
+COPY reports ./reports
 COPY backend ./backend
 COPY database ./database
 COPY ingestion ./ingestion
@@ -25,6 +28,8 @@ COPY evaluation ./evaluation
 
 RUN mkdir -p /app/data && chown -R appuser:appuser /app/data
 USER appuser
+# Tree-sitter grammars are downloaded (checksum-verified) on first use: fetch them at build time instead.
+RUN python -c "from tree_sitter_language_pack import get_parser; [get_parser(l) for l in ('javascript', 'typescript', 'tsx')]"
 
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \

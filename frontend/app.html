@@ -442,6 +442,9 @@
   .gr-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
   pre.cmd { background: var(--pre-bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 8px; color: var(--pre-text); max-height: 260px; overflow: auto; }
   .ts-run { border-top: 1px solid var(--line); padding: 10px 0; display: grid; gap: 4px; }
+  .ex-panel { border-color: var(--accent-line); }
+  .ex-panel .answer h4 { margin-top: 14px; }
+  .rp-row .btn { padding: 7px 12px; font-size: 13px; }
   .risk-top { display: flex; gap: 16px; align-items: center; }
   .risk-badge { width: 92px; height: 92px; border-radius: 16px; display: grid; place-content: center; text-align: center; background: color-mix(in srgb, var(--tone) 14%, transparent); color: var(--tone); flex: none; }
   .risk-badge b { font-size: 24px; text-transform: capitalize; letter-spacing: -.02em; } .risk-badge .tiny { text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
@@ -748,6 +751,7 @@
       <button data-tab="graph"><svg class="i"><use href="#i-branch"/></svg>Dependency graph</button>
       <button data-tab="tests"><svg class="i"><use href="#i-check"/></svg>Test recommendations</button>
       <button data-tab="analyses"><svg class="i"><use href="#i-list"/></svg>Analysis history</button>
+      <button data-tab="reports"><svg class="i"><use href="#i-doc"/></svg>Reports</button>
       <div class="nav-group">Knowledge</div>
       <button data-tab="chat"><svg class="i"><use href="#i-chat"/></svg>Ask</button>
       <button data-tab="commits"><svg class="i"><use href="#i-history"/></svg>Commit history</button>
@@ -1010,6 +1014,11 @@
         <div id="impResult"><div class="panel empty"><svg class="i"><use href="#i-impact"/></svg><div>Pick a function, then choose what kind of change you are planning. You will see every function that would be affected, which calls would break, the risk, and the tests to run.</div></div></div>
       </section>
 
+      <section data-view="reports" class="hidden">
+        <div class="panel" style="margin-bottom:16px"><div class="panel-title" style="margin:0"><span class="ico"><svg class="i"><use href="#i-doc"/></svg></span>Reports<span class="sub">JSON for tools and CI, PDF for people; optionally with an AI explanation</span></div></div>
+        <div id="rpBody" style="display:grid;gap:12px"></div>
+      </section>
+
       <section data-view="graph" class="hidden">
         <div class="panel" style="margin-bottom:16px">
           <div class="row"><div class="panel-title" style="margin:0"><span class="ico"><svg class="i"><use href="#i-branch"/></svg></span>Dependency graph</div><span class="spacer"></span>
@@ -1256,7 +1265,8 @@ function switchTab(tab) {
 }
 function refreshView() {
   ({ commits: loadCommits, kb: loadKb, latency: loadLatency, eval: loadEval, impact: loadImpact, overview: loadOverview,
-     analyze: loadAnalyzePage, analyses: loadHistory, settings: loadSettings, graph: loadGraphPage, tests: loadTestsPage }[state.tab] || (() => {}))();
+     analyze: loadAnalyzePage, analyses: loadHistory, settings: loadSettings, graph: loadGraphPage, tests: loadTestsPage,
+     reports: loadReports }[state.tab] || (() => {}))();
 }
 $$("#tabs button").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 
@@ -1712,6 +1722,7 @@ function renderAnalysis(rec) {
     : `<div class="empty">${icon("check")}<div class="small">Nothing else in the repository calls the changed code.</div></div>`;
   const files = ch.files.map(f => `<tr><td><span class="st ${esc(f.status)}">${esc(f.status)}</span></td><td class="mono" style="font-size:12.5px;overflow-wrap:anywhere">${esc(f.path)}${f.old_path !== f.path ? `<div class="tiny muted">from ${esc(f.old_path)}</div>` : ""}</td><td class="num"><span class="plus">+${f.added_lines}</span> <span class="minus">−${f.removed_lines}</span></td><td class="num">${f.code ? f.functions : '<span class="faint">–</span>'}</td></tr>`).join("");
   const tests = imp.affected.filter(a => a.is_test);
+  if (r.explanation) html += explanationHtml(r.explanation);
   if (r.risk) html += riskPanel(r.risk);
   html += `<div class="grid g-main"><div style="display:grid;gap:16px;align-content:start">
       <div class="panel"><div class="panel-title"><span class="ico">${icon("code")}</span>Changed functions</div>${funcs}</div>
@@ -1856,6 +1867,7 @@ function renderWhatIf(rec) {
   const broken = imp.affected.filter(a => ["breaks-signature", "calls-deleted"].includes(a.relation));
   let html = `<div class="panel" style="margin-bottom:16px"><div class="an-head">${kindIco(t)}<div style="min-width:0;flex:1"><div class="tiny muted" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700">What if you ${esc(changeText)}</div><h3 class="mono">${esc(t.qualname)}</h3><div class="small muted">${where(t)}${t.signature ? ` · <code>${esc(t.signature)}</code>` : ""}</div></div>
     ${analysisActions(rec)}</div>${(r.notes || []).map(n => `<div class="source-note">${icon("info")}<span>${esc(n)}</span></div>`).join("")}</div>`;
+  if (r.explanation) html += explanationHtml(r.explanation);
   html += riskPanel(r.risk);
   html += `<div class="kpis">${kpi("var(--accent)", "target", "Direct callers", s.direct, "call or use it directly")}
     ${kpi("var(--t-issue)", "impact", "Affected functions", s.code, s.possible ? `${s.possible} matched by name only` : "all links certain")}
@@ -1881,7 +1893,50 @@ function testsPanel(tests) {
       : `<div class="small muted">${esc(tests?.note || "No tests found.")}</div>`}</div>`;
 }
 function analysisActions(rec) {
-  return `<div class="row"><button class="btn" data-goto="graph" data-id="${esc(rec.id)}">${icon("branch")}Graph</button><button class="btn" data-goto="tests" data-id="${esc(rec.id)}">${icon("check")}Tests</button>${riskChip(rec.risk_level)}</div>`;
+  return `<div class="row"><button class="btn" data-explain="${esc(rec.id)}">${icon("spark")}Explain with AI</button><button class="btn" data-goto="graph" data-id="${esc(rec.id)}">${icon("branch")}Graph</button><button class="btn" data-goto="tests" data-id="${esc(rec.id)}">${icon("check")}Tests</button>
+    <button class="btn ghost" data-dl="${esc(rec.id)}" data-fmt="pdf" title="Download PDF report">${icon("doc")}PDF</button>${riskChip(rec.risk_level)}</div>`;
+}
+function explanationHtml(ex) {
+  const unknown = ex.citations.unknown.length ? `<span class="chip bad" title="The model cited sources it was not given">unknown citations: ${ex.citations.unknown.map(esc).join(", ")}</span>` : "";
+  const ev = ex.evidence.length ? `<details style="margin-top:10px"><summary class="tiny muted" style="cursor:pointer">Retrieved context (${ex.evidence.length})</summary>${ex.evidence.map(e => `<div class="ev"><h4><span class="cite">${esc(e.id)}</span><span class="type">${esc(e.source_type || "source")}</span><span class="muted" style="font-weight:500">${esc(e.where)}</span></h4><pre>${esc(e.text.slice(0, 600))}</pre></div>`).join("")}</details>` : "";
+  return `<div class="panel ex-panel" id="explainBox" style="margin-bottom:16px"><div class="row" style="margin-bottom:8px"><div class="panel-title" style="margin:0"><span class="ico">${icon("spark")}</span>AI explanation<span class="sub">${esc(ex.model)} · ${ex.seconds} s · ${esc(ex.grounding)}</span></div><span class="spacer"></span>${unknown}<span class="chip ${ex.citations.facts_cited ? "ok" : "warn"}">${ex.citations.facts_cited ? "cites analysis facts" : "no fact citations"}</span></div>
+    <div class="answer">${renderAnswer(ex.markdown).replace(/\[F\]/g, '<span class="cite" title="From the static analysis">F</span>')}</div>${ev}
+    <div class="tiny muted" style="margin-top:8px">Written by a language model from the analysis facts [F] and retrieved repository context [E#]. Sentences starting with "Possibly" are guesses, not findings.</div></div>`;
+}
+async function explainAnalysis(id, btn) {
+  const host = btn.closest("#anResult, #impResult, #rpBody") || $("#anResult");
+  const old = btn.innerHTML; btn.disabled = true; btn.innerHTML = `${icon("refresh", 'style="animation:spin 1s linear infinite"')}Writing…`;
+  try {
+    const ex = await apiJson(`/analysis/${encodeURIComponent(id)}/explain`, { method: "POST" });
+    $("#explainBox", host)?.remove();
+    const anchor = host.id === "rpBody" ? $(`[data-rp="${CSS.escape(id)}"]`, host) : host.firstElementChild;
+    anchor.insertAdjacentHTML("afterend", explanationHtml(ex));
+  } catch (err) { toast(err.message); }
+  finally { btn.disabled = false; btn.innerHTML = old; }
+}
+async function downloadReport(id, fmt) {
+  try {
+    const res = await api(`/analysis/${encodeURIComponent(id)}/report.${fmt}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const url = URL.createObjectURL(await res.blob()), a = document.createElement("a");
+    a.href = url; a.download = `codeguard-${id}.${fmt}`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  } catch (err) { toast(`Download failed: ${err.message}`); }
+}
+document.addEventListener("click", e => {
+  const x = e.target.closest("[data-explain]"); if (x) { explainAnalysis(x.dataset.explain, x); return; }
+  const d = e.target.closest("[data-dl]"); if (d) downloadReport(d.dataset.dl, d.dataset.fmt);
+});
+
+// ---- reports page
+async function loadReports() {
+  try {
+    const list = (await apiJson(`/analyses?limit=100&repository=${encodeURIComponent(state.current)}`)).analyses;
+    $("#rpBody").innerHTML = list.length ? list.map(a => { const s = a.summary || {}; return `<div class="panel rp-row" data-rp="${esc(a.id)}"><div class="row"><div style="min-width:0;flex:1"><b>${esc(a.title)}</b>
+        <div class="tiny muted">${esc(a.kind)} · ${esc(fmtWhen(a.created_at))} · ${s.impact_total ?? 0} affected · ${s.impact_tests ?? 0} tests</div></div>${riskChip(a.risk_level)}
+        <button class="btn" data-explain="${esc(a.id)}">${icon("spark")}Explain with AI</button><button class="btn" data-dl="${esc(a.id)}" data-fmt="json">${icon("doc")}JSON</button><button class="btn primary" data-dl="${esc(a.id)}" data-fmt="pdf">${icon("doc")}PDF</button></div></div>`; }).join("")
+      : `<div class="panel empty">${icon("doc")}<div class="small">No analyses yet. Reports are made from saved analyses.</div></div>`;
+  } catch (err) { $("#rpBody").innerHTML = panelError(err.message); }
 }
 document.addEventListener("click", e => {
   const g = e.target.closest("[data-goto]"); if (!g) return;
