@@ -28,6 +28,7 @@ BREAKING = ("calls-deleted", "breaks-signature")  # relations that mean "this ca
 
 
 def level_for(score: float) -> str:
+    score = max(0.0, min(100.0, score))  # scores outside 0-100 are clamped
     return LOW if score < 30 else MEDIUM if score < 60 else HIGH
 
 
