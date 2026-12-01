@@ -20,6 +20,7 @@ v2 is an in-place upgrade of v1. The v1 endpoints, dashboard and evaluation scri
 | CI/CD | GitHub Actions: CI, security scans, image build → GHCR, approval-gated deploy, KB update, Sweep-equivalent issue → draft PR, Qodo test generation and PR review |
 | Clients | New web dashboard (`/app`), the v1 dashboard (`/`), and a **Kotlin + Jetpack Compose Android app** |
 | Multi-repository | **Add repository** in the dashboard: paste `owner/name` or a GitHub URL. It is checked on GitHub, then indexed in the background into its **own** Chroma collection, so answers, cache, commit log and webhooks stay per repository. Private repositories are read with `GITHUB_TOKEN` from `.env`; tokens are never entered in the UI |
+| Change impact | **Impact** page (`/api/impact`): pick a function, a commit, or paste your `git diff`, and see every function that calls it, directly or through others, grouped by distance, plus the tests to re-run and the files affected. Python is analysed from its syntax tree (scopes, imports, `self`/`super()`, base classes, constructors, callbacks); JavaScript/TypeScript by pattern matching. Links matched only by name are marked *possible* |
 
 ## Quick start (Windows, Podman)
 

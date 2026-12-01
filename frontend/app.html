@@ -413,6 +413,28 @@
   .demo-q { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; font-size: 13px; padding: 9px 10px; border-radius: 10px; background: var(--sunken); border: 1px solid var(--line); }
   .demo-q .ok { color: var(--ok); }
 
+  /* impact */
+  .imp-pick { display: grid; gap: 2px; margin-top: 10px; max-height: 300px; overflow-y: auto; }
+  .imp-pick:empty { display: none; }
+  .imp-opt { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; text-align: left; background: none; border: 1px solid transparent; border-radius: 9px; padding: 7px 8px; cursor: pointer; color: var(--text); font: inherit; }
+  .imp-opt:hover, .imp-opt.on { background: var(--surface-2); border-color: var(--line); }
+  .imp-opt .q { font-family: var(--mono); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .imp-opt .w { font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .kind { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; font: 700 10px/1 var(--mono); color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); }
+  .kind.function { --c: var(--t-code); } .kind.method { --c: var(--t-commit); } .kind.class { --c: var(--t-doc); } .kind.module { --c: var(--faint); }
+  .imp-target { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .imp-target h3 { margin: 0; font: 650 18px/1.3 var(--mono); letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .level { margin-top: 6px; }
+  .level-head { display: flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); padding: 14px 0 8px; }
+  .level-head .n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); font-size: 11px; letter-spacing: 0; }
+  .aff { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 9px 4px; border-top: 1px solid var(--line); }
+  .aff .q { font: 600 13.5px/1.35 var(--mono); overflow-wrap: anywhere; }
+  .aff .w { font-size: 12px; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+  .aff .acts { display: flex; gap: 4px; align-items: center; }
+  .aff .acts .btn { padding: 4px 8px; font-size: 12px; box-shadow: none; }
+  .chg { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 4px; border-top: 1px solid var(--line); }
+  .chg:first-child { border-top: 0; }
+
   /* modals, toast */
   .overlay { position: fixed; inset: 0; background: var(--overlay); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: grid; place-items: center; z-index: 50; padding: 16px; animation: rise .15s ease; }
   .modal { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; width: min(500px, 100%); box-shadow: var(--shadow-lg); }
@@ -468,6 +490,7 @@
     <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#0891b2"/></linearGradient>
     <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
     <symbol id="i-logo" viewBox="0 0 24 24"><path d="M12 2.8 4.5 5.6v6.1c0 4.6 3.1 7.9 7.5 9.5 4.4-1.6 7.5-4.9 7.5-9.5V5.6z"/><circle cx="9.6" cy="9" r="1.3"/><circle cx="9.6" cy="15" r="1.3"/><circle cx="14.6" cy="12" r="1.3"/><path d="M9.6 10.3v3.4M10.8 9.6l2.6 1.6"/></symbol>
+    <symbol id="i-impact" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><circle cx="4.5" cy="5" r="1.8"/><circle cx="19.5" cy="5" r="1.8"/><circle cx="4.5" cy="19" r="1.8"/><circle cx="19.5" cy="19" r="1.8"/><path d="M10.1 10.2 5.8 6.3M13.9 10.2l4.3-3.9M10.1 13.8l-4.3 3.9M13.9 13.8l4.3 3.9"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
@@ -675,6 +698,7 @@
     <nav id="tabs" aria-label="Sections">
       <button data-tab="chat" class="active"><svg class="i"><use href="#i-chat"/></svg>Ask</button>
       <button data-tab="commits"><svg class="i"><use href="#i-history"/></svg>History</button>
+      <button data-tab="impact"><svg class="i"><use href="#i-impact"/></svg>Impact</button>
       <button data-tab="kb"><svg class="i"><use href="#i-db"/></svg>Knowledge base</button>
       <button data-tab="latency"><svg class="i"><use href="#i-bolt"/></svg>Latency</button>
       <button data-tab="eval"><svg class="i"><use href="#i-chart"/></svg>Evaluation</button>
@@ -835,6 +859,28 @@
             <div class="source-note" id="evalTableSource"></div>
           </div>
         </div>
+      </section>
+
+      <section data-view="impact" class="hidden">
+        <div class="panel" style="margin-bottom:16px">
+          <div class="row" style="margin-bottom:12px"><div class="panel-title" style="margin:0"><span class="ico"><svg class="i"><use href="#i-impact"/></svg></span>Change impact<span class="sub">what else is affected if this changes</span></div><span class="spacer"></span>
+            <label class="tiny muted row" style="gap:6px" title="How many levels of callers to follow">Depth<select id="impDepth" style="width:auto;padding:5px 8px"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+            <div class="seg" id="impMode"><button class="on" data-mode="function">Function</button><button data-mode="commit">Commit</button><button data-mode="diff">My changes</button></div></div>
+          <div data-imp="function">
+            <div class="filterbar" style="max-width:none"><svg class="i" style="color:var(--faint)"><use href="#i-search"/></svg><input id="impSearch" placeholder="Function, method or class, e.g. sign or Signer.get_signature" autocomplete="off"></div>
+            <div class="imp-pick" id="impList"></div>
+          </div>
+          <div data-imp="commit" class="hidden">
+            <div class="row" style="flex-wrap:nowrap"><div class="filterbar" style="max-width:none;flex:1"><svg class="i" style="color:var(--faint)"><use href="#i-commit"/></svg><input id="impSha" placeholder="Commit SHA, e.g. 672971d" autocomplete="off"></div><button class="btn primary" id="impShaGo">Analyze</button></div>
+            <div class="tiny muted" style="margin:10px 0 6px">Recent commits</div>
+            <div class="imp-pick" id="impCommits"></div>
+          </div>
+          <div data-imp="diff" class="hidden">
+            <textarea id="impDiff" rows="7" class="mono" style="font-size:12px;resize:vertical" placeholder="Paste the output of `git diff` here (made against the indexed version of this repository)…"></textarea>
+            <div class="row" style="margin-top:10px"><span class="tiny muted">Tip: in your local copy run <code>git diff</code> (or <code>git diff main</code>) and paste the result. Nothing is saved.</span><span class="spacer"></span><button class="btn primary" id="impDiffGo">Analyze my changes</button></div>
+          </div>
+        </div>
+        <div id="impResult"><div class="panel empty"><svg class="i"><use href="#i-impact"/></svg><div>Pick a function to see every function that calls it — directly or through others — and the tests to re-run.</div></div></div>
       </section>
     </div>
   </div>
@@ -1056,7 +1102,7 @@ function switchTab(tab) {
   $$("section[data-view]").forEach(s => s.classList.toggle("hidden", s.dataset.view !== tab));
   refreshView();
 }
-function refreshView() { ({ commits: loadCommits, kb: loadKb, latency: loadLatency, eval: loadEval }[state.tab] || (() => {}))(); }
+function refreshView() { ({ commits: loadCommits, kb: loadKb, latency: loadLatency, eval: loadEval, impact: loadImpact }[state.tab] || (() => {}))(); }
 $$("#tabs button").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 
 // ---------------------------------------------------------------- ask
@@ -1376,6 +1422,133 @@ function renderEval() {
     $("#evalTableSource").innerHTML = `${icon("info")}<span>Q15–Q20 ask about the assistant's own repository, which v2 does not index (v2 Gemini hits 100% on Q01–Q14). n/a = not measured for that configuration. Source: <code>${esc(s6.file)}</code></span>`;
   } else { $("#evalLat").innerHTML = '<div class="empty small">No summary file yet.</div>'; $("#evalTable").innerHTML = ""; }
 }
+
+// ---------------------------------------------------------------- impact (which functions are affected by a change)
+let impMode = "function", impTimer, impLast = null, impRepo = null;
+const KIND_ABBR = { function: "fn", method: "m", class: "C", module: "mod" };
+const kindIco = f => `<span class="kind ${esc(f.kind)}" title="${esc(f.kind)}">${KIND_ABBR[f.kind] || "?"}</span>`;
+const where = f => `${esc(f.file)}:${f.start_line}–${f.end_line}`;
+const depthQ = () => $("#impDepth").value;
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+async function impGet(path) {
+  const res = await api(path), data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error((Array.isArray(data.detail) ? data.detail[0].msg : data.detail) || `HTTP ${res.status}`);
+  return data;
+}
+const impError = msg => { $("#impResult").innerHTML = `<div class="panel empty">${icon("info")}<div class="error">${esc(msg)}</div></div>`; };
+const impLoading = text => { $("#impResult").innerHTML = `<div class="panel empty"><span class="typing"><span></span><span></span><span></span></span><div class="small" style="margin-top:10px">${esc(text)}</div></div>`; };
+const IMP_EMPTY = `<div class="panel empty">${icon("impact")}<div>Pick a function to see every function that calls it — directly or through others — and the tests to re-run.</div></div>`;
+
+function setImpMode(m) {
+  impMode = m;
+  $$("#impMode button").forEach(b => b.classList.toggle("on", b.dataset.mode === m));
+  $$("[data-imp]").forEach(d => d.classList.toggle("hidden", d.dataset.imp !== m));
+  if (m === "commit") loadImpCommits();
+  if (m === "function") searchFunctions();
+}
+$("#impMode").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (b) setImpMode(b.dataset.mode); });
+function loadImpact() {
+  if (impRepo !== state.current) { impRepo = state.current; impLast = null; $("#impResult").innerHTML = IMP_EMPTY; $("#impSearch").value = ""; }
+  if (impMode === "commit") loadImpCommits(); else searchFunctions();
+}
+async function searchFunctions() {
+  const asked = state.current, q = $("#impSearch").value.trim();
+  try {
+    const d = await impGet(`/api/impact/functions?limit=40&q=${encodeURIComponent(q)}&${repoQ()}`);
+    if (asked !== state.current) return;
+    $("#impList").innerHTML = d.functions.length ? d.functions.map(f => `<button class="imp-opt" data-fn="${esc(f.id)}">${kindIco(f)}<span style="min-width:0"><div class="q">${esc(f.qualname)}</div><div class="w">${where(f)}${f.is_test ? " · test" : ""}</div></span><span class="chip">${plural(f.callers, "caller")}</span></button>`).join("")
+      : `<div class="empty small">${q ? `No function matches “${esc(q)}”.` : "No Python or JavaScript/TypeScript functions found."}</div>`;
+  } catch (err) { $("#impList").innerHTML = `<div class="error small" style="padding:8px">${esc(err.message)}</div>`; }
+}
+$("#impSearch").addEventListener("input", () => { clearTimeout(impTimer); impTimer = setTimeout(searchFunctions, 250); });
+$("#impSearch").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); const first = $("#impList [data-fn]"); if (first) runFunctionImpact(first.dataset.fn); } });
+$("#impList").addEventListener("click", e => { const b = e.target.closest("[data-fn]"); if (b) runFunctionImpact(b.dataset.fn); });
+$("#impDepth").addEventListener("change", () => { if (impLast) impLast(); });
+
+async function runFunctionImpact(id) {
+  impLast = () => runFunctionImpact(id);
+  $$("#impList .imp-opt").forEach(b => b.classList.toggle("on", b.dataset.fn === id));
+  impLoading("Tracing everything that calls it…"); const asked = state.current;
+  try { const d = await impGet(`/api/impact?function=${encodeURIComponent(id)}&depth=${depthQ()}&${repoQ()}`); if (asked === state.current) renderImpact(d); }
+  catch (err) { impError(err.message); }
+}
+async function loadImpCommits() {
+  const asked = state.current;
+  try {
+    const d = await impGet(`/api/commits?limit=15&${repoQ()}`); if (asked !== state.current) return;
+    $("#impCommits").innerHTML = d.commits.map(c => `<button class="imp-opt" data-sha="${esc(c.sha)}"><span class="kind" style="--c:var(--t-commit)">${icon("commit", 'style="width:13px;height:13px"')}</span><span style="min-width:0"><div class="q" style="font-family:var(--sans)">${esc((c.message || "").split("\n")[0])}</div><div class="w">${esc(c.short_sha.slice(0, 7))} · ${esc(c.author || "")} · ${esc((c.date || "").slice(0, 10))}</div></span><span class="chip">${plural(c.files.length, "file")}</span></button>`).join("") || `<div class="empty small">No commits indexed yet.</div>`;
+  } catch (err) { $("#impCommits").innerHTML = `<div class="error small">${esc(err.message)}</div>`; }
+}
+async function runCommitImpact(sha) {
+  impLast = () => runCommitImpact(sha); impLoading("Finding the functions this commit changed…"); const asked = state.current;
+  try { const d = await impGet(`/api/impact/commit?sha=${encodeURIComponent(sha)}&depth=${depthQ()}&${repoQ()}`); if (asked === state.current) renderImpact(d, `Commit ${d.commit.slice(0, 7)}`); }
+  catch (err) { impError(err.message); }
+}
+$("#impCommits").addEventListener("click", e => { const b = e.target.closest("[data-sha]"); if (b) { $("#impSha").value = b.dataset.sha.slice(0, 7); runCommitImpact(b.dataset.sha); } });
+$("#impShaGo").addEventListener("click", () => { const s = $("#impSha").value.trim(); if (s) runCommitImpact(s); });
+$("#impSha").addEventListener("keydown", e => { if (e.key === "Enter") $("#impShaGo").click(); });
+async function runDiffImpact() {
+  const diff = $("#impDiff").value; if (!diff.trim()) return;
+  impLast = runDiffImpact; impLoading("Mapping your changes to functions…"); const asked = state.current;
+  try {
+    const res = await api("/api/impact/diff", { method: "POST", body: JSON.stringify({ diff, depth: Number(depthQ()), repository: state.current }) });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error((Array.isArray(d.detail) ? d.detail[0].msg : d.detail) || `HTTP ${res.status}`);
+    if (asked === state.current) renderImpact(d, "Your changes");
+  } catch (err) { impError(err.message); }
+}
+$("#impDiffGo").addEventListener("click", runDiffImpact);
+
+const fnLink = f => f.url ? `<a class="btn ghost" href="${esc(f.url)}" target="_blank" rel="noopener" title="Open on GitHub">${icon("ext", 'style="width:13px;height:13px"')}</a>` : "";
+function affRow(r) {
+  const how = r.relation === "reference" ? "uses it as a value (callback, registry, decorator)" : r.relation === "member" ? "is a method of" : "calls";
+  return `<div class="aff">${kindIco(r)}<div style="min-width:0"><div class="q">${esc(r.qualname)}${r.is_test ? ' <span class="chip ok" style="vertical-align:1px">test</span>' : ""}</div>
+    <div class="w">${where(r)} · ${how} <code>${esc(r.via_name)}</code></div></div>
+    <div class="acts">${r.confidence === "possible" ? '<span class="chip warn" title="Matched by name only: the object it is called on could be of another type">possible</span>' : ""}<button class="btn ghost" data-trace="${esc(r.id)}" title="Show what this one affects">${icon("impact", 'style="width:13px;height:13px"')}</button>${fnLink(r)}</div></div>`;
+}
+function renderImpact(d, title) {
+  if (d.ambiguous) {
+    $("#impResult").innerHTML = `<div class="panel"><div class="panel-title">${icon("info")}Several definitions match — pick one</div><div class="imp-pick">${d.candidates.map(f => `<button class="imp-opt" data-trace="${esc(f.id)}">${kindIco(f)}<span style="min-width:0"><div class="q">${esc(f.qualname)}</div><div class="w">${where(f)}</div></span><span></span></button>`).join("")}</div></div>`;
+    return;
+  }
+  const s = d.summary, targets = d.targets || [], aff = d.affected || [];
+  const label = title || (targets[0] ? targets[0].qualname : "");
+  let html = "";
+  if (d.changed) {
+    const statusChip = c => `<span class="chip ${c.status === "added" ? "ok" : c.status === "deleted" ? "bad" : "accent"}">${esc(c.status)}</span>`;
+    html += `<div class="panel" style="margin-bottom:16px"><div class="panel-title"><span class="ico">${icon("commit")}</span>${esc(label)} changed ${plural(d.changed.length, "function")}<span class="sub">${d.commit ? esc(d.commit.slice(0, 12)) : "compared with the indexed version"}</span></div>
+      ${d.changed.length ? d.changed.map(c => `<div class="chg">${statusChip(c)}<div style="min-width:0"><span class="mono" style="font-weight:600">${esc(c.qualname)}</span> <span class="tiny muted">${where(c)}${c.in_head ? "" : " · not in the current version"}</span></div>${c.in_head ? `<button class="btn ghost" data-trace="${esc(c.id)}" style="padding:4px 8px" title="Impact of this function only">${icon("impact", 'style="width:13px;height:13px"')}</button>` : "<span></span>"}</div>`).join("")
+        : `<div class="empty small">No Python or JavaScript/TypeScript function was changed${(d.unmatched_files || []).length ? ` (not matched: ${d.unmatched_files.map(esc).join(", ")})` : ""}.</div>`}</div>`;
+  } else if (targets[0]) {
+    const t = targets[0];
+    html += `<div class="panel" style="margin-bottom:16px"><div class="imp-target">${kindIco(t)}<div style="min-width:0;flex:1"><div class="tiny muted" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700">If you change</div><h3>${esc(t.qualname)}</h3><div class="small muted">${where(t)} · ${esc(t.language)} ${esc(t.kind)}</div></div>
+      <button class="btn" data-ask="${esc(t.qualname)}" data-file="${esc(t.file)}">${icon("chat")}Ask about this change</button>${fnLink(t)}</div></div>`;
+  }
+  html += `<div class="kpis">${kpi("var(--accent)", "target", "Direct callers", s.direct, "call or use it directly")}
+    ${kpi("var(--t-commit)", "impact", "Affected functions", s.code, `${s.possible ? `${s.possible} matched by name only` : "all links certain"}`)}
+    ${kpi("var(--t-pr)", "check", "Tests to re-run", s.tests, "tests that reach it")}
+    ${kpi("var(--t-issue)", "file", "Files affected", s.files, `within ${plural(s.max_depth, "level")}`)}</div>`;
+  const levels = {}; aff.forEach(r => (levels[r.depth] = levels[r.depth] || []).push(r));
+  const levelName = n => n === 1 ? "Direct callers" : n === 2 ? "Called through those" : `${n} steps away`;
+  const list = aff.length ? Object.keys(levels).sort((a, b) => a - b).map(n => `<div class="level"><div class="level-head"><span class="n">${n}</span>${levelName(Number(n))}<span class="faint" style="text-transform:none;letter-spacing:0;font-weight:500">· ${levels[n].length}</span></div>${levels[n].map(affRow).join("")}</div>`).join("")
+    : `<div class="empty">${icon("check")}<div class="small">Nothing in the repository calls ${d.changed ? "these functions" : "this"}, so the change stays local.<br>Code outside this repository, or calls made dynamically, cannot be seen.</div></div>`;
+  const tests = aff.filter(r => r.is_test), files = d.files || [], deps = d.dependencies || [];
+  html += `<div class="grid g-main"><div class="panel"><div class="panel-title"><span class="ico">${icon("impact")}</span>Affected functions<span class="sub">callers first, then their callers</span></div>${list}
+      ${s.truncated ? `<div class="source-note">${icon("info")}<span>More callers exist beyond ${plural(s.max_depth, "level")}. Increase <b>Depth</b> to follow them.</span></div>` : ""}</div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="panel"><div class="panel-title"><span class="ico">${icon("check")}</span>Tests to re-run</div>${tests.length ? tests.map(r => `<div class="small mono" style="padding:3px 0;overflow-wrap:anywhere">${esc(r.qualname)} <span class="tiny muted">${esc(r.file)}</span></div>`).join("") : '<div class="small muted">No test reaches this code — consider adding one.</div>'}</div>
+      <div class="panel"><div class="panel-title"><span class="ico">${icon("file")}</span>Files affected</div><div class="rank">${files.map(f => `<div class="rank-row"><span class="file-ico">${esc((f.file.split(".").pop() || "").slice(0, 4))}</span><span class="name">${esc(f.file)}</span><b class="tiny">${f.functions}</b></div>`).join("") || '<div class="small muted">None.</div>'}</div></div>
+      ${deps.length ? `<div class="panel"><div class="panel-title"><span class="ico">${icon("branch")}</span>It depends on<span class="sub">what it calls</span></div>${deps.slice(0, 20).map(f => `<div class="small" style="padding:3px 0"><span class="mono">${esc(f.qualname)}</span> <span class="tiny muted">${esc(f.file)}</span></div>`).join("")}</div>` : ""}
+      <div class="source-note">${icon("info")}<span>${(d.notes || []).map(esc).join(" ")}${d.head ? ` Analysed at <code>${esc(d.head.slice(0, 7))}</code>.` : ""}</span></div>
+    </div></div>`;
+  $("#impResult").innerHTML = html;
+}
+$("#impResult").addEventListener("click", e => {
+  const t = e.target.closest("[data-trace]");
+  if (t) { if (impMode !== "function") setImpMode("function"); runFunctionImpact(t.dataset.trace); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  const a = e.target.closest("[data-ask]");
+  if (a) { switchTab("chat"); $("#question").value = `If I change ${a.dataset.ask} in ${a.dataset.file}, what else could break, and why does it work the way it does?`; autoGrow(); $("#question").focus(); }
+});
 
 // ---------------------------------------------------------------- init
 let started = false;

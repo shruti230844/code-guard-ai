@@ -28,7 +28,7 @@ from backend.auth import current_user, ensure_admin_user
 from backend.config import PROJECT_ROOT, get_settings
 from backend.logging_setup import RequestIdMiddleware, configure_logging
 from backend.repositories import RepositoryError
-from backend.routes import auth_routes, chat_routes, kb_routes, repo_routes, webhook_routes
+from backend.routes import auth_routes, chat_routes, impact_routes, kb_routes, repo_routes, webhook_routes
 from database.db import get_db
 from rag.cache import get_cache
 from rag.pipeline import answer_question
@@ -85,6 +85,7 @@ app.include_router(chat_routes.router)
 app.include_router(webhook_routes.router)
 app.include_router(kb_routes.router)
 app.include_router(repo_routes.router)
+app.include_router(impact_routes.router)
 
 
 @app.exception_handler(RepositoryError)
