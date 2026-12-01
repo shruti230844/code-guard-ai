@@ -33,6 +33,17 @@ class Settings(BaseSettings):
     # Local clone used for incremental indexing (created if missing).
     repo_clone_dir: Path = PROJECT_ROOT / "data" / "repos"
 
+    # --- CodeGuard AI: impact analysis -------------------------------------
+    # Analyse Git repositories that already exist on this machine (by path). Unset = on in development,
+    # off in production (a public server must not read arbitrary folders).
+    local_repos_enabled: bool | None = None
+    # Run a repository's own tests in a throwaway Podman container (no network, CPU/memory/time limits).
+    # Unset = on in development, off in production. Needs `podman` on PATH.
+    test_sandbox_enabled: bool | None = None
+    test_sandbox_image: str = "docker.io/library/python:3.12.9-slim"
+    test_sandbox_timeout_seconds: int = 300
+    analysis_max_depth: int = 6
+
     # --- vector store -----------------------------------------------------
     chroma_mode: str = "persistent"  # persistent | http
     chroma_path: Path = PROJECT_ROOT / "data" / "chroma"
@@ -108,6 +119,14 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.app_env.lower() == "production"
+
+    @property
+    def allow_local_repos(self) -> bool:
+        return (not self.is_production) if self.local_repos_enabled is None else self.local_repos_enabled
+
+    @property
+    def allow_test_sandbox(self) -> bool:
+        return (not self.is_production) if self.test_sandbox_enabled is None else self.test_sandbox_enabled
 
 
 @lru_cache

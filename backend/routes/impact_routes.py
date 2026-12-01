@@ -9,10 +9,7 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 
-from backend.auth import current_user
-from backend.config import Settings, get_settings
-from backend.repositories import RepoTarget, get_target
-from ingestion.impact import (
+from analyzer.callgraph import (
     JS_EXT,
     NB_EXT,
     PY_EXT,
@@ -27,6 +24,9 @@ from ingestion.impact import (
     parse_unified_diff,
     search,
 )
+from backend.auth import current_user
+from backend.config import Settings, get_settings
+from backend.repositories import RepoTarget, get_target
 from ingestion.indexer import GitRepo
 
 router = APIRouter(prefix="/api/impact", tags=["impact"])

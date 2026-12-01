@@ -123,7 +123,9 @@ class KnowledgeIndexer:
         repo: GitRepo | None = None,
         repository: str | None = None,
         branch: str | None = None,
+        local: bool = False,
     ):
+        self.local = local
         self.settings = settings
         self.collection = collection
         self.embed_texts = embed_texts
@@ -138,6 +140,8 @@ class KnowledgeIndexer:
 
     # --------------------------------------------------------------- clone
     def sync_clone(self) -> str:
+        if self.local:  # the user's own working copy: never fetch into it or move its branch
+            return self.repo.head()
         path = self.repo.path
         branch = self.branch
         if not (path / ".git").exists():
@@ -291,7 +295,7 @@ class KnowledgeIndexer:
 def default_indexer(repository: str | None = None) -> KnowledgeIndexer:
     """Indexer for a registered repository (the primary one from .env by default)."""
     from backend.config import get_settings
-    from backend.repositories import get_target
+    from backend.repositories import get_target, repo_path
     from database.db import get_db
     from ingestion.github_v2 import GitHubAPI
     from rag.embeddings import embed_texts
@@ -299,8 +303,13 @@ def default_indexer(repository: str | None = None) -> KnowledgeIndexer:
 
     settings = get_settings()
     target = get_target(repository)
-    github = GitHubAPI(target.owner, target.repo, settings.github_token) if settings.github_api_enabled else None
+    github = (
+        GitHubAPI(target.owner, target.repo, settings.github_token)
+        if settings.github_api_enabled and not target.is_local else None
+    )
     collection = get_collection(None if target.primary else target.collection)
+    repo = GitRepo(repo_path(target, settings), "" if target.is_local else settings.github_token)
     return KnowledgeIndexer(
-        settings, collection, embed_texts, get_db(), github, repository=target.full_name, branch=target.branch
+        settings, collection, embed_texts, get_db(), github, repo=repo, repository=target.full_name,
+        branch=target.branch, local=target.is_local,
     )

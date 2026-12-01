@@ -4,9 +4,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.config import get_settings
-from backend.main import app
-from ingestion.impact import (
+from analyzer.callgraph import (
     build_call_graph,
     changed_in_version,
     file_functions,
@@ -16,6 +14,8 @@ from ingestion.impact import (
     notebook_changes,
     parse_unified_diff,
 )
+from backend.config import get_settings
+from backend.main import app
 
 client = TestClient(app)
 

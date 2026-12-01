@@ -76,7 +76,7 @@ fun AppRoot(vm: AppViewModel) {
         true -> {
             var tab by rememberSaveable { mutableStateOf(Tab.Chat) }
             Scaffold(
-                topBar = { TopAppBar(title = { Text("Repository History Assistant") }) },
+                topBar = { TopAppBar(title = { Text("CodeGuard AI") }) },
                 bottomBar = {
                     NavigationBar {
                         Tab.entries.forEach { t ->
@@ -114,7 +114,7 @@ fun LoginScreen(state: UiState, vm: AppViewModel) {
     var pass by rememberSaveable { mutableStateOf("") }
     var showServer by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().padding(24.dp).imePadding(), verticalArrangement = Arrangement.Center) {
-        Text("Repository History Assistant", style = MaterialTheme.typography.headlineSmall)
+        Text("CodeGuard AI", style = MaterialTheme.typography.headlineSmall)
         Text("Evidence-based answers about code and its history", style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.height(24.dp))
         OutlinedTextField(user, { user = it }, label = { Text("Username") }, singleLine = true, modifier = Modifier.fillMaxWidth())

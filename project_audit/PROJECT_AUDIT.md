@@ -1,4 +1,4 @@
-# PROJECT AUDIT — Repository History Assistant v2
+# PROJECT AUDIT — CodeGuard AI v2
 
 **Audited path:** `d:\repository-history-assistant-v2-merged final\repository-history-assistant-v2`  
 **Audit date:** 2026-11-27  
@@ -9,7 +9,7 @@
 
 ## 1. Overall assessment
 
-**Repository History Assistant v2** is a substantially complete, in-place upgrade of a v1 RAG system. It is built as a FastAPI service orchestrating a LangGraph workflow over a hybrid (ChromaDB dense + BM25S lexical + weighted RRF) retrieval stack, with GitHub/git ingestion, incremental indexing, signed webhooks, JWT auth, a web dashboard, a Kotlin/Android client, and 8 GitHub Actions workflows. The code is organized, documented, and follows the v1-preservation constraint (v1 modules and endpoints are kept for baseline comparison).
+**CodeGuard AI v2** is a substantially complete, in-place upgrade of a v1 RAG system. It is built as a FastAPI service orchestrating a LangGraph workflow over a hybrid (ChromaDB dense + BM25S lexical + weighted RRF) retrieval stack, with GitHub/git ingestion, incremental indexing, signed webhooks, JWT auth, a web dashboard, a Kotlin/Android client, and 8 GitHub Actions workflows. The code is organized, documented, and follows the v1-preservation constraint (v1 modules and endpoints are kept for baseline comparison).
 
 **State at audit time:** The v2 implementation exists as code and is covered by 49 automated tests (reported as passing in CI on 2026-11-26, Python 3.12/3.13). However, **the stack has not been run end-to-end in this environment**: no `.env` exists, the Podman compose stack has not been started here, no real LLM/Ollama run has been performed, the Android app has not been compiled, and all v2 latency/evaluation result files are pending (only the v1 Phase-0 baseline exists). Per the project rules, code presence is treated as **IMPLEMENTED**, not **VERIFIED**, unless it has been executed successfully.
 

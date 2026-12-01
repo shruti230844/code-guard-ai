@@ -1,4 +1,4 @@
-# Agent instructions — Repository History Assistant v2
+# Agent instructions — CodeGuard AI v2
 
 This repository already contains **v2**, built on top of v1. The professor rated v1 a good implementation.
 Your job as the coding agent (Antigravity, Claude Code, etc.) is to **run, verify, fix and finish** it on the user's Windows PC, on GitHub and on the live server. **Do not rewrite it.**

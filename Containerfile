@@ -1,4 +1,4 @@
-# Repository History Assistant v2 — API image (Podman / OCI)
+# CodeGuard AI v2 — API image (Podman / OCI)
 FROM docker.io/library/python:3.12.9-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \

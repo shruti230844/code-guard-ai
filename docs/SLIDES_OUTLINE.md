@@ -6,7 +6,7 @@
 
 | # | Title | Content | Visual |
 |---|---|---|---|
-| 1 | Repository History Assistant v2 | Name, course, date; one line: "Answers *why* code is the way it is, from its history, with citations." | Logo or dashboard screenshot (take a real one) |
+| 1 | CodeGuard AI v2 | Name, course, date; one line: "Answers *why* code is the way it is, from its history, with citations." | Logo or dashboard screenshot (take a real one) |
 | 2 | The problem | Developers spend about 58% of their time understanding programs (Xia et al., IEEE TSE 2018). 61% search 30+ minutes a day, and only 33% trust AI accuracy (Stack Overflow 2024/2025). | Three big numbers with their sources |
 | 3 | Objectives | The 8 objectives: understand repositories, history, hybrid retrieval, explain changes, debugging, automatic KB updates, productivity, evaluation. One tick or "partly" per objective, matching the final status table in `CHECKLIST.md`. | Checklist |
 | 4 | Architecture | FastAPI + LangGraph (classify → parallel retrievers → rank → generate → verify); Chroma + BM25S + RRF; SQLite, Redis; Ollama or Gemini | Mermaid diagram from `ARCHITECTURE.md` |

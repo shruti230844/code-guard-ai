@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import re
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -42,6 +43,7 @@ class RepoTarget:
     collection: str
     primary: bool = False
     private: bool = False
+    local_path: str | None = None  # a Git repository already on this machine (named "local/<folder>")
 
     @property
     def owner(self) -> str:
@@ -50,6 +52,22 @@ class RepoTarget:
     @property
     def repo(self) -> str:
         return self.full_name.split("/", 1)[1]
+
+    @property
+    def is_local(self) -> bool:
+        return self.local_path is not None
+
+    @property
+    def web_url(self) -> str | None:
+        return None if self.is_local else f"https://github.com/{self.full_name}"
+
+
+def repo_path(target: RepoTarget, settings: Settings | None = None) -> Path:
+    """Where the repository's working copy is on disk (a clone, or the user's own folder for local ones)."""
+    settings = settings or get_settings()
+    if target.local_path:
+        return Path(target.local_path)
+    return Path(settings.repo_clone_dir) / f"{target.owner}__{target.repo}"
 
 
 def parse_repository(text: str) -> str:
@@ -90,7 +108,8 @@ def list_targets(settings: Settings | None = None) -> list[RepoTarget]:
     targets = [primary]
     for row in get_db().list_repositories():
         if row["full_name"].lower() != primary.full_name.lower():
-            targets.append(RepoTarget(row["full_name"], row["branch"], row["collection"], private=row["private"]))
+            targets.append(RepoTarget(row["full_name"], row["branch"], row["collection"], private=row["private"],
+                                      local_path=row.get("local_path")))
     return targets
 
 
@@ -147,6 +166,34 @@ def add_repository(text: str, branch: str | None = None, settings: Settings | No
     chosen = requested or validate_branch(info.get("default_branch") or "main")
     target = RepoTarget(canonical, chosen, collection_name(canonical, settings), private=bool(info.get("private")))
     get_db().add_repository(target.full_name, target.branch, target.collection, target.private)
+    return target
+
+
+def add_local_repository(path_text: str, settings: Settings | None = None) -> RepoTarget:
+    """Register a Git repository that is already on this machine. Only when local repositories are enabled."""
+    settings = settings or get_settings()
+    if not settings.allow_local_repos:
+        raise RepositoryError("Local repository paths are disabled on this server (LOCAL_REPOS_ENABLED=false).", status=403)
+    path = Path(path_text.strip().strip('"')).expanduser()
+    if not path.is_absolute():
+        raise RepositoryError("Give the full path of the repository folder, e.g. D:\\code\\my-project")
+    path = path.resolve()
+    if not path.is_dir():
+        raise RepositoryError(f"Folder not found: {path}", status=404)
+    if not (path / ".git").exists():
+        raise RepositoryError(f"{path} is not a Git repository (no .git folder)")
+    from analyzer.repo import RepoAccess  # local import: GitPython is only needed for analysis
+
+    branch = RepoAccess(path).current_branch() or "HEAD"
+    slug = re.sub(r"[^A-Za-z0-9._-]+", "-", path.name).strip("-.") or "repo"
+    full_name = f"local/{slug}"
+    existing = {t.full_name.lower(): t for t in list_targets(settings)}
+    if full_name.lower() in existing:
+        if existing[full_name.lower()].local_path == str(path):
+            raise RepositoryError(f"{path} is already added as {full_name}", status=409)
+        full_name = f"local/{slug}-{hashlib.sha1(str(path).encode()).hexdigest()[:6]}"
+    target = RepoTarget(full_name, branch, collection_name(full_name, settings), private=True, local_path=str(path))
+    get_db().add_repository(target.full_name, target.branch, target.collection, True, local_path=str(path))
     return target
 
 

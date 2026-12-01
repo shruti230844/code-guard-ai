@@ -1,4 +1,4 @@
-# Repository History Assistant v2
+# CodeGuard AI v2
 
 An AI developer assistant that uses **RAG + LLMs** to understand a repository's **current code and its development history** (commits and diffs, pull requests, issues, documentation). It answers questions such as *"Why was this code changed?"* or *"What caused this bug?"* with **evidence you can click**: file path and line range, commit SHA, PR or issue number. The knowledge base **updates itself** when the repository changes, through GitHub webhooks and a GitHub Actions workflow.
 

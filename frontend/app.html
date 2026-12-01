@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Code Guard AI</title>
-<meta name="description" content="Code Guard AI: evidence-based answers about why your code is the way it is, from its code and development history.">
+<title>CodeGuard AI</title>
+<meta name="description" content="CodeGuard AI: evidence-based answers about why your code is the way it is, from its code and development history.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750&family=JetBrains+Mono:wght@400;600&display=swap">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>try { const t = localStorage.getItem("cga_theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch { /* storage blocked */ }</script>
 <style>
-  /* ============================================================ Code Guard AI design tokens */
+  /* ============================================================ CodeGuard AI design tokens */
   :root {
     --bg: #f5f7f8; --surface: #ffffff; --surface-2: #f0f3f4; --surface-3: #e8edee; --sunken: #f7f9f9;
     --line: #e2e7e9; --line-2: #cfd7da; --text: #0d1b1e; --muted: #556468; --faint: #8b989c;
@@ -413,6 +414,30 @@
   .demo-q { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; font-size: 13px; padding: 9px 10px; border-radius: 10px; background: var(--sunken); border: 1px solid var(--line); }
   .demo-q .ok { color: var(--ok); }
 
+  /* CodeGuard AI pages */
+  .nav-group { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); padding: 10px 10px 4px; }
+  .nav-group:first-child { padding-top: 2px; }
+  nav#tabs button { padding: 6px 10px; }
+  .chart-box { position: relative; height: 220px; }
+  .an-form { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+  .an-form label { display: grid; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--muted); flex: 1; min-width: 170px; }
+  .an-form .btn { height: 42px; }
+  .an-arrow { padding-bottom: 10px; color: var(--faint); font-size: 18px; }
+  .quick { border: 1px dashed var(--line-2); background: none; border-radius: 999px; padding: 3px 10px; color: var(--muted); cursor: pointer; font: inherit; font-size: 12px; }
+  .quick:hover { border-color: var(--accent); color: var(--accent-text); }
+  .an-head { display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; }
+  .an-head h3 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+  .st { display: inline-block; min-width: 62px; text-align: center; font-size: 11px; font-weight: 700; border-radius: 5px; padding: 1px 6px; text-transform: uppercase; letter-spacing: .04em; }
+  .st.added { color: var(--ok); background: var(--ok-soft); } .st.deleted { color: var(--bad); background: var(--bad-soft); }
+  .st.modified, .st.renamed, .st.copied { color: var(--accent-text); background: var(--accent-soft); }
+  .plus { color: var(--ok); font-family: var(--mono); font-size: 12px; } .minus { color: var(--bad); font-family: var(--mono); font-size: 12px; }
+  .set-row { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--line); }
+  .set-row:first-of-type { border-top: 0; }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+  .hi-row { cursor: pointer; } .hi-row:hover td { background: var(--surface-2); }
+  .aff.broken .q { color: var(--bad); }
+
   /* impact */
   .imp-pick { display: grid; gap: 2px; margin-top: 10px; max-height: 300px; overflow-y: auto; }
   .imp-pick:empty { display: none; }
@@ -540,7 +565,7 @@
 <!-- ======================================================= LANDING (public) -->
 <div id="landing" class="hidden">
   <div class="l-nav"><div class="in">
-    <a class="brand" href="#top"><span class="logo"><svg class="i"><use href="#i-logo"/></svg></span>Code Guard AI</a>
+    <a class="brand" href="#top"><span class="logo"><svg class="i"><use href="#i-logo"/></svg></span>CodeGuard AI</a>
     <div class="links"><a href="#problem">Why</a><a href="#how">How it works</a><a href="#uses">For teams</a><a href="#compare">Compare</a><a href="#stack">Stack</a></div>
     <span class="spacer"></span>
     <button class="btn ghost theme-btn" type="button" data-theme-toggle aria-label="Switch between light and dark theme" style="padding:8px"><svg class="i"><use href="#i-moon"/></svg></button>
@@ -632,7 +657,7 @@
       <div class="table-wrap reveal"><table class="cmp">
         <thead><tr><th>Product</th><th>What it does</th><th>Published price</th></tr></thead>
         <tbody>
-          <tr class="us"><td>Code Guard AI</td><td>Cited answers from code <b>and</b> commits, PRs and issues; verified citations; auto-updating knowledge base; self-hosted</td><td>Self-hosted · runs on one ~$1/day VM</td></tr>
+          <tr class="us"><td>CodeGuard AI</td><td>Cited answers from code <b>and</b> commits, PRs and issues; verified citations; auto-updating knowledge base; self-hosted</td><td>Self-hosted · runs on one ~$1/day VM</td></tr>
           <tr><td>GitHub Copilot</td><td>AI coding assistant in the IDE: chat, completions, agent, review</td><td>Free tier · Pro $10/user/mo · Business $19</td></tr>
           <tr><td>Cursor</td><td>AI code editor with a codebase index</td><td>Free · Plus $8/mo · Teams “$30+”/user/mo</td></tr>
           <tr><td>Sourcegraph Cody</td><td>Enterprise code search and intelligence</td><td>Enterprise from $16K/yr<span class="tag">Cody end-of-life Jan 2027</span></td></tr>
@@ -669,7 +694,7 @@
       <p>Live, self-hosted, and every answer comes with its evidence.</p>
       <button class="btn primary lg" data-open-app>Open the app<svg class="i"><use href="#i-arrow"/></svg></button>
     </div>
-    <footer class="l"><span>Code Guard AI · 2026</span><span>Podman · LangGraph · ChromaDB · FastAPI · GitHub Actions · Azure</span></footer>
+    <footer class="l"><span>CodeGuard AI · 2026</span><span>Podman · LangGraph · ChromaDB · FastAPI · GitHub Actions · Azure</span></footer>
   </div>
 </div>
 
@@ -693,15 +718,22 @@
   <aside>
     <div class="brand">
       <div class="logo"><svg class="i"><use href="#i-logo"/></svg></div>
-      <div><h1>Code Guard AI</h1><span>Code + history, with evidence</span></div>
+      <div><h1>CodeGuard AI</h1><span>Know what a change can break</span></div>
     </div>
     <nav id="tabs" aria-label="Sections">
-      <button data-tab="chat" class="active"><svg class="i"><use href="#i-chat"/></svg>Ask</button>
-      <button data-tab="commits"><svg class="i"><use href="#i-history"/></svg>History</button>
-      <button data-tab="impact"><svg class="i"><use href="#i-impact"/></svg>Impact</button>
+      <div class="nav-group">Impact analysis</div>
+      <button data-tab="overview" class="active"><svg class="i"><use href="#i-home"/></svg>Overview</button>
+      <button data-tab="analyze"><svg class="i"><use href="#i-commit"/></svg>Analyze change</button>
+      <button data-tab="impact"><svg class="i"><use href="#i-impact"/></svg>Predict impact</button>
+      <button data-tab="analyses"><svg class="i"><use href="#i-list"/></svg>Analysis history</button>
+      <div class="nav-group">Knowledge</div>
+      <button data-tab="chat"><svg class="i"><use href="#i-chat"/></svg>Ask</button>
+      <button data-tab="commits"><svg class="i"><use href="#i-history"/></svg>Commit history</button>
       <button data-tab="kb"><svg class="i"><use href="#i-db"/></svg>Knowledge base</button>
+      <div class="nav-group">System</div>
       <button data-tab="latency"><svg class="i"><use href="#i-bolt"/></svg>Latency</button>
       <button data-tab="eval"><svg class="i"><use href="#i-chart"/></svg>Evaluation</button>
+      <button data-tab="settings"><svg class="i"><use href="#i-gauge"/></svg>Settings</button>
     </nav>
     <div class="side-title">Repositories<span class="spacer"></span><b id="repoCount">0</b></div>
     <div id="repoList"></div>
@@ -715,7 +747,7 @@
 
   <div class="main">
     <div class="topbar">
-      <div class="crumb" id="crumb">Ask</div>
+      <div class="crumb" id="crumb">Overview</div>
       <div class="repo-head">
         <h2 id="repoTitle"><span class="skeleton" style="width:240px;height:24px;display:inline-block"></span></h2>
         <span class="chip" id="repoBranch"></span>
@@ -728,7 +760,73 @@
     </div>
 
     <div class="content">
-      <section data-view="chat">
+      <section data-view="overview">
+        <div class="kpis" id="ovKpis"></div>
+        <div class="grid g-main" style="margin-bottom:16px">
+          <div class="panel">
+            <div class="row" style="margin-bottom:12px"><div class="panel-title" style="margin:0"><span class="ico"><svg class="i"><use href="#i-list"/></svg></span>Recent analyses</div><span class="spacer"></span>
+              <button class="btn" data-quick="HEAD"><svg class="i"><use href="#i-commit"/></svg>Analyze latest commit</button>
+              <button class="btn hidden" data-quick="WORKING" id="ovWorkingBtn"><svg class="i"><use href="#i-file"/></svg>Analyze my uncommitted changes</button></div>
+            <div id="ovAnalyses"></div>
+          </div>
+          <div class="panel" style="align-self:start">
+            <div class="panel-title"><span class="ico"><svg class="i"><use href="#i-code"/></svg></span>Languages<span class="sub">tracked files</span></div>
+            <div class="chart-box"><canvas id="ovLangChart" aria-label="Files per language"></canvas></div>
+            <div id="ovLangText" class="small muted"></div>
+          </div>
+        </div>
+        <div class="grid g2">
+          <div class="panel">
+            <div class="panel-title"><span class="ico"><svg class="i"><use href="#i-shield"/></svg></span>Risk distribution<span class="sub">saved analyses</span></div>
+            <div class="chart-box"><canvas id="ovRiskChart" aria-label="Analyses per risk level"></canvas></div>
+            <div id="ovRiskText" class="small muted"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><span class="ico"><svg class="i"><use href="#i-history"/></svg></span>Recent commits<span class="sub">analyze any of them</span></div>
+            <div id="ovCommits"></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-view="analyze" class="hidden">
+        <div class="panel" style="margin-bottom:16px">
+          <div class="panel-title"><span class="ico"><svg class="i"><use href="#i-commit"/></svg></span>Analyze a change<span class="sub">what changed between two versions, and what it can affect</span></div>
+          <div class="an-form">
+            <label>Compare from (base)<input id="anBase" list="revList" placeholder="parent of the newer version" autocomplete="off"></label>
+            <span class="an-arrow" aria-hidden="true">→</span>
+            <label>To (head)<input id="anHead" list="revList" placeholder="HEAD (latest commit)" autocomplete="off"></label>
+            <label style="max-width:110px">Depth<select id="anDepth"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+            <button class="btn primary" id="anRun"><svg class="i"><use href="#i-impact"/></svg>Analyze</button>
+          </div>
+          <datalist id="revList"></datalist>
+          <div class="row tiny muted" style="margin-top:10px" id="anQuick"></div>
+        </div>
+        <div id="anResult"><div class="panel empty"><svg class="i"><use href="#i-commit"/></svg><div>Pick two versions (branches, tags or commits) and press <b>Analyze</b>. Leave <i>base</i> empty to analyze one commit on its own.</div></div></div>
+      </section>
+
+      <section data-view="analyses" class="hidden">
+        <div class="panel">
+          <div class="row" style="margin-bottom:12px"><div class="panel-title" style="margin:0"><span class="ico"><svg class="i"><use href="#i-list"/></svg></span>Analysis history</div><span class="spacer"></span>
+            <label class="switch tiny muted"><input type="checkbox" id="hiAll"> all repositories</label></div>
+          <div class="table-wrap"><table class="t" id="hiTable"></table></div>
+        </div>
+      </section>
+
+      <section data-view="settings" class="hidden">
+        <div class="grid g2">
+          <div class="panel">
+            <div class="panel-title"><span class="ico"><svg class="i"><use href="#i-gauge"/></svg></span>Preferences<span class="sub">saved in this browser</span></div>
+            <div class="set-row"><div><b>Theme</b><div class="tiny muted">Follow the system, or always light / dark.</div></div><div class="seg" id="setTheme"><button data-v="system">System</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div>
+            <div class="set-row"><div><b>Default depth</b><div class="tiny muted">Levels of callers to follow in new analyses.</div></div><select id="setDepth" style="width:auto"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><span class="ico"><svg class="i"><use href="#i-shield"/></svg></span>Server<span class="sub">read-only; change in the server's .env</span></div>
+            <div id="setServer" class="small"></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-view="chat" class="hidden">
         <div class="chat-layout">
           <div class="panel chat">
             <div id="messages" class="messages"></div>
@@ -893,7 +991,7 @@
     <div class="modal-head"><div class="logo"><svg class="i"><use href="#i-plus"/></svg></div><div><h3 id="addTitle">Add a repository</h3><div class="small muted">Index its code, commits, pull requests and issues.</div></div></div>
     <form id="addForm">
       <label>Repository
-        <div class="input-ico"><svg class="i" style="color:var(--faint)"><use href="#i-logo"/></svg><input id="addRepo" placeholder="owner/name or https://github.com/owner/name" required autocomplete="off"></div>
+        <div class="input-ico"><svg class="i" style="color:var(--faint)"><use href="#i-logo"/></svg><input id="addRepo" placeholder="owner/name, a GitHub URL, or (local mode) a folder path" required autocomplete="off"></div>
       </label>
       <div class="examples" id="addExamples"></div>
       <label>Branch <span class="muted" style="font-weight:400">— optional, the default branch if empty</span>
@@ -914,7 +1012,7 @@
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
-const state = { access: sessionStorage.getItem("rha_access"), refresh: sessionStorage.getItem("rha_refresh"), repos: [], current: null, chats: {}, tab: "chat", poll: null, authRequired: false, signedIn: false };
+const state = { access: sessionStorage.getItem("rha_access"), refresh: sessionStorage.getItem("rha_refresh"), repos: [], current: null, chats: {}, tab: "overview", poll: null, authRequired: false, signedIn: false };
 
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const icon = (name, extra = "") => `<svg class="i" ${extra}><use href="#i-${name}"/></svg>`;
@@ -1078,12 +1176,13 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") { closeAdd()
 $("#addForm").addEventListener("submit", async e => {
   e.preventDefault(); $("#addError").textContent = ""; const btn = $("#addSubmit"); btn.disabled = true; btn.innerHTML = `${icon("refresh", 'style="animation:spin 1s linear infinite"')}Checking GitHub…`;
   try {
-    const res = await api("/api/repos", { method: "POST", body: JSON.stringify({ repository: $("#addRepo").value.trim(), branch: $("#addBranch").value.trim() || null }) });
+    btn.innerHTML = `${icon("refresh", 'style="animation:spin 1s linear infinite"')}Cloning…`;
+    const res = await api("/repository/clone", { method: "POST", body: JSON.stringify({ url: $("#addRepo").value.trim(), branch: $("#addBranch").value.trim() || null, index: true }) });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) { $("#addError").textContent = (Array.isArray(data.detail) ? data.detail[0].msg : data.detail) || `HTTP ${res.status}`; return; }
-    closeAdd(); toast(`Added ${data.repository} — indexing started`);
-    saveChat(); state.current = data.repository; store.set("rha_repo", data.repository);
-    await loadRepos(); restoreChat(); switchTab("kb");
+    closeAdd(); toast(`Added ${data.repository}: ready to analyze; knowledge base indexing in the background`);
+    saveChat(); state.current = data.repository; store.set("rha_repo", data.repository); repoInfo = null;
+    await loadRepos(); restoreChat(); switchTab("overview");
   } finally { btn.disabled = false; btn.innerHTML = `${icon("plus")}Add and index`; }
 });
 $("#removeRepo").addEventListener("click", async () => {
@@ -1102,7 +1201,10 @@ function switchTab(tab) {
   $$("section[data-view]").forEach(s => s.classList.toggle("hidden", s.dataset.view !== tab));
   refreshView();
 }
-function refreshView() { ({ commits: loadCommits, kb: loadKb, latency: loadLatency, eval: loadEval, impact: loadImpact }[state.tab] || (() => {}))(); }
+function refreshView() {
+  ({ commits: loadCommits, kb: loadKb, latency: loadLatency, eval: loadEval, impact: loadImpact, overview: loadOverview,
+     analyze: loadAnalyzePage, analyses: loadHistory, settings: loadSettings }[state.tab] || (() => {}))();
+}
 $$("#tabs button").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 
 // ---------------------------------------------------------------- ask
@@ -1423,6 +1525,195 @@ function renderEval() {
   } else { $("#evalLat").innerHTML = '<div class="empty small">No summary file yet.</div>'; $("#evalTable").innerHTML = ""; }
 }
 
+// ---------------------------------------------------------------- CodeGuard AI: overview, analyze change, history, settings
+let repoInfo = null, lastAnalysis = null;
+const charts = {};
+const errText = d => (Array.isArray(d.detail) ? d.detail[0].msg : d.detail);
+async function apiJson(path, options) {
+  const res = await api(path, options), data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(errText(data) || `HTTP ${res.status}`);
+  return data;
+}
+const cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const fmtWhen = iso => iso ? new Date(iso.endsWith("Z") || iso.includes("+") ? iso : iso + "Z").toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "";
+const defaultDepth = () => store.get("cga_depth") || "3";
+const RISK_ORDER = ["high", "medium", "low"];
+const riskChip = level => level ? `<span class="chip ${level === "high" ? "bad" : level === "medium" ? "warn" : "ok"}">${esc(level)} risk</span>` : '<span class="chip">not scored</span>';
+const panelError = msg => `<div class="panel empty">${icon("info")}<div class="error">${esc(msg)}</div></div>`;
+const busy = text => `<div class="panel empty"><span class="typing"><span></span><span></span><span></span></span><div class="small" style="margin-top:10px">${esc(text)}</div></div>`;
+
+function drawChart(id, config) {
+  if (!window.Chart) return false;  // CDN blocked or offline: the text fallback below the chart stays
+  charts[id]?.destroy();
+  const muted = cssVar("--muted"), line = cssVar("--line");
+  Chart.defaults.color = muted; Chart.defaults.borderColor = line; Chart.defaults.font.family = cssVar("--sans");
+  charts[id] = new Chart($(`#${id}`), { ...config, options: { responsive: true, maintainAspectRatio: false, animation: false, ...(config.options || {}) } });
+  return true;
+}
+async function loadRepoInfo(force = false) {
+  if (!force && repoInfo && repoInfo.repository === state.current) return repoInfo;
+  repoInfo = await apiJson(`/repository/info?${repoQ()}`);
+  return repoInfo;
+}
+const LANG_COLORS = ["--t-code", "--t-commit", "--t-doc", "--t-pr", "--t-issue", "--t-log", "--accent", "--warn", "--faint", "--line-2"];
+
+async function loadOverview() {
+  const asked = state.current;
+  $("#ovKpis").innerHTML = Array(4).fill('<div class="kpi"><div class="skeleton" style="height:70px"></div></div>').join("");
+  let info;
+  try { info = await loadRepoInfo(true); }
+  catch (err) {
+    if (asked !== state.current) return;
+    $("#ovKpis").innerHTML = `<div style="grid-column:1/-1">${panelError(err.message)}</div>`;
+    ["#ovAnalyses", "#ovCommits", "#ovLangText", "#ovRiskText"].forEach(s => { $(s).innerHTML = ""; });
+    return;
+  }
+  if (asked !== state.current) return;
+  const c = info.code;
+  $("#ovKpis").innerHTML = kpi("var(--accent)", "commit", "Commits", info.commits.toLocaleString(), info.branch ? `on ${esc(info.branch)} · ${plural(info.branches.length, "branch")}`.replace("branchs", "branches") : "detached HEAD")
+    + kpi("var(--t-code)", "code", "Functions", c.functions, `${plural(c.classes, "class")} · ${plural(c.files, "code file")}`.replace("classs", "classes"))
+    + kpi("var(--t-pr)", "check", "Tests found", c.tests, "test functions in the code")
+    + kpi("var(--t-commit)", "impact", "Call links", c.links, "who calls whom (static analysis)");
+  $("#ovWorkingBtn").classList.toggle("hidden", !info.local);
+  const langs = Object.entries(info.languages || {});
+  const shown = drawChart("ovLangChart", { type: "doughnut", data: { labels: langs.map(l => l[0]), datasets: [{ data: langs.map(l => l[1]), backgroundColor: langs.map((_, i) => cssVar(LANG_COLORS[i % LANG_COLORS.length])), borderWidth: 0 }] },
+    options: { cutout: "62%", plugins: { legend: { position: "right", labels: { boxWidth: 10 } } } } });
+  $("#ovLangText").innerHTML = shown ? "" : langs.map(([l, n]) => `${esc(l)} ${n}`).join(" · ");
+  $("#ovCommits").innerHTML = (info.recent_commits || []).slice(0, 8).map(cm => `<div class="commit" style="grid-template-columns:minmax(0,1fr) auto"><div style="min-width:0"><div class="msgline">${esc(cm.message)}</div><div class="tiny muted">${esc(cm.short_sha)} · ${esc(cm.author)} · ${esc(ago(cm.date))}</div></div><button class="btn ghost" data-analyze="${esc(cm.sha)}" style="height:fit-content">${icon("impact", 'style="width:14px;height:14px"')}Analyze</button></div>`).join("")
+    || `<div class="empty small">No commits yet.</div>`;
+  try {
+    const list = (await apiJson(`/analyses?limit=200&repository=${encodeURIComponent(asked)}`)).analyses;
+    if (asked !== state.current) return;
+    $("#ovAnalyses").innerHTML = list.length ? list.slice(0, 6).map(analysisLine).join("")
+      : `<div class="empty small">${icon("commit")}<div>No analyses yet. Analyze the latest commit to see what it can affect.</div></div>`;
+    const counts = RISK_ORDER.map(r => list.filter(a => a.risk_level === r).length), unscored = list.filter(a => !a.risk_level).length;
+    const ok = list.length && drawChart("ovRiskChart", { type: "bar", data: { labels: ["High", "Medium", "Low", "Not scored"], datasets: [{ data: [...counts, unscored], backgroundColor: [cssVar("--bad"), cssVar("--warn"), cssVar("--ok"), cssVar("--line-2")], borderRadius: 6 }] },
+      options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { grid: { display: false } } } } });
+    if (!list.length) { charts.ovRiskChart?.destroy(); }
+    $("#ovRiskText").innerHTML = list.length ? (ok ? "" : `High ${counts[0]} · Medium ${counts[1]} · Low ${counts[2]} · not scored ${unscored}`) : "No analyses to chart yet.";
+  } catch (err) { $("#ovAnalyses").innerHTML = `<div class="error small">${esc(err.message)}</div>`; }
+}
+function analysisLine(a) {
+  const s = a.summary || {};
+  return `<div class="commit hi-row" data-open="${esc(a.id)}" style="grid-template-columns:minmax(0,1fr) auto"><div style="min-width:0"><div class="msgline">${esc(a.title)}</div>
+    <div class="tiny muted">${esc(fmtWhen(a.created_at))} · ${plural(s.files || 0, "file")} · ${plural(s.functions || 0, "function")} changed · ${s.impact_total ?? 0} affected · ${plural(s.impact_tests || 0, "test")}</div></div>${riskChip(a.risk_level)}</div>`;
+}
+
+async function loadAnalyzePage() {
+  if (!$("#anDepth").dataset.set) { $("#anDepth").value = defaultDepth(); $("#anDepth").dataset.set = "1"; }
+  try {
+    const info = await loadRepoInfo();
+    const opts = [...(info.local ? [["WORKING", "uncommitted changes in the working folder"]] : []),
+      ...info.branches.map(b => [b, "branch"]), ...(info.recent_commits || []).map(c => [c.short_sha, c.message])];
+    $("#revList").innerHTML = opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("");
+    const others = info.branches.filter(b => b !== info.branch).slice(0, 3);
+    $("#anQuick").innerHTML = `<span>Quick:</span><button class="quick" data-run-base="" data-run-head="HEAD">Latest commit</button>`
+      + (info.local ? `<button class="quick" data-run-base="" data-run-head="WORKING">My uncommitted changes</button>` : "")
+      + others.map(b => `<button class="quick" data-run-base="${esc(info.branch || "HEAD")}" data-run-head="${esc(b)}">${esc(b)} vs ${esc(info.branch || "HEAD")}</button>`).join("");
+  } catch (err) { $("#anQuick").innerHTML = `<span class="error">${esc(err.message)}</span>`; }
+}
+async function runAnalysis(base, head) {
+  $("#anBase").value = base || ""; $("#anHead").value = head || "";
+  const asked = state.current;
+  $("#anResult").innerHTML = busy("Detecting changes and tracing everything they can affect…");
+  $("#anRun").disabled = true;
+  try {
+    const rec = await apiJson("/analyze", { method: "POST", body: JSON.stringify({ repository: state.current, base: base || null, head: head || null, depth: Number($("#anDepth").value) }) });
+    if (asked === state.current) renderAnalysis(rec);
+  } catch (err) { $("#anResult").innerHTML = panelError(err.message); }
+  finally { $("#anRun").disabled = false; }
+}
+$("#anRun").addEventListener("click", () => runAnalysis($("#anBase").value.trim(), $("#anHead").value.trim()));
+["#anBase", "#anHead"].forEach(s => $(s).addEventListener("keydown", e => { if (e.key === "Enter") $("#anRun").click(); }));
+$("#anQuick").addEventListener("click", e => { const b = e.target.closest("[data-run-head]"); if (b) runAnalysis(b.dataset.runBase, b.dataset.runHead); });
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-analyze],[data-quick]");
+  if (a && !a.closest("#anResult")) { switchTab("analyze"); runAnalysis("", a.dataset.analyze || a.dataset.quick); return; }
+  const o = e.target.closest("[data-open]");
+  if (o && !e.target.closest("[data-del]")) openAnalysis(o.dataset.open);
+});
+async function openAnalysis(id) {
+  switchTab("analyze"); $("#anResult").innerHTML = busy("Loading analysis…");
+  try { renderAnalysis(await apiJson(`/analysis/${encodeURIComponent(id)}`)); } catch (err) { $("#anResult").innerHTML = panelError(err.message); }
+}
+
+function renderAnalysis(rec) {
+  lastAnalysis = rec;
+  const r = rec.result, ch = r.changes, imp = r.impact, s = imp.summary, st = ch.stats;
+  const short = x => !x ? "empty" : x === "WORKING" ? "working folder" : x.slice(0, 7);
+  const fs = st.functions_by_status || {};
+  let html = `<div class="panel" style="margin-bottom:16px"><div class="an-head"><div style="min-width:0;flex:1"><div class="tiny muted" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700">Analysis ${esc(rec.id)}</div>
+      <h3>${esc(rec.title)}</h3><div class="small muted">${esc(ch.labels.base)} <code>${esc(short(ch.base))}</code> → ${esc(ch.labels.head)} <code>${esc(short(ch.head))}</code> · ${esc(fmtWhen(rec.created_at))} · analysed in ${fmtMs(rec.duration_ms)}</div></div>
+      ${riskChip(rec.risk_level)}</div></div>`;
+  html += `<div class="kpis">${kpi("var(--accent)", "file", "Files changed", st.files, `<span class="plus">+${st.added_lines}</span> <span class="minus">−${st.removed_lines}</span> · ${plural(st.code_files, "code file")}`)}
+    ${kpi("var(--t-commit)", "code", "Functions changed", st.functions, `${fs.modified || 0} modified · ${fs.added || 0} added · ${fs.deleted || 0} deleted`)}
+    ${kpi("var(--t-issue)", "impact", "Affected functions", s.code, `${s.direct} direct${s.possible ? ` · ${s.possible} by name only` : ""}`)}
+    ${kpi("var(--t-pr)", "check", "Tests to re-run", s.tests, "tests that reach the change")}
+    ${s.broken ? kpi("var(--bad)", "x", "Calls to deleted code", s.broken, "will fail unless updated") : ""}</div>`;
+  const funcs = ch.functions.length ? ch.functions.map(f => `<div class="chg"><span class="st ${esc(f.status)}">${esc(f.status)}</span><div style="min-width:0"><span class="mono" style="font-weight:600">${esc(qn(f))}</span> <span class="tiny muted">${where(f)}</span></div>
+      ${f.status !== "deleted" ? `<button class="btn ghost" data-trace-fn="${esc(f.id)}" style="padding:4px 8px" title="What this one function affects">${icon("impact", 'style="width:13px;height:13px"')}</button>` : "<span></span>"}</div>`).join("")
+    : `<div class="empty small">No function or class changed${st.code_files ? "" : " (no Python, notebook or JS/TS files in this change)"}.</div>`;
+  const levels = {}; imp.affected.forEach(a => (levels[a.depth] = levels[a.depth] || []).push(a));
+  const levelName = n => n === 1 ? "Direct callers" : n === 2 ? "Called through those" : `${n} steps away`;
+  const aff = imp.affected.length ? Object.keys(levels).sort((a, b) => a - b).map(n => `<div class="level"><div class="level-head"><span class="n">${n}</span>${levelName(Number(n))}<span class="faint" style="text-transform:none;letter-spacing:0;font-weight:500">· ${levels[n].length}</span></div>${levels[n].map(affRow).join("")}</div>`).join("")
+    : `<div class="empty">${icon("check")}<div class="small">Nothing else in the repository calls the changed code.</div></div>`;
+  const files = ch.files.map(f => `<tr><td><span class="st ${esc(f.status)}">${esc(f.status)}</span></td><td class="mono" style="font-size:12.5px;overflow-wrap:anywhere">${esc(f.path)}${f.old_path !== f.path ? `<div class="tiny muted">from ${esc(f.old_path)}</div>` : ""}</td><td class="num"><span class="plus">+${f.added_lines}</span> <span class="minus">−${f.removed_lines}</span></td><td class="num">${f.code ? f.functions : '<span class="faint">–</span>'}</td></tr>`).join("");
+  const tests = imp.affected.filter(a => a.is_test);
+  html += `<div class="grid g-main"><div style="display:grid;gap:16px;align-content:start">
+      <div class="panel"><div class="panel-title"><span class="ico">${icon("code")}</span>Changed functions</div>${funcs}</div>
+      <div class="panel"><div class="panel-title"><span class="ico">${icon("impact")}</span>Affected functions<span class="sub">callers first, then their callers</span></div>${aff}
+        ${s.truncated ? `<div class="source-note">${icon("info")}<span>More callers exist beyond ${plural(s.max_depth, "level")}. Run again with a larger depth to follow them.</span></div>` : ""}</div></div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="panel"><div class="panel-title"><span class="ico">${icon("file")}</span>Changed files<span class="sub">${plural(ch.files.length, "file")}</span></div><div class="table-wrap"><table class="t"><thead><tr><th>Status</th><th>File</th><th class="num">Lines</th><th class="num">Fns</th></tr></thead><tbody>${files}</tbody></table></div></div>
+      <div class="panel"><div class="panel-title"><span class="ico">${icon("check")}</span>Tests to re-run</div>${tests.length ? tests.map(t => `<div class="small mono" style="padding:3px 0;overflow-wrap:anywhere">${esc(t.qualname)} <span class="tiny muted">${esc(t.file)}</span></div>`).join("") : '<div class="small muted">No test reaches the changed code. Consider adding one.</div>'}</div>
+      <div class="source-note">${icon("info")}<span>Static analysis of the code at the newer version: ${r.graph_stats.functions} functions, ${r.graph_stats.links} call links. "By name only" links are inferred, not verified. Detect ${fmtMs(r.timings.detect_ms)} · graph ${fmtMs(r.timings.graph_ms)} · impact ${fmtMs(r.timings.impact_ms)}.</span></div>
+    </div></div>`;
+  $("#anResult").innerHTML = html;
+}
+$("#anResult").addEventListener("click", e => {
+  const t = e.target.closest("[data-trace],[data-trace-fn]");
+  if (t) { switchTab("impact"); setImpMode("function"); runFunctionImpact(t.dataset.trace || t.dataset.traceFn); }
+});
+
+async function loadHistory() {
+  const all = $("#hiAll").checked, asked = state.current;
+  $("#hiTable").innerHTML = `<tbody><tr><td>${busy("Loading…")}</td></tr></tbody>`;
+  try {
+    const list = (await apiJson(`/analyses?limit=200${all ? "" : `&repository=${encodeURIComponent(asked)}`}`)).analyses;
+    if (!all && asked !== state.current) return;
+    $("#hiTable").innerHTML = list.length ? `<thead><tr><th>When</th>${all ? "<th>Repository</th>" : ""}<th>Change</th><th class="num">Files</th><th class="num">Changed fns</th><th class="num">Affected</th><th class="num">Tests</th><th>Risk</th><th class="num">Time</th><th></th></tr></thead><tbody>
+      ${list.map(a => { const s = a.summary || {}; return `<tr class="hi-row" data-open="${esc(a.id)}"><td class="tiny">${esc(fmtWhen(a.created_at))}</td>${all ? `<td class="tiny mono">${esc(a.repository)}</td>` : ""}<td>${esc(a.title)}</td><td class="num">${s.files ?? 0}</td><td class="num">${s.functions ?? 0}</td><td class="num">${s.impact_total ?? 0}</td><td class="num">${s.impact_tests ?? 0}</td><td>${riskChip(a.risk_level)}</td><td class="num">${fmtMs(a.duration_ms)}</td><td><button class="btn ghost" data-del="${esc(a.id)}" title="Delete this analysis" style="padding:4px 8px">${icon("trash", 'style="width:13px;height:13px"')}</button></td></tr>`; }).join("")}</tbody>`
+      : `<tbody><tr><td><div class="empty">${icon("list")}<div class="small">No analyses yet.</div></div></td></tr></tbody>`;
+  } catch (err) { $("#hiTable").innerHTML = `<tbody><tr><td class="error">${esc(err.message)}</td></tr></tbody>`; }
+}
+$("#hiAll").addEventListener("change", loadHistory);
+$("#hiTable").addEventListener("click", async e => {
+  const d = e.target.closest("[data-del]"); if (!d) return;
+  if (!confirm("Delete this analysis from the history?")) return;
+  try { await apiJson(`/analysis/${encodeURIComponent(d.dataset.del)}`, { method: "DELETE" }); toast("Analysis deleted"); loadHistory(); } catch (err) { toast(err.message); }
+});
+
+async function loadSettings() {
+  const pref = store.get("cga_theme") || "system";
+  $$("#setTheme button").forEach(b => b.classList.toggle("on", b.dataset.v === pref));
+  $("#setDepth").value = defaultDepth();
+  try {
+    const s = await apiJson("/settings");
+    const yes = v => v ? '<span class="chip ok">on</span>' : '<span class="chip">off</span>';
+    $("#setServer").innerHTML = `<dl class="kv"><dt>Environment</dt><dd>${esc(s.environment)}</dd><dt>Sign-in required</dt><dd>${yes(s.auth_required)}</dd>
+      <dt>Local repository paths</dt><dd>${yes(s.local_repos)}</dd><dt>Test sandbox</dt><dd>${yes(s.test_sandbox)}</dd>
+      <dt>Language model</dt><dd>${esc(s.llm.model)} <span class="tiny muted">(${esc(s.llm.provider)}${s.llm.fallback ? `, fallback ${esc(s.llm.fallback_model || s.llm.fallback)}` : ""})</span></dd>
+      <dt>Embeddings</dt><dd>${esc(s.embedding_model)}</dd><dt>Max depth</dt><dd>${s.max_depth}</dd></dl>`;
+  } catch (err) { $("#setServer").innerHTML = `<span class="error">${esc(err.message)}</span>`; }
+}
+$("#setTheme").addEventListener("click", e => {
+  const b = e.target.closest("[data-v]"); if (!b) return;
+  if (b.dataset.v === "system") { delete document.documentElement.dataset.theme; try { localStorage.removeItem("cga_theme"); } catch { /* blocked */ } }
+  else { document.documentElement.dataset.theme = b.dataset.v; store.set("cga_theme", b.dataset.v); }
+  paintThemeButtons(); loadSettings();
+});
+$("#setDepth").addEventListener("change", e => { store.set("cga_depth", e.target.value); $("#anDepth").value = e.target.value; $("#impDepth").value = e.target.value; toast("Default depth saved"); });
+
 // ---------------------------------------------------------------- impact (which functions are affected by a change)
 let impMode = "function", impTimer, impLast = null, impRepo = null;
 const KIND_ABBR = { function: "fn", method: "m", class: "C", module: "mod" };
@@ -1502,8 +1793,8 @@ $("#impDiffGo").addEventListener("click", runDiffImpact);
 
 const fnLink = f => f.url ? `<a class="btn ghost" href="${esc(f.url)}" target="_blank" rel="noopener" title="Open on GitHub">${icon("ext", 'style="width:13px;height:13px"')}</a>` : "";
 function affRow(r) {
-  const how = r.relation === "reference" ? "uses it as a value (callback, registry, decorator)" : r.relation === "member" ? "is a method of" : "calls";
-  return `<div class="aff">${kindIco(r)}<div style="min-width:0"><div class="q">${esc(qn(r))}${r.is_test ? ' <span class="chip ok" style="vertical-align:1px">test</span>' : ""}</div>
+  const how = { reference: "uses it as a value (callback, registry, decorator)", member: "is a method of", "calls-deleted": "still calls the deleted" }[r.relation] || "calls";
+  return `<div class="aff${r.relation === "calls-deleted" ? " broken" : ""}">${kindIco(r)}<div style="min-width:0"><div class="q">${esc(qn(r))}${r.is_test ? ' <span class="chip ok" style="vertical-align:1px">test</span>' : ""}</div>
     <div class="w">${where(r)} · ${how} <code>${esc(r.via_name === "<module>" ? "top-level code" : r.via_name)}</code></div></div>
     <div class="acts">${r.confidence === "possible" ? '<span class="chip warn" title="Matched by name only: the object it is called on could be of another type">possible</span>' : ""}<button class="btn ghost" data-trace="${esc(r.id)}" title="Show what this one affects">${icon("impact", 'style="width:13px;height:13px"')}</button>${fnLink(r)}</div></div>`;
 }
@@ -1553,7 +1844,7 @@ $("#impResult").addEventListener("click", e => {
 
 // ---------------------------------------------------------------- init
 let started = false;
-async function init() { if (started) return; try { await loadRepos(); started = true; showApp(); restoreChat(); } catch { /* login shown */ } }
+async function init() { if (started) return; try { await loadRepos(); started = true; showApp(); restoreChat(); switchTab(state.tab); } catch { /* login shown */ } }
 (async () => {
   const me = await fetch("/api/auth/me", { headers: state.access ? { Authorization: `Bearer ${state.access}` } : {} });
   if (me.status === 401) {

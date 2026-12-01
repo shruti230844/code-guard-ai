@@ -3,7 +3,7 @@
 #           systemctl --user daemon-reload && systemctl --user enable --now rha.service
 #           sudo loginctl enable-linger $USER
 [Unit]
-Description=Repository History Assistant (Podman Compose)
+Description=CodeGuard AI (Podman Compose)
 Wants=network-online.target
 After=network-online.target
 

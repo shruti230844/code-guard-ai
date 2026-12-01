@@ -1,4 +1,4 @@
-# REQUIREMENTS GAP ANALYSIS — Repository History Assistant v2
+# REQUIREMENTS GAP ANALYSIS — CodeGuard AI v2
 
 **Audited path:** `d:\repository-history-assistant-v2-merged final\repository-history-assistant-v2`  
 **Audit date:** 2026-11-27  

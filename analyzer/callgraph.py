@@ -704,7 +704,9 @@ def impact(graph: CallGraph, targets: list[str], max_depth: int = 4, limit: int 
     for t in targets:
         for callee, edge in graph.calls.get(t, {}).items():
             if callee not in origin:
-                deps[callee] = {**graph.functions[callee].public(), "confidence": edge.confidence, "relation": edge.kind}
+                row = deps.setdefault(callee, {**graph.functions[callee].public(), "confidence": edge.confidence,
+                                               "relation": edge.kind, "used_by": []})
+                row["used_by"].append(t)
     files: dict[str, int] = defaultdict(int)
     for row in affected:
         files[row["file"]] += 1

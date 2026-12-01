@@ -1,4 +1,4 @@
-# TESTING STATUS — Repository History Assistant v2
+# TESTING STATUS — CodeGuard AI v2
 
 **Audited path:** `d:\repository-history-assistant-v2-merged final\repository-history-assistant-v2`  
 **Audit date:** 2026-11-27  

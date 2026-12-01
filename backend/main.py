@@ -1,7 +1,11 @@
-"""Repository History Assistant — FastAPI application (v2).
+"""CodeGuard AI — FastAPI application.
+
+CodeGuard AI (impact analysis): GET / (status; browsers -> /app), GET /health, POST /analyze, POST /what-if,
+POST /repository/clone, GET /repository/info, GET /analyses, GET /analysis/{id}, GET /analysis/{id}/graph,
+/api/impact/* (function / commit / diff impact).
 
 v1 endpoints are preserved with the same paths and response fields:
-  GET  /                -> v1 dashboard (frontend/index.html)
+  GET  /v1              -> v1 dashboard (frontend/index.html)
   GET  /api/health      -> {"status": "healthy"}
   GET  /api/history     -> recent commits of this project's own repository
   GET  /api/evaluation  -> stored evaluation results
@@ -19,16 +23,25 @@ import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel
 
+from analyzer.repo import RepoError
 from backend.auth import current_user, ensure_admin_user
 from backend.config import PROJECT_ROOT, get_settings
 from backend.logging_setup import RequestIdMiddleware, configure_logging
 from backend.repositories import RepositoryError
-from backend.routes import auth_routes, chat_routes, impact_routes, kb_routes, repo_routes, webhook_routes
+from backend.routes import (
+    auth_routes,
+    chat_routes,
+    codeguard_routes,
+    impact_routes,
+    kb_routes,
+    repo_routes,
+    webhook_routes,
+)
 from database.db import get_db
 from rag.cache import get_cache
 from rag.pipeline import answer_question
@@ -65,9 +78,12 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Repository History Assistant",
-    description="Evidence-based answers about a repository's code and development history.",
-    version="2.0.0",
+    title="CodeGuard AI",
+    description=(
+        "Code impact analysis and risk prediction: what a change can break, why, and which tests to run. "
+        "Also answers questions about a repository's code and history with cited evidence."
+    ),
+    version="3.0.0",
     lifespan=lifespan,
 )
 app.add_middleware(RequestIdMiddleware)
@@ -86,10 +102,16 @@ app.include_router(webhook_routes.router)
 app.include_router(kb_routes.router)
 app.include_router(repo_routes.router)
 app.include_router(impact_routes.router)
+app.include_router(codeguard_routes.router)
 
 
 @app.exception_handler(RepositoryError)
 async def repository_error(_request, error: RepositoryError):
+    return JSONResponse(status_code=error.status, content={"detail": str(error)})
+
+
+@app.exception_handler(RepoError)
+async def repo_error(_request, error: RepoError):
     return JSONResponse(status_code=error.status, content={"detail": str(error)})
 
 
@@ -104,8 +126,29 @@ class QueryRequest(BaseModel):
 
 
 # ------------------------------------------------------------------ pages
-@app.get("/", include_in_schema=False)
-def root():
+@app.get("/", tags=["CodeGuard AI"], summary="Application status (browsers are sent to the dashboard)")
+def root(request: Request):
+    if "text/html" in request.headers.get("accept", ""):
+        return RedirectResponse("/app", status_code=307)
+    settings = get_settings()
+    return {
+        "name": "CodeGuard AI",
+        "status": "running",
+        "version": app.version,
+        "environment": settings.app_env,
+        "dashboard": "/app",
+        "docs": "/docs",
+        "auth_required": settings.auth_required,
+    }
+
+
+@app.get("/health", tags=["CodeGuard AI"], summary="Health check")
+def health_root():
+    return {"status": "healthy", "name": "CodeGuard AI"}
+
+
+@app.get("/v1", include_in_schema=False)
+def dashboard_v1():
     return FileResponse(PROJECT_ROOT / "frontend" / "index.html")
 
 

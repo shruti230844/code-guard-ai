@@ -1,4 +1,4 @@
-# DEVELOPMENT ROADMAP — Repository History Assistant v2
+# DEVELOPMENT ROADMAP — CodeGuard AI v2
 
 **Audited path:** `d:\repository-history-assistant-v2-merged final\repository-history-assistant-v2`  
 **Date:** 2026-11-27  
@@ -8,7 +8,7 @@
 
 ## 1. Executive Summary & Verification Taxonomy
 
-The **Repository History Assistant v2** codebase is architecturally solid and features extensive source code implementation across backend services, RAG workflows, ingestion engines, web interfaces, and CI/CD pipelines. 
+The **CodeGuard AI v2** codebase is architecturally solid and features extensive source code implementation across backend services, RAG workflows, ingestion engines, web interfaces, and CI/CD pipelines. 
 
 To govern the transition from code-complete status to production deployment, features are strictly classified into five operational tiers:
 

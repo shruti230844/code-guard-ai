@@ -80,7 +80,27 @@ CREATE TABLE IF NOT EXISTS feedback (
     comment TEXT,
     created_at TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS analyses (
+    id TEXT PRIMARY KEY,
+    repository TEXT NOT NULL,
+    kind TEXT NOT NULL,              -- change | what-if
+    title TEXT NOT NULL,
+    base TEXT,
+    head TEXT,
+    risk_level TEXT,
+    risk_score REAL,
+    summary TEXT NOT NULL,           -- JSON: counts for the history list
+    result TEXT NOT NULL,            -- JSON: the full analysis
+    duration_ms REAL NOT NULL,
+    created_by TEXT,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS analyses_repo_time ON analyses (repository, created_at);
 """
+
+# columns added after the first release: (table, column, definition)
+MIGRATIONS = [("repositories", "local_path", "TEXT")]
 
 
 def utcnow() -> str:
@@ -102,6 +122,10 @@ class Database:
         self._conn.execute("PRAGMA journal_mode=WAL")
         self._conn.execute("PRAGMA foreign_keys=ON")
         self._conn.executescript(SCHEMA)
+        for table, column, definition in MIGRATIONS:
+            existing = {row[1] for row in self._conn.execute(f"PRAGMA table_info({table})")}
+            if column not in existing:
+                self._conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
 
     @contextmanager
     def cursor(self) -> Iterator[sqlite3.Cursor]:
@@ -153,12 +177,51 @@ class Database:
             )
 
     # ------------------------------------------- added repositories (multi-repo)
-    def add_repository(self, full_name: str, branch: str, collection: str, private: bool) -> None:
+    def add_repository(
+        self, full_name: str, branch: str, collection: str, private: bool, local_path: str | None = None
+    ) -> None:
         with self.cursor() as cur:
             cur.execute(
-                "INSERT INTO repositories (full_name, branch, collection, private, added_at) VALUES (?, ?, ?, ?, ?)",
-                (full_name, branch, collection, int(private), utcnow()),
+                "INSERT INTO repositories (full_name, branch, collection, private, added_at, local_path)"
+                " VALUES (?, ?, ?, ?, ?, ?)",
+                (full_name, branch, collection, int(private), utcnow(), local_path),
             )
+
+    # ------------------------------------------------------- impact analyses
+    def save_analysis(self, record: dict[str, Any]) -> None:
+        with self.cursor() as cur:
+            cur.execute(
+                """INSERT INTO analyses (id, repository, kind, title, base, head, risk_level, risk_score,
+                     summary, result, duration_ms, created_by, created_at)
+                   VALUES (:id, :repository, :kind, :title, :base, :head, :risk_level, :risk_score,
+                     :summary, :result, :duration_ms, :created_by, :created_at)""",
+                {**record, "summary": json.dumps(record["summary"]), "result": json.dumps(record["result"]),
+                 "created_at": record.get("created_at") or utcnow()},
+            )
+
+    def get_analysis(self, analysis_id: str) -> dict[str, Any] | None:
+        with self.cursor() as cur:
+            row = cur.execute("SELECT * FROM analyses WHERE id = ?", (analysis_id,)).fetchone()
+        if not row:
+            return None
+        return {**dict(row), "summary": json.loads(row["summary"]), "result": json.loads(row["result"])}
+
+    def list_analyses(self, repository: str | None = None, limit: int = 50) -> list[dict[str, Any]]:
+        sql = "SELECT id, repository, kind, title, base, head, risk_level, risk_score, summary, duration_ms, created_by, created_at FROM analyses"
+        args: list[Any] = []
+        if repository:
+            sql += " WHERE repository = ?"
+            args.append(repository)
+        sql += " ORDER BY created_at DESC, rowid DESC LIMIT ?"
+        args.append(limit)
+        with self.cursor() as cur:
+            rows = cur.execute(sql, args).fetchall()
+        return [{**dict(r), "summary": json.loads(r["summary"])} for r in rows]
+
+    def delete_analysis(self, analysis_id: str) -> bool:
+        with self.cursor() as cur:
+            cur.execute("DELETE FROM analyses WHERE id = ?", (analysis_id,))
+            return cur.rowcount > 0
 
     def list_repositories(self) -> list[dict[str, Any]]:
         with self.cursor() as cur:

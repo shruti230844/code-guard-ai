@@ -1,4 +1,4 @@
-# FEATURE STATUS MATRIX — Repository History Assistant v2
+# FEATURE STATUS MATRIX — CodeGuard AI v2
 
 **Status key:**
 - **IMPLEMENTED** — Code exists.
