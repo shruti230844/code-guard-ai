@@ -206,4 +206,4 @@ def test_kb_status_reindex_and_commits():
 
 def test_v2_dashboard_page_served():
     response = client.get("/app")
-    assert response.status_code == 200 and "Repository History Assistant" in response.text
+    assert response.status_code == 200 and "Code Guard AI" in response.text
