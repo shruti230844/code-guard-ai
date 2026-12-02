@@ -52,6 +52,14 @@ ollama pull nomic-embed-text
 ```
 Open http://127.0.0.1:8000/app, choose **Add repository** and paste a GitHub URL or the full path of a local Git folder. Then use **Analyze change** (latest commit, two branches, or *My uncommitted changes*) or **Predict impact**.
 
+Or in **Podman containers** (Podman Desktop + Ollama installed), one command builds, starts and lists them
+(`codeguard_api_1`, `codeguard_chromadb_1`, `codeguard_redis_1`) and opens the dashboard:
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\start_containers.ps1
+```
+Stop them with the same command plus `-Stop`. In containers, add GitHub repositories (local folders and uncommitted
+changes need the non-container run above).
+
 Command line, for CI or before pushing:
 ```powershell
 .\.venv\Scripts\python.exe -m analyzer.cli --base origin/main --head HEAD --format markdown --output impact.md --fail-on high

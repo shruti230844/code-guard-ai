@@ -1,13 +1,13 @@
 # Base stack: api + chromadb + redis. Use with compose.dev.yaml (Windows/local) or compose.prod.yaml (server).
 #   podman compose -f compose.yaml -f compose.dev.yaml up -d --build
-name: rha
+name: codeguard
 
 services:
   api:
     build:
       context: .
       dockerfile: Containerfile
-    image: ${API_IMAGE:-localhost/repository-history-assistant:local}
+    image: ${API_IMAGE:-localhost/codeguard-ai:local}
     env_file: .env
     environment:
       CHROMA_MODE: http
